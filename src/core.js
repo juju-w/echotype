@@ -27,7 +27,8 @@ export function decode(raw,catalog){
   const topics=catalog.allBooks.flatMap(b=>b.topics)
   const priorGroup=i=>{
     const ids=legacy.slice(+i*20,+i*20+20)
-    const original=topics.find(g=>g.ids.includes(ids[0]))
+    // A term can now occur in several books. Match the entire frozen group.
+    const original=topics.find(g=>g.ids.length===ids.length&&ids.every((id,j)=>g.ids[j]===id))
     if(!original||ids.some(id=>!catalog.entries[id]))throw Error('旧词库不完整，已保留原备份。')
     return {...original,ids}
   }

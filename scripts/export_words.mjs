@@ -1,6 +1,7 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {parseBooks} from '../src/catalog.js'
 import sources from '../data/lexical-sources.json' with {type:'json'}
+import glosses from '../data/listening-glosses.json' with {type:'json'}
 import exceptions from '../data/voice-exceptions.json' with {type:'json'}
 import recordings from '../src/recordings.json' with {type:'json'}
 import atlas from '../src/voices.json' with {type:'json'}
@@ -14,8 +15,9 @@ for(const book of cat.books){
  for(const id of book.ids){
   const w=cat.entries[id]
   const human=recordings[w.en]
-  const label=labels[from.get(w.en.toLowerCase())]
-  if(!label)throw Error('缺少词条来源 '+w.en)
+  const source=labels[from.get(w.en.toLowerCase())]
+  if(!source)throw Error('缺少词条来源 '+w.en)
+  const label=source+(Object.hasOwn(glosses,id)?'，听力场景释义编校':'')
   rows.push([id,book.name,book.topics.find(g=>g.ids.includes(id))?.name||'',...positions.get(id),w.en.includes(' ')?'词组':'单词',w.en,w.pos,w.zh,w.gb,w.us,w.level,label,human?.gb&&human?.us?'双真人':human?.gb?'英音真人':human?.us?'美音真人':'双合成',voice(w.en,'gb'),voice(w.en,'us'),human?.gb?.source||'',human?.us?.source||''])
  }
 }

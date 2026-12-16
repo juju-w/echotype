@@ -113,8 +113,9 @@ test('reproducible mixed groups without replacement or reliance on input order',
     assert.ok(stratify(words,17,b.id).every(x=>x.length<=17))
   }
   const counts=c.books[0].mix.map(g=>g.ids.filter(id=>c.entries[id].en.includes(' ')).length)
-  assert.equal(counts.reduce((sum,n)=>sum+n,0),205)
-  assert.deepEqual(counts.slice(12),Array(18).fill(10))
+  assert.equal(counts.reduce((sum,n)=>sum+n,0),265)
+  assert.deepEqual(counts.slice(12,30),Array(18).fill(10))
+  assert.equal(counts.slice(30).filter(n=>n===1).length,60)
 })
 test('the original 400 positions are frozen and the new listening groups are reproducible',()=>{
   const fingerprints=['5fe241d0f2fc83ebd1d1a3a10971b994d613b6501f29b0164609bf51aa5ed933',
@@ -123,15 +124,38 @@ test('the original 400 positions are frozen and the new listening groups are rep
   for(const [i,b] of c.allBooks.slice(0,3).entries()){
     const prior=published[b.id].slice(0,i?4:12)
     assert.equal(createHash('sha256').update(JSON.stringify(prior)).digest('hex'),fingerprints[i])
-    assert.deepEqual(mixedOrder(b,c.entries,prior),published[b.id])
+    if(b.id==='listening'){
+      const original=published.listening.slice(0,30)
+      assert.deepEqual(mixedOrder({...b,ids:b.ids.slice(0,600)},c.entries,prior),original)
+      assert.deepEqual(mixedOrder(b,c.entries,original),published.listening)
+    }else assert.deepEqual(mixedOrder(b,c.entries,prior),published[b.id])
     assert.deepEqual(b.topics.flatMap(g=>g.ids),b.id==='cet4'?b.ids.slice(0,80):b.ids)
     assert.equal(new Set(b.topics.map(g=>g.id)).size,b.topics.length)
   }
-  assert.equal(c.books[0].topics.length,30)
-  for(const group of c.books[0].topics.slice(12)){
-    assert.equal(group.ids.length,20)
+  assert.equal(c.books[0].topics.length,100)
+  for(const group of c.books[0].topics)assert.equal(group.ids.length,20)
+  for(const group of c.books[0].topics.slice(12,30))
     assert.equal(group.ids.filter(k=>c.entries[k].en.includes(' ')).length,10)
+})
+test('listening expansion preserves published sessions and adds reviewed senses',()=>{
+  const book=c.books[0]
+  const hash=items=>createHash('sha256').update(JSON.stringify(items.map(g=>g.ids))).digest('hex')
+  assert.equal(hash(book.mix.slice(0,30)),'b37885e8e401156d7dfbda4611dd2fc21283d06695c44e872c86e09a57b0c7d5')
+  assert.equal(hash(book.human.slice(0,11)),'e992f75dd4914008c4a05661c26e5115dd946f4f90406fdcc2798c66c023f105')
+  assert.equal(book.human.flatMap(g=>g.ids).length,854)
+  const added=book.topics.slice(30).flatMap(g=>g.ids)
+  assert.equal(new Set(added).size,1400)
+  assert.deepEqual(added.sort(),book.mix.slice(30).flatMap(g=>g.ids).sort())
+  const edits=JSON.parse(readFileSync(new URL('../data/listening-glosses.json',import.meta.url),'utf8'))
+  for(const [key,edit] of Object.entries(edits)){
+    assert.ok(added.includes(key),key)
+    assert.equal(c.entries[key].zh,edit.zh)
   }
+  assert.match(c.entries.mouse.zh,/鼠标/)
+  assert.match(c.entries['get-on'].zh,/上车/)
+  assert.match(c.entries['based-on'].zh,/根据/)
+  const ielts=c.books.filter(b=>['listening','atlas','ielts'].includes(b.id))
+  assert.equal(new Set(ielts.flatMap(b=>b.ids)).size,9045)
 })
 test('all Atlas terms can be entered, recorded and resumed with stable references',()=>{
   const full=c.books.find(b=>b.id==='atlas')
@@ -139,7 +163,7 @@ test('all Atlas terms can be entered, recorded and resumed with stable reference
   assert.equal(full.mix.length,365)
   assert.deepEqual(full.topics.flatMap(g=>g.ids),full.ids)
   assert.equal(new Set(full.topics.map(g=>g.name)).size,full.topics.length)
-  const original=new Set(c.allBooks.slice(0,3).flatMap(b=>b.topics.flatMap(g=>g.ids)))
+  const original=new Set(c.allBooks.slice(0,3).flatMap(b=>b.topics.slice(0,30).flatMap(g=>g.ids)))
   assert.equal(full.ids.filter(id=>original.has(id)).length,516)
   for(const g of full.mix){
     const plan=makePlan(c,g,'spell')
@@ -153,7 +177,7 @@ test('all Atlas terms can be entered, recorded and resumed with stable reference
 })
 test('all books keep stable ids, support typing and have specific source records',()=>{
   assert.deepEqual(Object.fromEntries(c.books.map(b=>[b.id,b.ids.length])),{
-    listening:600,cet4:3871,atlas:7298,primary:816,junior:1603,
+    listening:2000,cet4:3871,atlas:7298,primary:816,junior:1603,
     senior:3677,pet:2547,oxford:3461,cet6:5407,ielts:5040,tem4:4340,tem8:12410
   })
   const read=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'))
@@ -189,6 +213,11 @@ test('spell normalization, replacement, insertion and omission',()=>{
   assert.deepEqual(difference('credit','crexdit'),{expected:[],actual:[3]})
 })
 test('legacy v1 mapping is frozen and re-import is idempotent',()=>{
+  const all=decode({v:1,last:{},mistakes:{},groups:Object.fromEntries(
+    Array.from({length:20},(_,i)=>[i,{answers:[]}]))},c)
+  assert.deepEqual(all.map(e=>c.groups[e.group].book),[
+    ...Array(12).fill('listening'),...Array(4).fill('academic'),...Array(4).fill('cet4')
+  ])
   const old={v:1,last:{id:3,at:88},groups:{3:{run:2,answers:[{ok:true,at:23}]}},mistakes:{66:{active:true,typed:'credit cart',at:44}}}
   const rows=decode(old,c)
   const view=project(union(rows,decode(old,c)),c)
@@ -203,7 +232,7 @@ test('legacy v1 mapping is frozen and re-import is idempotent',()=>{
 test('retired IELTS sample keeps word history without taking over the next practice',()=>{
   const active=new Set(c.books.flatMap(b=>b.ids))
   assert.equal(active.size,15110)
-  assert.equal(c.books.reduce((n,b)=>n+b.ids.length,0),51070)
+  assert.equal(c.books.reduce((n,b)=>n+b.ids.length,0),52470)
   const old=c.allBooks.find(b=>b.id==='academic')
   assert.equal(old.ids.length,80)
   assert.ok(!c.books.includes(old)&&old.ids.every(id=>active.has(id)))

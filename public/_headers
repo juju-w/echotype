@@ -5,6 +5,12 @@
   Permissions-Policy: microphone=(), camera=(), geolocation=()
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+/
+  Cache-Control: no-cache
+/latest
+  Cache-Control: no-cache
+/latest.html
+  Cache-Control: no-cache
 /sw.js
   Cache-Control: no-cache
 /EchoType.html

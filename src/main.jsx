@@ -259,7 +259,7 @@ function Study({progress}){
   },[hidden])
   useEffect(()=>{
     if(!file&&'serviceWorker' in navigator&&import.meta.env.PROD){
-      navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>ready(true)).catch(()=>ready(false))
+      navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>ready(true)).catch(()=>ready(false))
     }
   },[])
   const after=()=>{reset();setReview(null);setSelected(null)}

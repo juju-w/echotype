@@ -1,4 +1,5 @@
 import lexicon from './lexicon.json' with {type:'json'}
+import glosses from '../data/listening-glosses.json' with {type:'json'}
 import {trackSources,hasRecording} from './voices.js'
 import humanPublished from './human-published.json' with {type:'json'}
 import published from './published.json' with {type:'json'}
@@ -98,6 +99,11 @@ export function parseBooks(raw) {
         title=''
       }
     }else title=line
+  }
+  // Keep shared word IDs and audio intact while adding the listening sense
+  // to the definition shown in exercises, exports and the notebook.
+  for(const [id,edit] of Object.entries(glosses)){
+    if(entries[id])Object.assign(entries[id],edit)
   }
   for(const b of books){
     b.ids=[...new Set(b.ids)]

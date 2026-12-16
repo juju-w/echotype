@@ -8,6 +8,9 @@ const root='dist/'
 const get=file=>fs.readFileSync(root+file,'utf8')
 const sha=data=>createHash('sha256').update(data).digest('hex')
 const html=get('index.html')
+// A separate path bypasses pre-1.0.3 workers that serve a cached root for
+// every query string. It shares the same origin, storage and asset paths.
+fs.writeFileSync(root+'latest.html',html)
 const packs=fs.readdirSync(root).filter(x=>/^audio-\d+\.json$/.test(x)).sort((a,b)=>parseInt(a.slice(6))-parseInt(b.slice(6)))
 const {packs:groups,entries}=parseBooks(fs.readFileSync('src/books.txt','utf8'))
 if(packs.length!==groups.length)throw Error('Missing audio packs')
@@ -50,13 +53,13 @@ fs.appendFileSync(dest,end)
 const size=fs.statSync(dest).size
 fs.writeFileSync(root+'offline.json',JSON.stringify({start:sha(start),end:sha(end),parts,size}))
 const core=['index.html','manifest.webmanifest','wave.svg','cassette.webp','offline.json',...fs.readdirSync(root+'assets').map(x=>'assets/'+x)]
-const version=sha(core.map(f=>sha(fs.readFileSync(root+f))).join('')).slice(0,14)
+const sw=fs.readFileSync('scripts/sw.js','utf8')
+const version=sha(sw+core.map(f=>sha(fs.readFileSync(root+f))).join('')).slice(0,14)
 const assets=[...core,...packs,'offline-start.txt','offline-end.txt']
 if(assets.length+Object.keys(entries).length+4>20000)throw Error('Too many static assets for Workers Free')
 for(const name of assets)if(fs.statSync(root+name).size>25*1024*1024)throw Error('Asset exceeds Cloudflare limit: '+name)
 const relative=s=>s==='index.html'?'./':'./'+s
 // Preload the original 760 entries. Fetch the large extension only as needed.
 const prefetch=[...core,...packs.slice(0,38)].map(relative)
-const sw=fs.readFileSync('scripts/sw.js','utf8')
 fs.writeFileSync(root+'sw.js','const version='+JSON.stringify(version)+'\nconst preload='+JSON.stringify(prefetch)+'\nconst assets='+JSON.stringify(assets.map(relative))+'\n'+sw)
 console.log('Offline '+version+' • '+Object.keys(entries).length+' entries • '+packs.length+' packs • '+(size/1048576).toFixed(2)+' MiB')
