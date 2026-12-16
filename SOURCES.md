@@ -62,3 +62,7 @@ Kokoro 使用 [kokoro-onnx 模型发布页](https://github.com/thewh1teagle/koko
 随成品分发的前端依赖保留许可全文，详见 [React](licenses/react.txt)、[React DOM](licenses/react-dom.txt)、[Scheduler](licenses/scheduler.txt)、[Lucide React 和 Feather](licenses/lucide-react.txt)、[js-tokens](licenses/js-tokens.txt)、[loose-envify](licenses/loose-envify.txt)。版本由 [package-lock.json](package-lock.json) 固定。网页使用系统字体。首页磁带图为本项目生成，提示音由 Web Audio 实时生成。
 
 构建与数据处理工具包括 [Vite](https://github.com/vitejs/vite)、[Wrangler](https://github.com/cloudflare/workers-sdk)、[eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[ONNX Runtime](https://github.com/microsoft/onnxruntime)、[lameenc](https://github.com/chrisstaite/lameenc)、[FFmpeg](https://ffmpeg.org/)、[NumPy](https://numpy.org/)、[SciPy](https://scipy.org/)、[SoundFile](https://github.com/bastibe/python-soundfile)、[PyMuPDF](https://github.com/pymupdf/PyMuPDF) 和 [faster-whisper](https://github.com/SYSTRAN/faster-whisper)。这些工具在构建或离线质检时使用，网页运行不必安装。
+
+## 实验环境
+
+[发音对照实验](experiments/voice-pilot.ipynb) 的候选由 [QwenLM / Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) 的 [VoiceDesign 1.7B](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign/tree/5ecdb67327fd37bb2e042aab12ff7391903235d3) 与 [Base 1.7B](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/tree/fd4b254389122332181a7c3db7f27e918eec64e3) 生成，模型标明 Apache 2.0，推理使用 qwen-tts 0.1.1。两段参考音均由模型生成。现有录音仅用于回放比较。候选与模型均未随生产版分发。

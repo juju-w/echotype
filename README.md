@@ -46,6 +46,10 @@
 - [ECDICT — MIT](licenses/ECDICT.txt) 提供词库标签和部分释义。[mikigo/english-chinese-words — Apache 2.0](licenses/english-chinese-words.txt) 用于小学与专四专八词头分类。
 - 真人录音来自 Wikimedia Commons 和 Lingua Libre，按[每条原件的作者及许可](src/recordings.json)分发。词表经过整理和改编，PET 为对照练习集，牛津常用词按 ECDICT 标签筛选。各版本和使用范围见 [SOURCES.md](SOURCES.md)。
 
+## 发音对照实验
+
+[Colab 实验笔记本](experiments/voice-pilot.ipynb) 可在 Colab 导入本地文件运行。使用两段由模型自行设计的英美参考音色，对 department、mineral water 等 12 项各制作英美两条候选，和本版 24 条音频逐对盲听。实验台不自动写入网站。Notebook 已做代码语法和线上对照音轨哈希检查，未在 GPU 上验收。使用时先检查 Colab 的实际算力点消耗。
+
 ## 本地运行
 
 [邮箱登录方案与配置说明](backend/邮箱登录.md)。未配置时保留同步码登录，独立文件可以导入导出备份。
