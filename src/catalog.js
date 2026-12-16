@@ -84,6 +84,7 @@ export function parseBooks(raw) {
         return entries[id]??={id,en,zh,pack,gb,us,level,pos,voice}
       })
       const fresh=words.filter(w=>w.pack===pack)
+      fresh.forEach((item,slot)=>{item.slot=slot})
       if(fresh.length)packs.push({id:pack,name:title,words:fresh})
       const ids=words.map(w=>w.id)
       book.ids.push(...ids)

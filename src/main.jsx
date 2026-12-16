@@ -7,7 +7,7 @@ import {parseBooks,seriesFor} from './catalog.js'
 import {project,event,markKey,sessionKey} from './core.js'
 import {tasks,makePlan} from './tasks.js'
 import {useProgress,read,save} from './storage.js'
-import {usePlayer,prepare,unlock,cue} from './audio.js'
+import {usePlayer,prepare,unlock,cue,fetchPair} from './audio.js'
 import {presenters,Scope,Sound,Feedback} from './Exercises.jsx'
 import {Clock,Modal,Account,Library,Settings,Notebook} from './Panels.jsx'
 import {Home} from './Home.jsx'
@@ -233,14 +233,23 @@ function Study({progress}){
     const timer=setTimeout(()=>finish(typed),700)
     return ()=>clearTimeout(timer)
   },[mode,hidden,panel,practising,answer,word,typed])
+  useEffect(()=>{
+    if(!home||!overview?.group||panel||file||hidden)return
+    const g=overview.group
+    const current=view.sessions.get(sessionKey(overview.mode,g.id))
+    const first=(current?.plan.order||g.ids).find(key=>!current?.done.has(key))
+    if(first)fetchPair(entries[first],'high')
+  },[home,overview,view,panel,hidden])
   useLayoutEffect(()=>{
     if(panel||!practising||!word)return
     if(pending.current&&pending.current.run===plan.run){
       pending.current=null;focus();play()
     }else if(window.matchMedia('(pointer:fine)').matches)focus()
     prepare(word,currentVoice.accent)
-    const upcoming=entries[order[index+1]]
+    const queue=order.slice(index+1,index+5).map(k=>entries[k])
+    const upcoming=queue.shift()
     if(upcoming)prepare(upcoming,pronunciation(upcoming,prefs.accent,humanOnly).accent)
+    if(!file&&!navigator.connection?.saveData)for(const item of queue)fetchPair(item,'low')
   },[id,plan,panel,practising,prefs.accent])
   useEffect(()=>{
     if(hidden)player.clear()

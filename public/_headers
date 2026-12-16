@@ -11,3 +11,5 @@
   Content-Disposition: attachment; filename="EchoType.html"
 /EchoType
   Content-Disposition: attachment; filename="EchoType.html"
+/clips/*
+  Cache-Control: public, max-age=31536000, immutable

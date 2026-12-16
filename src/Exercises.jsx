@@ -29,7 +29,7 @@ export function Sound({word,prefs,play,change,status,humanOnly,currentVoice}){
       <span>{accents[currentVoice.accent]}</span>
       <small className={'voice-kind'+(currentVoice.human?' recorded':'')}>{voiceLabel(currentVoice.source)}</small><ChevronDown/>
       <select aria-label="口音" value={humanOnly?currentVoice.accent:prefs.accent} onChange={e=>change({accent:e.target.value})}>
-        {!humanOnly&&<option value="auto">真人优先</option>}
+        {!humanOnly&&<><option value="auto">Atlas 优先</option><option value="human">真人优先</option></>}
         {['gb','us'].map(a=><option key={a} value={a} disabled={humanOnly&&!isRecording(word,a)}>
           {accents[a]} · {voiceLabel(word.voice[a])}
         </option>)}

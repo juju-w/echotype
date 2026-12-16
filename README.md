@@ -2,7 +2,7 @@
 
 **[在线练习](https://echotype-practice.847459455.workers.dev/) · [数据来源、署名与许可](SOURCES.md) · [逐条录音署名](src/recordings.json) · [GitHub 构建](https://github.com/juju-w/echotype/actions)**
 
-免登录即可练习。网页端支持同步码，邮箱注册暂未开放。完整离线文件可在网页设置下载，约 308 MiB。
+免登录即可练习。网页端支持同步码，邮箱注册暂未开放。完整离线文件可在网页设置下载，约 309 MiB。
 
 ## 开始练习
 
@@ -36,7 +36,9 @@
 | PET 备考词汇 | 2,547 | 128 | 1,271 |
 | 牛津常用词 | 3,461 | 174 | 1,701 |
 
-默认优先使用真人录音（7,073 词），其次用 Word Atlas 已授权合成音（3,534 词），最后用随包提供的本地 Kokoro 合成音（4,503 词）。同一层级先英音后美音。固定口音时只使用对应口音。选择「真人专练」只听有真人录音的词。当前版本无需浏览器或云端实时合成。
+默认「Atlas 优先」使用 Word Atlas 成品合成录音（7,046 词），其次选真人录音（3,772 词），最后用已预生成的 Kokoro 音频（4,292 词）。可随时改回「真人优先」。同类先英音后美音，固定口音时只使用对应口音。「真人专练」只听真人。网页和离线版都无需实时合成。
+
+网页版按词加载，同一词的英美音放在一起，切换口音无需重复下载。首页预取当前第一题，练习时最多预取后四题，浏览器开启省流量模式时只预取下一题。小文件使用内容版本标记，缺失时可回退到完整包。
 
 [词库 CSV](data/听写词库.csv) · [英美音轨清单](data/音轨清单.csv) · [数据处理与验收范围](data/README.md) · [构建验收](design-qa.md)
 
@@ -61,7 +63,7 @@ npm ci
 npm test
 npm run build
 npx wrangler d1 execute echotype-progress --local --file=backend/schema.sql
-npm run preview -- --ip 127.0.0.1 --port 8787
+CHOKIDAR_USEPOLLING=1 CHOKIDAR_INTERVAL=5000 npm run preview -- --ip 127.0.0.1 --port 8787
 ```
 
 `npm run dev` 适合仅开发前端。构建生成网页目录 `dist/` 和离线文件 `offline/EchoType.html`，两者复用同一套程序。修改源码后重新构建即可刷新本机预览。

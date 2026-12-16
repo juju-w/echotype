@@ -56,20 +56,21 @@ test('every entry has two local recordings, a sense and both transcriptions',()=
   const bySpelling=new Map(Object.values(c.entries).map(w=>[w.en,w]))
   for(const word of Object.keys(recordings)){
     const item=bySpelling.get(word)
-    assert.ok(pronunciation(item,'auto').human)
+    assert.ok(pronunciation(item,'human').human)
   }
 })
 test('prefer a real take without mislabelling the accent or the synthetic fallback',()=>{
   const d=c.entries.department
-  assert.deepEqual(pronunciation(d,'auto'),{accent:'us',human:true,source:'Wikimedia Commons'})
+  assert.deepEqual(pronunciation(d,'human'),{accent:'us',human:true,source:'Wikimedia Commons'})
+  assert.equal(pronunciation(d,'auto').source,'Word Atlas')
   assert.equal(pronunciation(c.entries.wednesday,'auto').accent,'gb')
   const example={voice:{gb:'Kokoro',us:'Wikimedia Commons'}}
   assert.equal(pronunciation(example,'gb').human,false)
   assert.equal(pronunciation(example,'gb',true).accent,'us')
   assert.equal(pronunciation({voice:{us:'Kokoro',gb:'Kokoro'}},'auto').accent,'gb')
-  for(const phrase of ['credit-card','carbon-dioxide','post-office'])assert.ok(pronunciation(c.entries[phrase],'auto').human)
+  for(const phrase of ['credit-card','carbon-dioxide','post-office'])assert.ok(pronunciation(c.entries[phrase],'human').human)
 })
-test('prefer human, then licensed fallback, then local synthesis, with explicit exclusions',()=>{
+test('prefer Atlas or real recordings as selected, then local synthesis, with explicit exclusions',()=>{
   const mock={voice:{gb:'Kokoro',us:'Word Atlas'}}
   assert.deepEqual(voiceCandidates(mock,'auto').map(v=>v.source),['Word Atlas','Kokoro'])
   assert.deepEqual(voiceCandidates(mock,'auto',true),[])
@@ -77,7 +78,9 @@ test('prefer human, then licensed fallback, then local synthesis, with explicit 
   for(const w of Object.values(c.entries)){
     const picks=voiceCandidates(w,'auto')
     assert.equal(picks.length,2)
-    assert.equal(picks[0].human,hasRecording(w))
+    if(Object.values(w.voice).includes('Word Atlas'))assert.equal(picks[0].source,'Word Atlas')
+    assert.equal(voiceCandidates(w,'human')[0].human,hasRecording(w))
+    if(picks[0].source==='Kokoro')assert.ok(picks.every(p=>p.source==='Kokoro'))
     assert.ok(voiceCandidates(w,'auto',true).every(x=>x.human))
   }
 })

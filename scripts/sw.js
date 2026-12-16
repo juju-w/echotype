@@ -3,7 +3,13 @@ const base=self.registration.scope
 const allowed=new Set(assets.map(s=>new URL(s,base).href))
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const cache=await caches.open(name)
-  await cache.addAll(preload.map(p=>new Request(new URL(p,base),{cache:'reload'})))
+  const queue=preload.filter(p=>p.startsWith('./audio-'))
+  await cache.addAll(preload.filter(p=>!p.startsWith('./audio-')).map(p=>new Request(new URL(p,base),{cache:'reload'})))
+  // Avoid competing with the first exercise for dozens of concurrent requests.
+  async function warm(){
+    while(queue.length)await cache.add(new Request(new URL(queue.shift(),base),{cache:'reload',priority:'low'}))
+  }
+  await Promise.all([warm(),warm()])
   await self.skipWaiting()
 })()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
@@ -15,7 +21,8 @@ self.addEventListener('fetch',e=>{
   u.search=''
   u.hash=''
   if(u.href===base+'index.html')u.pathname=new URL(base).pathname
-  if(e.request.method!=='GET'||!allowed.has(u.href))return
+  const clip=u.href.startsWith(base)&&/^clips\/[0-9a-f]{16}-\d+\.json$/.test(u.href.slice(base.length))
+  if(e.request.method!=='GET'||(!clip&&!allowed.has(u.href)))return
   e.respondWith((async()=>{
     const cache=await caches.open(name)
     const hit=await cache.match(u.href)

@@ -1,9 +1,20 @@
-import {readFileSync} from 'node:fs'
+import {readFileSync,readdirSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+
+function audioVersions(){
+  const hashes=[]
+  for(const file of readdirSync('public')){
+    const m=/^audio-(\d+)\.json$/.exec(file)
+    if(m)hashes[Number(m[1])]=createHash('sha256').update(readFileSync('public/'+file)).digest('hex').slice(0,16)
+  }
+  return hashes
+}
 
 // Keep provenance digests in the audited build inputs. Browsers only need
 // the credit, licence and Commons link, including in the standalone edition.
 export default {
   base:'./',
+  define:{__PACK_HASHES__:JSON.stringify(audioVersions())},
   plugins:[{
     name:'recording-credits',
     enforce:'pre',

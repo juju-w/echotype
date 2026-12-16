@@ -9,6 +9,30 @@ export function fetchPack(id){
   }).catch(()=>{packs.delete(id);return null}))
   return packs.get(id)
 }
+// Serve one word per request. Full packs remain the offline fallback for
+// older clients and the standalone file. Both accents share a single fetch.
+const versions=import.meta.env.PROD?__PACK_HASHES__:[]
+const pairs=new Map()
+export function fetchPair(word,priority='auto'){
+  if(window.ECHO_AUDIO)return Promise.resolve(window.ECHO_AUDIO[word.pack]?.[word.en])
+  const fallback=async()=> (await fetchPack(word.pack))?.[word.en]
+  if(!versions[word.pack])return fallback()
+  const key=versions[word.pack]+'-'+word.slot
+  if(!pairs.has(key)){
+    if(pairs.size>=60)pairs.delete(pairs.keys().next().value)
+    const job=fetch('./clips/'+key+'.json',{priority}).then(async res=>{
+      if(!res.ok)throw Error()
+      const result=await res.json()
+      if(!result.gb||!result.us)throw Error()
+      return result
+    }).catch(fallback).then(result=>{
+      if(!result)pairs.delete(key)
+      return result
+    })
+    pairs.set(key,job)
+  }
+  return pairs.get(key)
+}
 let ctx
 export function unlock(){
   try{
@@ -38,8 +62,8 @@ async function decode(word,accent){
   const key=word.id+'-'+accent
   if(!buffers.has(key)){
     if(buffers.size>14)buffers.delete(buffers.keys().next().value)
-    buffers.set(key,fetchPack(word.pack).then(async pack=>{
-      const value=pack?.[word.en]?.[accent]
+    buffers.set(key,fetchPair(word).then(async pair=>{
+      const value=pair?.[accent]
       if(!value||!ctx)throw Error()
       const buffer=await ctx.decodeAudioData(Uint8Array.from(atob(value),c=>c.charCodeAt(0)).buffer)
       // Keep soft consonants. The older Kokoro clips contain substantial silence.
@@ -48,7 +72,7 @@ async function decode(word,accent){
       while(from<to&&Math.abs(channel[from])<.004)from++
       while(to>from&&Math.abs(channel[to])<.004)to--
       const start=Math.max(0,from/sr-.04)
-      return {buffer,start,length:Math.min(buffer.duration,to/sr+.08)-start}
+      return {buffer,start,value,length:Math.min(buffer.duration,to/sr+.08)-start}
     }).catch(()=>{buffers.delete(key);return null}))
   }
   return buffers.get(key)
@@ -56,7 +80,7 @@ async function decode(word,accent){
 export function prepare(word,accent){
   if(!word)return
   if(ctx)decode(word,accent)
-  else fetchPack(word.pack)
+  else fetchPair(word)
 }
 export function usePlayer(){
   const [status,setStatus]=useState('idle')
@@ -92,10 +116,8 @@ export function usePlayer(){
     // Media elements can keep pitch stable during speed changes. A raw
     // buffer playback-rate change would transpose the pronunciation.
     if(speed!==1){
-      const pack=await fetchPack(word.pack)
-      if(seq!==s.sequence)return
       const media=s.media??=new Audio()
-      media.src='data:audio/mpeg;base64,'+pack[word.en][accent]
+      media.src='data:audio/mpeg;base64,'+item.value
       media.preservesPitch=true
       media.playbackRate=speed
       media.currentTime=item.start

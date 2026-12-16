@@ -46,8 +46,10 @@
 
 | 来源 | 线上和离线版音轨数 | 说明 |
 |---|---:|---|
-| Word Atlas contributors | 10,196 | 上述 CC BY 4.0 成品录音，见[上游音频目录](https://github.com/designfuchen/word-atlas/tree/c54bb96e427c369169a9c92c592d170c97951506/public/atlas/audio) |
-| [hexgrad / Kokoro-82M v1.0](https://huggingface.co/hexgrad/Kokoro-82M) | 12,556 | 模型标注 Apache 2.0，项目在本地预生成音频。默认英音 bm_fable、美音 af_bella，例外见[音色记录](data/voice-exceptions.json) |
+| Word Atlas contributors | 10,791 | 上述 CC BY 4.0 成品录音，见[上游音频目录](https://github.com/designfuchen/word-atlas/tree/c54bb96e427c369169a9c92c592d170c97951506/public/atlas/audio) |
+| [hexgrad / Kokoro-82M v1.0](https://huggingface.co/hexgrad/Kokoro-82M) | 11,961 | 模型标注 Apache 2.0，项目在本地预生成音频。默认英音 bm_fable、美音 af_bella，例外见[音色记录](data/voice-exceptions.json) |
+
+基础词库中英文词头与上游完全匹配的条目通过 [atlas_fallbacks.py](scripts/atlas_fallbacks.py) 补入 595 条成品音频，保留已校验的真人音轨。每个词按口音选取同一份来源，线上单词文件和离线大包使用完全相同的 MP3。
 
 Kokoro 使用 [kokoro-onnx 模型发布页](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) 的浮点和量化模型。权重与语音向量未打包进网页。下列指纹便于复核本次生成环境。
 

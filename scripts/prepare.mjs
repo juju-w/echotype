@@ -25,11 +25,17 @@ fs.mkdirSync('offline',{recursive:true})
 const dest='offline/EchoType.html'
 fs.writeFileSync(dest,start)
 const parts=[]
+fs.mkdirSync(root+'clips',{recursive:true})
 for(const [i,file] of packs.entries()){
   const raw=fs.readFileSync(root+file)
   const pack=JSON.parse(raw)
   if(file!=='audio-'+i+'.json'||raw.includes('<')||Object.keys(pack).length!==groups[i].words.length)
     throw Error('Invalid audio package '+file)
+  const digest=sha(raw)
+  for(const w of groups[i].words){
+    const payload=JSON.stringify(pack[w.en])
+    fs.writeFileSync(root+'clips/'+digest.slice(0,16)+'-'+w.slot+'.json',payload)
+  }
   for(const w of groups[i].words)for(const lang of ['us','gb']){
     const data=Buffer.from(pack[w.en]?.[lang]||'','base64')
     const note=recordings[w.en]?.[lang]
@@ -38,7 +44,7 @@ for(const [i,file] of packs.entries()){
   }
   if(i)fs.appendFileSync(dest,packSeparator)
   fs.appendFileSync(dest,raw)
-  parts.push(sha(raw))
+  parts.push(digest)
 }
 fs.appendFileSync(dest,end)
 const size=fs.statSync(dest).size
@@ -46,6 +52,7 @@ fs.writeFileSync(root+'offline.json',JSON.stringify({start:sha(start),end:sha(en
 const core=['index.html','manifest.webmanifest','wave.svg','cassette.webp','offline.json',...fs.readdirSync(root+'assets').map(x=>'assets/'+x)]
 const version=sha(core.map(f=>sha(fs.readFileSync(root+f))).join('')).slice(0,14)
 const assets=[...core,...packs,'offline-start.txt','offline-end.txt']
+if(assets.length+Object.keys(entries).length+4>20000)throw Error('Too many static assets for Workers Free')
 for(const name of assets)if(fs.statSync(root+name).size>25*1024*1024)throw Error('Asset exceeds Cloudflare limit: '+name)
 const relative=s=>s==='index.html'?'./':'./'+s
 // Preload the original 760 entries. Fetch the large extension only as needed.
