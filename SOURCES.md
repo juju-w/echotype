@@ -61,7 +61,9 @@ Kokoro 使用 [kokoro-onnx 模型发布页](https://github.com/thewh1teagle/koko
 
 ## 代码、工具与界面
 
-随成品分发的前端依赖保留许可全文，详见 [React](licenses/react.txt)、[React DOM](licenses/react-dom.txt)、[Scheduler](licenses/scheduler.txt)、[Lucide React 和 Feather](licenses/lucide-react.txt)、[js-tokens](licenses/js-tokens.txt)、[loose-envify](licenses/loose-envify.txt)。版本由 [package-lock.json](package-lock.json) 固定。网页使用系统字体。首页磁带图为本项目生成，提示音由 Web Audio 实时生成。
+听写、答案和错词本的英文拼写使用 [Nunito](https://github.com/googlefonts/nunito) SemiBold 600，字体版本 3.602。Copyright 2014 The Nunito Project Authors。采用 [SIL Open Font License 1.1](licenses/Nunito.txt)。[仓库内的拉丁字形文件](src/fonts/nunito-latin-600.woff2) 取自 [Google Fonts v32](https://fonts.gstatic.com/s/nunito/v32/XRXI3I6Li01BKofiOc5wtlZ2di8HDGUmdTQ3j6zbXWjgeg.woff2)，原样嵌入网页版与离线版的样式表。SHA-256 为 `42e1ff5021da0127487c838d2f712b905447101ae108f51efe15b8cd5907c28a`。
+
+随成品分发的前端依赖保留许可全文，详见 [React](licenses/react.txt)、[React DOM](licenses/react-dom.txt)、[Scheduler](licenses/scheduler.txt)、[Lucide React 和 Feather](licenses/lucide-react.txt)、[js-tokens](licenses/js-tokens.txt)、[loose-envify](licenses/loose-envify.txt)。版本由 [package-lock.json](package-lock.json) 固定。首页磁带图为本项目生成，提示音由 Web Audio 实时生成。
 
 构建与数据处理工具包括 [Vite](https://github.com/vitejs/vite)、[Wrangler](https://github.com/cloudflare/workers-sdk)、[eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[ONNX Runtime](https://github.com/microsoft/onnxruntime)、[lameenc](https://github.com/chrisstaite/lameenc)、[FFmpeg](https://ffmpeg.org/)、[NumPy](https://numpy.org/)、[SciPy](https://scipy.org/)、[SoundFile](https://github.com/bastibe/python-soundfile)、[PyMuPDF](https://github.com/pymupdf/PyMuPDF) 和 [faster-whisper](https://github.com/SYSTRAN/faster-whisper)。这些工具在构建或离线质检时使用，网页运行不必安装。
 

@@ -120,9 +120,16 @@ nav svg,.scope svg,.sound label svg{width:1em;height:1em}
 .playing .speaker svg{animation:voice .45s ease-in-out infinite alternate}
 .retry{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:14px;color:#ad4015}
 @keyframes voice{to{opacity:.55;transform:scale(.91)}}
-.typing,.correct-word{font-family:Inter,system-ui,sans-serif;font-feature-settings:"cv05","cv08"}
+/* Bundle the same face in the hosted app and the standalone HTML. */
+@font-face{
+  font-family:Nunito;font-style:normal;font-weight:600;font-display:swap;
+  src:url('./fonts/nunito-latin-600.woff2?inline') format('woff2')
+}
+.typing,.outcome strong.correct-word,.listPage .col strong,.answers .row b,.listPage .typo{
+  font-family:Nunito,system-ui,sans-serif;font-weight:600
+}
 .typing{position:absolute;top:52%;left:0;transform:translateY(-50%);width:100%;display:flex;align-items:center;justify-content:center;
-  font-size:min(var(--scale),6.75vw,calc(var(--view)*.108));font-weight:500;line-height:1;cursor:text}
+  font-size:min(var(--scale),6.75vw,calc(var(--view)*.108));line-height:1;cursor:text}
 .typing input{position:absolute;inset:0;opacity:.001;width:100%;height:100%;border:0;z-index:2;outline:none;background:none;color:transparent;caret-color:transparent;font-size:18px}
 .token{--separator:0em;display:flex;gap:.09em;flex-shrink:0;width:calc(var(--word-width) - .09em + var(--separator))}
 .token+.token{--separator:.59em}
@@ -151,7 +158,7 @@ nav svg,.scope svg,.sound label svg{width:1em;height:1em}
 .outcome,.definition{justify-content:center;gap:1em}
 .outcome{font-size:min(1.5em,3.8vh)}
 .outcome strong{display:inline-flex;align-items:center;gap:.48em;font-weight:580}
-.outcome strong.correct-word{display:inline;font-weight:620}
+.outcome strong.correct-word{display:inline}
 /* Celebrate inside the result line. Keep the input, baselines and definition fixed. */
 .solved .cell.right{transition:none}
 .solved .cell:not(.space)>span{animation:reward-hop .29s var(--beat) ease-out}
