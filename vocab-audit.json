@@ -1,0 +1,86 @@
+{
+  "sha256": "d1ecbdf9ee2b920afb6f430ca6b6bb9f559588cf0dff86e04bd255f9390843cc",
+  "rows": 770611,
+  "ielts": 5040,
+  "chinese": 5040,
+  "phonetic": 4794,
+  "both": 4794,
+  "audio": 0,
+  "multiword": 2,
+  "unique_ielts": 5040,
+  "scenes": {
+    "住宿": {
+      "total": 10,
+      "in_ielts": 8,
+      "in_full": 10,
+      "missing_from_ielts": [
+        "landlord",
+        "tenant"
+      ],
+      "missing_from_full": []
+    },
+    "校园": {
+      "total": 10,
+      "in_ielts": 10,
+      "in_full": 10,
+      "missing_from_ielts": [],
+      "missing_from_full": []
+    },
+    "出行": {
+      "total": 10,
+      "in_ielts": 6,
+      "in_full": 10,
+      "missing_from_ielts": [
+        "departure",
+        "journey",
+        "luggage",
+        "passenger"
+      ],
+      "missing_from_full": []
+    },
+    "生活": {
+      "total": 10,
+      "in_ielts": 9,
+      "in_full": 10,
+      "missing_from_ielts": [
+        "february"
+      ],
+      "missing_from_full": []
+    }
+  },
+  "singles": {
+    "total": 40,
+    "in_ielts": 33,
+    "in_full": 40,
+    "missing_from_ielts": [
+      "departure",
+      "february",
+      "journey",
+      "landlord",
+      "luggage",
+      "passenger",
+      "tenant"
+    ],
+    "missing_from_full": []
+  },
+  "phrases": {
+    "total": 10,
+    "in_ielts": 0,
+    "in_full": 9,
+    "missing_from_ielts": [
+      "car park",
+      "credit card",
+      "opening hours",
+      "part time",
+      "post office",
+      "public transport",
+      "single room",
+      "student card",
+      "take notes",
+      "washing machine"
+    ],
+    "missing_from_full": [
+      "student card"
+    ]
+  }
+}

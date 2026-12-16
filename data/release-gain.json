@@ -1,0 +1,6 @@
+{
+  "department": {
+    "gb": {"voice": "bm_fable", "duration": 1.26, "start": 0.857, "end": 0.911, "db": -15},
+    "us": {"voice": "af_bella", "duration": 0.83, "start": 0.667, "end": 0.712, "db": -13}
+  }
+}

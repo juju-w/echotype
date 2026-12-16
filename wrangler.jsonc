@@ -1,0 +1,13 @@
+{
+  "name": "echotype-practice",
+  "main": "backend/worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "ratelimits": [
+    { "name": "CREATE_LIMIT", "namespace_id": "8715901", "simple": { "limit": 10, "period": 60 } },
+    { "name": "AUTH_LIMIT", "namespace_id": "8715902", "simple": { "limit": 10, "period": 60 } },
+    { "name": "MAIL_LIMIT", "namespace_id": "8715903", "simple": { "limit": 1, "period": 60 } }
+  ],
+  "assets": { "directory": "./dist", "binding": "ASSETS" },
+  "d1_databases": [{ "binding": "DB", "database_name": "echotype-progress", "database_id": "55a16820-49cf-4d7e-9ace-c2b1e02a342f" }]
+}

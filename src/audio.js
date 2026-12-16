@@ -1,0 +1,115 @@
+import {useEffect,useRef,useState} from 'react'
+const packs=new Map()
+export function fetchPack(id){
+  if(window.ECHO_AUDIO)return Promise.resolve(window.ECHO_AUDIO[id])
+  if(packs.size>=36&&!packs.has(id))packs.delete(packs.keys().next().value)
+  if(!packs.has(id))packs.set(id,fetch('./audio-'+id+'.json').then(response=>{
+    if(!response.ok)throw Error()
+    return response.json()
+  }).catch(()=>{packs.delete(id);return null}))
+  return packs.get(id)
+}
+let ctx
+export function unlock(){
+  try{
+    if(!ctx)ctx=new AudioContext()
+    if(ctx.state!=='running')ctx.resume().catch(()=>{})
+  }catch{}
+}
+export function cue(kind,level,quiet){
+  if(!level)return
+  unlock()
+  if(!ctx||ctx.state!=='running')return
+  const [hz,end,length,gain]={
+    key:[870,360,.025,.042],bad:[190,120,.082,.08],delete:[600,290,.028,.032],
+    good:[760,1120,.11,.056],miss:[300,178,.13,.055]
+  }[kind]
+  const osc=ctx.createOscillator(),amp=ctx.createGain(),t=ctx.currentTime
+  osc.type=kind==='key'?'triangle':'sine'
+  osc.frequency.setValueAtTime(hz,t)
+  osc.frequency.exponentialRampToValueAtTime(end,t+length)
+  amp.gain.setValueAtTime(.0001,t)
+  amp.gain.linearRampToValueAtTime(gain*level*(quiet?.15:1),t+.003)
+  amp.gain.exponentialRampToValueAtTime(.0001,t+length)
+  osc.connect(amp).connect(ctx.destination);osc.start(t);osc.stop(t+length+.01)
+}
+const buffers=new Map()
+async function decode(word,accent){
+  const key=word.id+'-'+accent
+  if(!buffers.has(key)){
+    if(buffers.size>14)buffers.delete(buffers.keys().next().value)
+    buffers.set(key,fetchPack(word.pack).then(async pack=>{
+      const value=pack?.[word.en]?.[accent]
+      if(!value||!ctx)throw Error()
+      const buffer=await ctx.decodeAudioData(Uint8Array.from(atob(value),c=>c.charCodeAt(0)).buffer)
+      // Keep soft consonants. The older Kokoro clips contain substantial silence.
+      const channel=buffer.getChannelData(0),sr=buffer.sampleRate
+      let from=0,to=channel.length-1
+      while(from<to&&Math.abs(channel[from])<.004)from++
+      while(to>from&&Math.abs(channel[to])<.004)to--
+      const start=Math.max(0,from/sr-.04)
+      return {buffer,start,length:Math.min(buffer.duration,to/sr+.08)-start}
+    }).catch(()=>{buffers.delete(key);return null}))
+  }
+  return buffers.get(key)
+}
+export function prepare(word,accent){
+  if(!word)return
+  if(ctx)decode(word,accent)
+  else fetchPack(word.pack)
+}
+export function usePlayer(){
+  const [status,setStatus]=useState('idle')
+  const [actual,setActual]=useState(null)
+  const state=useRef({sequence:0})
+  const stop=()=>{
+    const s=state.current
+    s.sequence++
+    if(s.source){s.source.onended=null;s.source.stop();s.source=null}
+    if(s.media){
+      s.media.onplaying=s.media.onended=s.media.onerror=null
+      s.media.pause()
+    }
+  }
+  useEffect(()=>stop,[])
+  const play=async(word,candidates,speed)=>{
+    stop()
+    const s=state.current,seq=s.sequence
+    const change=v=>{if(seq===s.sequence)setStatus(v)}
+    unlock();change('loading')
+    setActual(null)
+    let item,accent
+    for(const voice of candidates){
+      item=await decode(word,voice.accent)
+      if(seq!==s.sequence)return
+      if(!item)continue
+      accent=voice.accent
+      setActual({word,voice})
+      break
+    }
+    if(ctx&&ctx.state!=='running'){change('blocked');return}
+    if(!item){change('error');return}
+    // Media elements can keep pitch stable during speed changes. A raw
+    // buffer playback-rate change would transpose the pronunciation.
+    if(speed!==1){
+      const pack=await fetchPack(word.pack)
+      if(seq!==s.sequence)return
+      const media=s.media??=new Audio()
+      media.src='data:audio/mpeg;base64,'+pack[word.en][accent]
+      media.preservesPitch=true
+      media.playbackRate=speed
+      media.currentTime=item.start
+      media.onplaying=()=>change('playing')
+      media.onended=()=>change('idle')
+      media.onerror=()=>change('error')
+      try{await media.play()}catch{change('blocked')}
+      return
+    }
+    const source=s.source=ctx.createBufferSource()
+    source.buffer=item.buffer
+    source.connect(ctx.destination)
+    source.onended=()=>{if(seq===s.sequence){s.source=null;change('idle')}}
+    source.start(0,item.start,item.length);change('playing')
+  }
+  return {status,play,actual,clear:()=>{stop();setStatus('idle');setActual(null)}}
+}

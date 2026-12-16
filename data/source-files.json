@@ -1,0 +1,22 @@
+{
+  "https://github.com/mikigo/english-chinese-words/tree/1dc3ea383c11f8d2862233a745ba48018c65f573": {
+    "books/专八/专八核心词汇.json": "230e619f1a6c402f7e327e87b7ed6b385fd9ecffd630d1418fa626302931fde5",
+    "books/专八/专八真题高频词.json": "181d4b93d1ca94c76d84585ebfa8a1b26d71041cb630c5424519a211f344dc6f",
+    "books/专四/专四核心词汇.json": "8841efd1d51fc770fd1c459f62142d32e15d861eed917a2d559463e94bc9de47",
+    "books/专四/专四真题高频词.json": "57e0dd785cbff869fd537cd0958dc56390993035efc42829504a928b5870fea9",
+    "books/人教版小学/人教版小学英语-三年级上册.json": "fd8a45495e53ed0f2e4327b6e0b08383718939eac827eb0a6bd2bb8d1e13e4bb",
+    "books/人教版小学/人教版小学英语-三年级下册.json": "2e77acc80b795f09baa28685d0aca586a10c2992ca309c745391272f7daf6f07",
+    "books/人教版小学/人教版小学英语-五年级上册.json": "a7a392b2453fba3cd38c0bbe49a4e7802af839b06f008d5fd50c86562d798692",
+    "books/人教版小学/人教版小学英语-五年级下册.json": "505c236d226bb6df3c68d0c1f8538ae8de255f1cfcb24a07e7ad7db8885a826c",
+    "books/人教版小学/人教版小学英语-六年级上册.json": "6ef27f38f57f26efce2c107cf386efd645cfbf8a454dacd1c24edb57de43f53c",
+    "books/人教版小学/人教版小学英语-六年级下册.json": "5094d51e02471f4f2f67f3b4bff30e88d9621262a61ec88b41cf51bde0abebd7",
+    "books/人教版小学/人教版小学英语-四年级上册.json": "0e20e89a65f70dd05ce62843d2d344526b1b97958d1d2f5b03dba2bf52a7ad6d",
+    "books/人教版小学/人教版小学英语-四年级下册.json": "19499b979f9391458bf1d7474430b313fbdfbe385e3a6dd44acdeff115fc4cbb"
+  },
+  "https://github.com/skywind3000/ECDICT/tree/39cfb9672c0906b63569e0453c2e6abfb9ab182a": {
+    "ecdict.csv": "d1ecbdf9ee2b920afb6f430ca6b6bb9f559588cf0dff86e04bd255f9390843cc"
+  },
+  "https://github.com/designfuchen/word-atlas/tree/c54bb96e427c369169a9c92c592d170c97951506": {
+    "data/word-atlas.json": "c892cccac179b3812693282b84f9f0c4653b224f302a111cd2f980e091c91ca5"
+  }
+}

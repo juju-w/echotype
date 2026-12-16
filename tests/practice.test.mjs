@@ -1,0 +1,264 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {parseBooks,stratify,mixedOrder} from '../src/catalog.js'
+import {createHash} from 'node:crypto'
+import recordings from '../src/recordings.json' with {type:'json'}
+import atlas from '../src/voices.json' with {type:'json'}
+import {pronunciation,hasRecording,voiceCandidates} from '../src/voices.js'
+import published from '../src/published.json' with {type:'json'}
+import {makePlan,tasks,difference,feedbackSeconds} from '../src/tasks.js'
+import {project,decode,event,union,markKey,csv} from '../src/core.js'
+
+const raw=readFileSync(new URL('../src/books.txt',import.meta.url),'utf8')
+const c=parseBooks(raw)
+const g=c.groups[c.first]
+const w=c.entries['credit-card']
+test('give extra review time for a miss or a revealed answer',()=>{
+  assert.equal(feedbackSeconds({ok:true,kind:'submitted'}),3)
+  assert.equal(feedbackSeconds({ok:false,kind:'submitted'}),7)
+  assert.equal(feedbackSeconds({ok:false,kind:'reveal'}),7)
+  assert.equal(feedbackSeconds({ok:false,kind:'skip'}),3)
+})
+test('every entry has two local recordings, a sense and both transcriptions',()=>{
+  assert.equal(Object.keys(c.entries).length,15110)
+  const hashes=new Set()
+  for(const p of c.packs){
+    const media=JSON.parse(readFileSync(new URL('../public/audio-'+p.id+'.json',import.meta.url),'utf8'))
+    assert.deepEqual(Object.keys(media),p.words.map(w=>w.en))
+    for(const entry of p.words)for(const accent of ['gb','us']){
+      assert.ok(entry[accent]&&entry.pos&&entry.zh,entry.en)
+      assert.match(entry[accent],/^\/[^/;]+\/$/,entry.en)
+      assert.match(entry.level,/^[ABC][12]$/,entry.en)
+      const bytes=Buffer.from(media[entry.en][accent],'base64')
+      assert.ok(bytes.length>1024,entry.en)
+      const digest=createHash('sha256').update(bytes).digest('hex')
+      assert.ok(!hashes.has(digest),'duplicate track '+entry.en+' '+accent)
+      hashes.add(digest)
+      const info=recordings[entry.en]?.[accent]
+      if(info){
+        assert.equal(info.sha256,digest)
+        assert.equal(entry.voice[accent],'Wikimedia Commons')
+        const file=new URL(info.source).pathname.split('File:')[1]
+        if(file.startsWith('LL-')){
+          assert.ok(file.endsWith('-'+entry.en.replaceAll(' ','_')+'.wav'))
+          assert.ok((accent==='gb'?['Southern-England','London','UK']:['General-American','US']).includes(info.dialect))
+        }else if(entry.en==='increase'&&accent==='us')assert.equal(file,'En-us-increase-noun.ogg')
+        else assert.equal(file,'En-'+(accent==='gb'?'uk':'us')+'-'+entry.en+'.ogg')
+        if(info.via)assert.match(info.inputSha256,/^[0-9a-f]{64}$/)
+        assert.ok(info.license.startsWith('https://creativecommons.org/'))
+        assert.ok(info.author&&info.license&&info.originalSha1)
+      }else assert.equal(entry.voice[accent],atlas.includes(entry.en)?'Word Atlas':'Kokoro')
+      assert.equal(pronunciation(entry,accent).accent,accent)
+    }
+  }
+  assert.ok(Object.keys(recordings).length>200)
+  const bySpelling=new Map(Object.values(c.entries).map(w=>[w.en,w]))
+  for(const word of Object.keys(recordings)){
+    const item=bySpelling.get(word)
+    assert.ok(pronunciation(item,'auto').human)
+  }
+})
+test('prefer a real take without mislabelling the accent or the synthetic fallback',()=>{
+  const d=c.entries.department
+  assert.deepEqual(pronunciation(d,'auto'),{accent:'us',human:true,source:'Wikimedia Commons'})
+  assert.equal(pronunciation(c.entries.wednesday,'auto').accent,'gb')
+  const example={voice:{gb:'Kokoro',us:'Wikimedia Commons'}}
+  assert.equal(pronunciation(example,'gb').human,false)
+  assert.equal(pronunciation(example,'gb',true).accent,'us')
+  assert.equal(pronunciation({voice:{us:'Kokoro',gb:'Kokoro'}},'auto').accent,'gb')
+  for(const phrase of ['credit-card','carbon-dioxide','post-office'])assert.ok(pronunciation(c.entries[phrase],'auto').human)
+})
+test('prefer human, then licensed fallback, then local synthesis, with explicit exclusions',()=>{
+  const mock={voice:{gb:'Kokoro',us:'Word Atlas'}}
+  assert.deepEqual(voiceCandidates(mock,'auto').map(v=>v.source),['Word Atlas','Kokoro'])
+  assert.deepEqual(voiceCandidates(mock,'auto',true),[])
+  assert.deepEqual(voiceCandidates(mock,'gb').map(v=>v.source),['Kokoro'])
+  for(const w of Object.values(c.entries)){
+    const picks=voiceCandidates(w,'auto')
+    assert.equal(picks.length,2)
+    assert.equal(picks[0].human,hasRecording(w))
+    assert.ok(voiceCandidates(w,'auto',true).every(x=>x.human))
+  }
+})
+test('recorded groups use the original subjects and resume separately',()=>{
+  for(const b of c.books){
+    const recordings=b.ids.filter(id=>hasRecording(c.entries[id]))
+    assert.deepEqual(b.human.flatMap(g=>g.ids).sort(),recordings.sort())
+    for(const g of b.human){
+      assert.ok(g.ids.length<=20)
+      for(const id of g.ids)for(const a of ['auto','gb','us'])assert.ok(pronunciation(c.entries[id],a,true).human)
+    }
+  }
+  const group=c.books[0].human[0]
+  const plan=makePlan(c,group,'spell')
+  const v=project([event('start',plan)],c)
+  assert.equal(homeProgress(c,v).group.id,group.id)
+  assert.equal(v.sessions.size,1)
+})
+test('reproducible mixed groups without replacement or reliance on input order',()=>{
+  for(const b of c.books){
+    const ids=b.mix.flatMap(x=>x.ids)
+    assert.deepEqual([...ids].sort(),[...b.ids].sort())
+    assert.equal(new Set(ids).size,ids.length)
+    assert.ok(b.mix.every(g=>g.ids.length>=19&&g.ids.length<=20))
+    assert.equal(b.mix.length,Math.ceil(b.ids.length/20))
+    const words=b.ids.map(id=>c.entries[id])
+    assert.deepEqual(b.mix.map(g=>g.ids),published[b.id])
+    assert.deepEqual(mixedOrder({...b,ids:[...b.ids].reverse()},c.entries),published[b.id])
+    assert.deepEqual(stratify([...words].reverse(),20,b.id+'-v1'),stratify(words,20,b.id+'-v1'))
+    assert.ok(stratify(words,17,b.id).every(x=>x.length<=17))
+  }
+  const counts=c.books[0].mix.map(g=>g.ids.filter(id=>c.entries[id].en.includes(' ')).length)
+  assert.equal(counts.reduce((sum,n)=>sum+n,0),205)
+  assert.deepEqual(counts.slice(12),Array(18).fill(10))
+})
+test('the original 400 positions are frozen and the new listening groups are reproducible',()=>{
+  const fingerprints=['5fe241d0f2fc83ebd1d1a3a10971b994d613b6501f29b0164609bf51aa5ed933',
+    'd1f3d40e6c8a3ba0224506ae8df7b5795ba95e334c40981b9044357e94ba0a91',
+    '4a6848998d1ccaf1167abba1c124dc932d7ae776eef7559678146f96074b71c9']
+  for(const [i,b] of c.books.slice(0,3).entries()){
+    const prior=published[b.id].slice(0,i?4:12)
+    assert.equal(createHash('sha256').update(JSON.stringify(prior)).digest('hex'),fingerprints[i])
+    assert.deepEqual(mixedOrder(b,c.entries,prior),published[b.id])
+    assert.deepEqual(b.topics.flatMap(g=>g.ids),b.id==='cet4'?b.ids.slice(0,80):b.ids)
+    assert.equal(new Set(b.topics.map(g=>g.id)).size,b.topics.length)
+  }
+  assert.equal(c.books[0].topics.length,30)
+  for(const group of c.books[0].topics.slice(12)){
+    assert.equal(group.ids.length,20)
+    assert.equal(group.ids.filter(k=>c.entries[k].en.includes(' ')).length,10)
+  }
+})
+test('all Atlas terms can be entered, recorded and resumed with stable references',()=>{
+  const full=c.books.find(b=>b.id==='atlas')
+  assert.equal(full.ids.length,7298)
+  assert.equal(full.mix.length,365)
+  assert.deepEqual(full.topics.flatMap(g=>g.ids),full.ids)
+  assert.equal(new Set(full.topics.map(g=>g.name)).size,full.topics.length)
+  const original=new Set(c.books.slice(0,3).flatMap(b=>b.topics.flatMap(g=>g.ids)))
+  assert.equal(full.ids.filter(id=>original.has(id)).length,516)
+  for(const g of full.mix){
+    const plan=makePlan(c,g,'spell')
+    const start=event('start',plan)
+    assert.deepEqual(decode({v:2,events:[start]},c),[start])
+    for(const key of g.ids){
+      const w=c.entries[key]
+      assert.equal(tasks.spell.assess(w,tasks.spell.clean(w,w.en)).ok,true,w.en)
+    }
+  }
+})
+test('all books keep stable ids, support typing and have specific source records',()=>{
+  assert.deepEqual(Object.fromEntries(c.books.map(b=>[b.id,b.ids.length])),{
+    listening:600,academic:80,cet4:3871,atlas:7298,primary:816,junior:1603,
+    senior:3677,pet:2547,oxford:3461,cet6:5407,ielts:5040,tem4:4340,tem8:12410
+  })
+  const read=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'))
+  const source=Object.values(read('data/lexical-sources.json')).flat().sort()
+  assert.deepEqual(source,Object.values(c.entries).map(w=>w.en.toLowerCase()).sort())
+  const real=read('src/human-published.json')
+  for(const b of c.books){
+    assert.deepEqual(b.human.map(g=>g.ids),real[b.id])
+    for(const g of b.mix){
+      const first=event('start',makePlan(c,g,'spell'))
+      assert.deepEqual(decode({v:2,events:[first]},c),[first])
+    }
+  }
+  for(const w of Object.values(c.entries)){
+    assert.ok(tasks.spell.assess(w,tasks.spell.clean(w,w.en)).ok,w.en)
+    assert.match(w.zh,/[一-龥]/,w.en)
+    assert.ok(!/[|\n]/.test(w.zh),w.en)
+  }
+})
+test('dictation plans keep the same order online and offline and cover every word',()=>{
+  assert.deepEqual(Object.keys(tasks),['spell'])
+  for(const group of Object.values(c.groups)){
+    const a=makePlan(c,group,'spell','attempt',true)
+    assert.deepEqual(a,makePlan(c,group,'spell','attempt',true))
+    assert.deepEqual([...a.order].sort(),[...group.ids].sort())
+  }
+})
+test('spell normalization, replacement, insertion and omission',()=>{
+  assert.ok(tasks.spell.assess(w,'Credit Card').ok)
+  assert.ok(!tasks.spell.assess(w,'credit cart').ok)
+  assert.deepEqual(difference(w.en,'credit cart'),{expected:[10],actual:[10]})
+  assert.deepEqual(difference('credit','creit'),{expected:[3],actual:[]})
+  assert.deepEqual(difference('credit','crexdit'),{expected:[],actual:[3]})
+})
+test('legacy v1 mapping is frozen and re-import is idempotent',()=>{
+  const old={v:1,last:{id:3,at:88},groups:{3:{run:2,answers:[{ok:true,at:23}]}},mistakes:{66:{active:true,typed:'credit cart',at:44}}}
+  const rows=decode(old,c)
+  const view=project(union(rows,decode(old,c)),c)
+  assert.equal(view.marks.get('spell:credit-card').response,'credit cart')
+  assert.equal(view.sessions.get(view.current).done.size,1)
+  assert.equal(view.sessions.get(view.current).plan.order[0],'appointment')
+  assert.equal(view.sessions.get(view.current).plan.order[6],'credit-card')
+  assert.deepEqual(decode({v:2,events:rows},c),rows)
+  assert.throws(()=>decode({v:2,events:[{type:'answer'}]},c))
+  assert.throws(()=>decode({v:3},c))
+})
+test('order-independent sync, new runs retain mistakes',()=>{
+  const p=makePlan(c,g,'spell')
+  const start=event('start',p)
+  const word=p.order[0]
+  const a=event('answer',{mode:'spell',run:p.run,group:g.id,word,response:'typo',ok:false,kind:'submitted'})
+  const b=event('answer',{...a,word:p.order[1],ok:true})
+  const history=union([a,start],[start,b,a])
+  assert.equal(history.length,3)
+  const view=project(history,c)
+  assert.equal(view.sessions.get(view.current).done.size,2)
+  assert.equal(view.marks.get(markKey('spell',word)).active,true)
+  assert.match(csv([a],c.entries),/typo/)
+  const restart={...event('start',makePlan(c,g,'spell','new',true)),at:start.at+10}
+  const next=project([restart,...history],c)
+  assert.equal(next.sessions.get(next.current).done.size,0)
+  assert.equal(next.marks.get(markKey('spell',word)).active,true)
+})
+test('newer modules can be backed up without dropping past progress',()=>{
+  const newer=event('start',{...makePlan(c,g,'spell'),mode:'long-sentence',version:3})
+  const [preserved]=decode({v:2,events:[newer]},c)
+  assert.deepEqual(project([preserved],c).incompatible,[newer])
+})
+test('a book without topic metadata supports mixed practice on its own',()=>{
+  const mini=parseBooks('#高中词表\ncredit card 信用卡|landlord 房东\npostcode 邮政编码')
+  const b=mini.books[0]
+  assert.equal(b.topics.length,0)
+  assert.equal(b.mix.length,1)
+  assert.deepEqual(makePlan(mini,b.mix[0],'spell').order.sort(),['credit-card','landlord','postcode'])
+})
+test('review can contain one miss and keeps the separate words of a phrase',()=>{
+  const plan=makePlan(c,{id:'review',ids:['credit-card']},'spell')
+  assert.deepEqual(plan.order,['credit-card'])
+  assert.equal(tasks.spell.clean(w,'CrEdiT cArD!'),'credit card')
+  assert.equal(tasks.spell.prepare(w),'credit card')
+  assert.deepEqual(difference('credit card','creditcard'),{expected:[6],actual:[]})
+})
+
+import {homeProgress} from '../src/home.js'
+test('home recommends the first group, resumes it, then suggests the next unfinished group',()=>{
+  const plan=makePlan(c,g,'spell','home')
+  const events=[event('start',plan)]
+  const read=()=>homeProgress(c,project(events,c))
+  assert.equal(homeProgress(c,project([],c)).group.id,g.id)
+  const attempt=word=>event('answer',{mode:plan.mode,group:plan.group,word,run:plan.run,ok:true,kind:'submitted',response:c.entries[word].en})
+  events.push(...plan.order.slice(0,7).map(attempt))
+  assert.equal(read().count,7)
+  assert.equal(read().books[0].practised,7)
+  events.push(...plan.order.slice(7).map(attempt))
+  assert.equal(read().group.id,c.books[0].mix[1].id)
+  assert.equal(read().advanced,true)
+  assert.equal(read().count,0)
+  assert.equal(read().books[0].practised,20)
+})
+test('topic resume keeps its group and book progress counts a word only once',()=>{
+  const book=c.books[0],id=g.ids[0]
+  const topic=book.topics.find(group=>group.ids.includes(id))
+  const events=[g,topic].flatMap((group,i)=>{
+    const plan=makePlan(c,group,'spell','repeat-'+i)
+    return [event('start',{...plan}),event('answer',{mode:'spell',group:group.id,run:plan.run,word:id,kind:'submitted',ok:false,response:'x'})]
+  }).map((x,i)=>({...x,at:5+i}))
+  const state=homeProgress(c,project(events,c))
+  assert.equal(state.group.id,topic.id)
+  assert.equal(state.count,1)
+  assert.equal(state.books[0].practised,1)
+})

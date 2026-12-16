@@ -1,0 +1,344 @@
+import React,{useState,useEffect,useLayoutEffect,useMemo,useRef} from 'react'
+import {createRoot} from 'react-dom/client'
+import {Volume2,Settings as Gear,UserRound,CircleCheck,CircleX,RotateCw,Cloud,ChevronDown,ArrowRight} from 'lucide-react'
+import raw from './books.txt?raw'
+import {pronunciation,voiceCandidates} from './voices.js'
+import {parseBooks,seriesFor} from './catalog.js'
+import {project,event,markKey,sessionKey} from './core.js'
+import {tasks,makePlan} from './tasks.js'
+import {useProgress,read,save} from './storage.js'
+import {usePlayer,prepare,unlock,cue} from './audio.js'
+import {presenters,Scope,Sound,Feedback} from './Exercises.jsx'
+import {Clock,Modal,Account,Library,Settings,Notebook} from './Panels.jsx'
+import {Home} from './Home.jsx'
+import {homeProgress} from './home.js'
+import './style.css'
+
+const catalog=parseBooks(raw)
+const {groups,books,entries}=catalog
+const file=location.protocol==='file:'
+const normalPlan=makePlan(catalog,groups[catalog.first],'spell')
+const initial={plan:normalPlan,done:new Map()}
+const route=()=>location.hash==='#practice'?'practice':location.hash==='#notebook'?'notebook':'home'
+
+function usePageKey(handler){
+  const latest=useRef(handler)
+  useLayoutEffect(()=>{latest.current=handler})
+  useEffect(()=>{
+    const dispatch=e=>latest.current(e)
+    window.addEventListener('keydown',dispatch)
+    return ()=>window.removeEventListener('keydown',dispatch)
+  },[])
+}
+
+function useViewport(){
+  const [hidden,hide]=useState(document.hidden)
+  useLayoutEffect(()=>{
+    const root=document.documentElement,viewport=window.visualViewport
+    const bounds=()=>{
+      if(viewport&&viewport.scale!==1)return
+      const h=Math.round(viewport?.height||innerHeight)
+      root.style.setProperty('--view',h+'px')
+      root.classList.toggle('compact',innerWidth<760&&(h<590||innerHeight-h>105))
+      root.classList.toggle('short',h<405)
+      if(viewport?.offsetTop&&document.activeElement?.matches('.typing input'))window.scrollTo(0,0)
+    }
+    const visibility=()=>hide(document.hidden)
+    bounds()
+    viewport?.addEventListener('resize',bounds)
+    viewport?.addEventListener('scroll',bounds)
+    window.addEventListener('resize',bounds)
+    document.addEventListener('visibilitychange',visibility)
+    return ()=>{
+      viewport?.removeEventListener('resize',bounds)
+      viewport?.removeEventListener('scroll',bounds)
+      window.removeEventListener('resize',bounds)
+      document.removeEventListener('visibilitychange',visibility)
+    }
+  },[])
+  return hidden
+}
+
+function Study({progress}){
+  const {events,append,account,localError}=progress
+  const view=useMemo(()=>project(events,catalog),[events])
+  const [selected,setSelected]=useState(view.current)
+  const [pinned,pin]=useState(null)
+  const autoAdvance=useRef(-Infinity)
+  const [prefs,setPrefs]=useState(()=>({accent:'auto',speed:1,volume:.5,auto:true,...read('echo:prefs:v2',{})}))
+  const [panel,setPanel]=useState('')
+  const [page,setPage]=useState(route)
+  const home=page==='home',notebook=page==='notebook',practising=page==='practice'
+  const [picker,setPicker]=useState(null)
+  const overview=useMemo(()=>home?homeProgress(catalog,view):null,[home,view])
+  const [review,setReview]=useState(null)
+  const [typed,setTyped]=useState('')
+  const [answer,setAnswer]=useState(null)
+  const [replaying,setReplaying]=useState(false)
+  const [started,start]=useState(false)
+  const [epoch,resetTime]=useState(0)
+  const [cached,ready]=useState(file)
+  const input=useRef(),lock=useRef(false),pending=useRef(null)
+  const navigating=useRef(false)
+  const player=usePlayer()
+  const hidden=useViewport()
+  const session=view.sessions.get(selected||view.current)||initial
+  // Sync can finish a question or restart a group on another device while
+  // the learner is typing. Keep the prompt stable until leaving the result.
+  const active=review||(pinned&&pinned.session.plan.run!==session.plan.run?pinned.session:session)
+  const {plan,done}=active
+  const {mode,order}=plan
+  const task=tasks[mode],Presenter=presenters[mode]
+  const group=groups[plan.group]||groups[session.plan.group]
+  const book=books.find(b=>b.id===group.book)
+  const id=answer?.word||pinned?.id||order.find(k=>!done.has(k))
+  const word=entries[id],index=order.indexOf(id)
+  const humanOnly=practising&&(review?review.humanOnly:group.kind==='human')
+  const currentVoice=word&&(player.actual?.word===word?player.actual.voice:pronunciation(word,prefs.accent,humanOnly))
+  const marked=!!view.marks.get(markKey(mode,id))?.active
+  const wrong=order.filter(k=>done.has(k)&&!done.get(k).ok)
+  const score=done.size-wrong.length
+  const playing=player.status==='playing'||player.status==='loading'
+  const update=p=>{const v={...prefs,...p};setPrefs(v);save('echo:prefs:v2',v)}
+  const focus=()=>{navigating.current=false;input.current?.focus({preventScroll:true})}
+  function pinPrompt(subject){
+    if(review)return
+    setSelected(sessionKey(session.plan.mode,session.plan.group))
+    pin({id:subject,session})
+  }
+  const play=(w=word,p=prefs,advancing=false)=>{
+    if(!w)return
+    if(answer&&!advancing&&w===word)setReplaying(true)
+    if(practising&&(word||advancing)){
+      if(advancing||(!pinned&&!answer))pinPrompt(w.id)
+      focus();start(true)
+    }
+    player.play(w,voiceCandidates(w,p.accent,humanOnly),p.speed)
+  }
+  function clear(){
+    pin(null);setTyped('');setAnswer(null);setReplaying(false);lock.current=false;player.clear()
+  }
+  function reset(){
+    clear();resetTime(x=>x+1);start(false)
+  }
+  function open(name){
+    player.clear();setPanel(name)
+  }
+  function close(){setPanel('');setPicker(null)}
+  function choose(target,kind='mix'){
+    setPicker(target?{book:target,kind}:null)
+    open(target?'选择分组':'选择词库')
+  }
+  function navigate(to){
+    if(route()!==to)history.pushState({from:page},'','#'+to)
+    setPage(to)
+    window.scrollTo(0,0)
+  }
+  function switchPage(to){
+    pending.current=null
+    reset();close();setReview(null);setSelected(null);navigate(to)
+  }
+  useEffect(()=>{
+    const back=()=>switchPage(route())
+    window.addEventListener('popstate',back)
+    return ()=>window.removeEventListener('popstate',back)
+  },[])
+  const loadPlan=p=>{
+    unlock();reset();navigate('practice');close()
+    pending.current=p
+  }
+  function go(g,kind=mode,restart=false,shuffle=false){
+    const k=sessionKey(kind,g.id)
+    const previous=view.sessions.get(k)
+    const p=(!restart&&previous?.plan)||makePlan(catalog,g,kind,crypto.randomUUID(),shuffle)
+    loadPlan(p)
+    setReview(null);setSelected(k)
+    append([event('start',p)])
+  }
+  function reviewWords(ids,kind){
+    const g={id:'review',ids}
+    const plan=makePlan(catalog,g,kind,crypto.randomUUID())
+    loadPlan(plan)
+    setReview({plan,done:new Map(),humanOnly})
+  }
+  function toggle(subject,skill){
+    const previous=view.marks.get(markKey(skill,subject))
+    append([event('mark',{word:subject,mode:skill,response:previous?.response||'',active:!previous?.active})])
+  }
+  function finish(value,kind='submitted'){
+    if(lock.current||!word||answer||!practising||panel)return
+    lock.current=true
+    const result=event('answer',{mode,version:plan.version,group:plan.group,run:plan.run,word:id,
+      kind,...task.assess(word,value)})
+    const batch=[]
+    if(review)setReview({...review,done:new Map(done).set(id,result)})
+    else if(session===initial)batch.push(event('start',plan))
+    batch.push(result)
+    append(batch)
+    setAnswer(result);start(true)
+    cue(result.ok?'good':'miss',prefs.volume,playing)
+  }
+  function type(value){
+    if(answer||!word||panel||!practising||lock.current)return
+    const v=task.clean(word,value)
+    if(v===typed)return
+    if(!started&&!typed&&v)play()
+    else if(!pinned)pinPrompt(id)
+    start(true);setTyped(v)
+    if(v===task.prepare(word))finish(v)
+    else cue(v.length<typed.length?'delete':v.at(-1)===task.prepare(word)[v.length-1]?'key':'bad',prefs.volume,playing)
+  }
+  function next(automatic=false){
+    if(!answer||!lock.current)return
+    if(automatic===true)autoAdvance.current=performance.now()
+    const latest=review||session
+    const nextID=latest.plan.order.find(k=>!latest.done.has(k))
+    clear()
+    if(nextID)play(entries[nextID],prefs,true)
+  }
+  function keydown(e){
+    if(e.isComposing||e.nativeEvent?.isComposing||e.ctrlKey||e.altKey||e.metaKey||panel||!practising||!word)return
+    const key=e.key
+    if(key==='Escape'){navigating.current=true;input.current?.blur();return}
+    // A click on blank space blurs the input. Keep Tab available there while
+    // preserving native navigation from controls, Shift+Tab and Escape.
+    if(key==='Tab'&&!e.shiftKey&&(e.target===input.current||(!navigating.current&&e.target===document.body))){
+      e.preventDefault()
+      if(!e.repeat)play()
+      return
+    }
+    if(key==='Enter'||key==='ArrowRight'){
+      e.preventDefault()
+      if(e.repeat||(!answer&&!typed&&performance.now()-autoAdvance.current<250))return
+      if(answer)next()
+      else if(key==='ArrowRight')finish(typed,'skip')
+      else finish(typed,typed?'submitted':'reveal')
+    }
+  }
+  useEffect(()=>{
+    if(!playing)setReplaying(false)
+  },[playing])
+  usePageKey(e=>{
+    if(e.defaultPrevented||e.target===input.current||panel||!practising||!word||e.metaKey||e.altKey||e.ctrlKey||e.isComposing)return
+    if(e.target.closest('select, textarea, input, [contenteditable]'))return
+    if(e.target.closest('button,a')&&['Enter',' '].includes(e.key))return
+    if(mode==='spell'&&/^[a-zA-Z. '\-]$/.test(e.key)){
+      e.preventDefault();focus();type(typed+e.key)
+    }else if(mode==='spell'&&e.key==='Backspace'){
+      e.preventDefault();focus();type(typed.slice(0,-1))
+    }else keydown(e)
+  })
+  useEffect(()=>{
+    if(mode!=='spell'||hidden||panel||!practising||answer||!word||typed.length!==word.en.length)return
+    const timer=setTimeout(()=>finish(typed),700)
+    return ()=>clearTimeout(timer)
+  },[mode,hidden,panel,practising,answer,word,typed])
+  useLayoutEffect(()=>{
+    if(panel||!practising||!word)return
+    if(pending.current&&pending.current.run===plan.run){
+      pending.current=null;focus();play()
+    }else if(window.matchMedia('(pointer:fine)').matches)focus()
+    prepare(word,currentVoice.accent)
+    const upcoming=entries[order[index+1]]
+    if(upcoming)prepare(upcoming,pronunciation(upcoming,prefs.accent,humanOnly).accent)
+  },[id,plan,panel,practising,prefs.accent])
+  useEffect(()=>{
+    if(hidden)player.clear()
+  },[hidden])
+  useEffect(()=>{
+    if(!file&&'serviceWorker' in navigator&&import.meta.env.PROD){
+      navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>ready(true)).catch(()=>ready(false))
+    }
+  },[])
+  const after=()=>{reset();setReview(null);setSelected(null)}
+  const restart=()=>review?reviewWords(order,mode):go(group,mode,true)
+  const subsequent=seriesFor(book,group.kind)[group.n]
+  function answerRow(k){
+    const result=done.get(k),subject=entries[k]
+    const typo=result&&!result.ok&&task.describe(result,entries)
+    return <button key={k} className="row" onClick={()=>play(subject)} aria-label={'重听 '+subject.en}>
+      <Volume2 className="answer-play"/>
+      <b className={result?.ok?'right':''}>{subject.en}</b>
+      {typo&&<span className="typo">{typo}</span>}
+      <span className="meaning">{subject.zh}</span>
+    </button>
+  }
+  return <div className={'app '+(home?'home':notebook||!word?'listing':'practice')+' '+mode+(prefs.reduceMotion?' reduce-motion':'')}
+    onPointerDown={e=>{
+      navigating.current=false
+      if(practising)unlock()
+      if(e.target===input.current&&!started&&word)play()
+      if(input.current===document.activeElement&&e.target.closest('.hints button,.sound button,.feedback button'))e.preventDefault()
+    }}>
+    <header>
+      <button className="brand" onClick={()=>switchPage('home')}><img src={window.ECHO_LOGO||'./wave.svg'} alt=""/>EchoType</button>
+      <nav>
+        <button className={home?'active':''} onClick={()=>switchPage('home')}>首页</button>
+        <button className={practising?'active':''} onClick={()=>practising?open('练习菜单'):choose()}>练习<ChevronDown/></button>
+        <button className={notebook?'active':''} onClick={()=>switchPage('notebook')}>错词本</button>
+      </nav>
+      <div className="tools">
+        <button aria-label="练习设置" onClick={()=>open('练习设置')}><Gear/></button><i className="divider"/>
+        <button className="account-link" aria-label="登录同步" title={account?progress.status:'登录同步'} onClick={()=>open('登录同步')}>{account?<Cloud/>:<UserRound/>}{home&&!file&&<span>{account?'账号':'登录'}</span>}</button>
+      </div>
+    </header>
+    {localError&&<div role="alert" className="warning">{localError}</div>}
+    {view.incompatible.length>0&&<div className="warning">部分记录来自其他版本，暂未显示，原记录已保留。</div>}
+    {home?<Home progress={overview} {...{prefs,update,choose}} start={g=>go(g,overview.mode)}/>:
+      notebook?<Notebook marks={view.marks} entries={entries} play={play} review={reviewWords} toggle={toggle} mode={mode}
+        fromPractice={history.state?.from==='practice'} back={()=>switchPage(history.state?.from==='practice'?'practice':'home')}/>:
+      !word?<main className="summary listPage">
+        <CircleCheck/>
+        <p className="context-line">{review?'错词本':book.name+' · '+group.name}</p>
+        <h1>{review?'本轮复习完成':'本组练习完成'}</h1>
+        <div className="numbers">
+          <span>正确 <b className="right">{score}</b></span><span>错误 <b className={wrong.length?'wrong':''}>{wrong.length}</b></span>
+          <span>正确率 <b>{Math.round(score/order.length*100)}%</b></span>
+        </div>
+        <div className="actions">
+          {!!wrong.length&&<button onClick={()=>reviewWords(wrong,mode)}>只练错词 · {wrong.length}</button>}
+          <button onClick={restart}>重新练习</button>
+          {review?<button className="primary" onClick={()=>switchPage('practice')}>返回练习</button>:
+            subsequent?<button className="primary" onClick={()=>go(subsequent,mode)}>下一组<ArrowRight/></button>:
+              <button className="primary" onClick={()=>open('选择词库')}>选择词库</button>}
+        </div>
+        {wrong.length>0&&<section className="answers mistakes">
+          <h2>本轮错词</h2>{wrong.map(answerRow)}
+        </section>}
+        {score>0&&<details className="answers"><summary>{wrong.length?'查看答对的词':'查看本组答案'}</summary>{order.filter(k=>done.get(k)?.ok).map(answerRow)}</details>}
+      </main>:<>
+        <main className="stage">
+          <Scope {...{group,book,index,open,review}} total={order.length}/>
+          <Sound {...{word,prefs,humanOnly,currentVoice,status:player.status}} play={()=>play()} change={p=>{update(p);play(word,{...prefs,...p})}}/>
+          <Presenter {...{word,typed,answer,input,keydown}} change={type}/>
+          <Feedback {...{answer,word,marked,next}} prefs={{...prefs,accent:currentVoice.accent}} play={()=>play()} toggle={()=>toggle(id,mode)}
+            hold={!!(hidden||panel||(playing&&replaying))} submit={(_,kind)=>finish(typed,kind)}/>
+        </main>
+        <footer><span className="right"><CircleCheck/>正确 {score}</span><span className="wrong"><CircleX/>错误 {wrong.length}</span>
+          <Clock running={started} count={!panel&&!hidden} reset={epoch}/>
+          <button onClick={()=>open('重新练习')}><RotateCw/>重新练习</button>
+        </footer>
+      </>}
+    {panel&&<Modal title={panel} close={close}>
+      {panel==='练习菜单'&&<>
+        {['首页','选择词库','选择分组','错词本','练习设置','登录同步','重新练习'].map(name=>
+          <button key={name} className="row" onClick={()=>name==='首页'?switchPage('home'):name==='错词本'?switchPage('notebook'):open(name)}>{name}<ArrowRight/></button>)}
+      </>}
+      {panel==='登录同步'&&<Account {...{progress,close,after}}/>}
+      {panel==='重新练习'&&<>
+        <p>本组将开始新一轮练习，历史记录和错词本都会保留。</p>
+        <div className="actions"><button onClick={close}>取消</button>
+        {!review&&<button onClick={()=>go(group,mode,true,true)}>组内乱序</button>}<button className="primary" onClick={restart}>从头开始</button></div>
+      </>}
+      {['选择词库','选择分组'].includes(panel)&&<Library {...{catalog,mode,view,go}} group={overview?.group||group}
+        book={picker?.book||book} initialKind={picker?.kind} startBook={panel==='选择分组'}/>}
+      {panel==='练习设置'&&<Settings {...{prefs,update,progress,catalog,cached,after}}/>}
+    </Modal>}
+  </div>
+}
+function App(){
+  const progress=useProgress(catalog)
+  if(!progress.events)return <div className="summary">{progress.localError||'正在打开练习…'}</div>
+  return <Study progress={progress}/>
+}
+createRoot(document.getElementById('root')).render(<App/>)

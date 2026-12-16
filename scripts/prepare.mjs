@@ -1,0 +1,55 @@
+import {packSeparator} from '../src/offline.js'
+import fs from 'node:fs'
+import {createHash} from 'node:crypto'
+import {parseBooks} from '../src/catalog.js'
+import recordings from '../src/recordings.json' with {type:'json'}
+
+const root='dist/'
+const get=file=>fs.readFileSync(root+file,'utf8')
+const sha=data=>createHash('sha256').update(data).digest('hex')
+const html=get('index.html')
+const packs=fs.readdirSync(root).filter(x=>/^audio-\d+\.json$/.test(x)).sort((a,b)=>parseInt(a.slice(6))-parseInt(b.slice(6)))
+const {packs:groups,entries}=parseBooks(fs.readFileSync('src/books.txt','utf8'))
+if(packs.length!==groups.length)throw Error('Missing audio packs')
+const script=get(html.match(/src="\.\/(assets\/[^"]+\.js)"/)[1])
+const css=get(html.match(/href="\.\/(assets\/[^"]+\.css)"/)[1])
+const image=(name,type)=>'data:image/'+type+';base64,'+fs.readFileSync(root+name).toString('base64')
+const template=html.replace(/<script[^>]+><\/script>/,'').replace(/<link [^>]+>/g,'')
+  .replace('</head>',()=>'<style>'+css+'</style></head>')
+const [before,after]=template.split('</body>')
+const start=before+'<script>window.ECHO_CASSETTE="'+image('cassette.webp','webp')+'";window.ECHO_LOGO="'+image('wave.svg','svg+xml')+'";window.ECHO_AUDIO=[];window.ECHO_AUDIO.push('
+const end=');</script><script>'+script.replace(/<\/script/gi,'<\\/script')+'</script></body>'+after
+fs.writeFileSync(root+'offline-start.txt',start)
+fs.writeFileSync(root+'offline-end.txt',end)
+fs.mkdirSync('offline',{recursive:true})
+const dest='offline/EchoType.html'
+fs.writeFileSync(dest,start)
+const parts=[]
+for(const [i,file] of packs.entries()){
+  const raw=fs.readFileSync(root+file)
+  const pack=JSON.parse(raw)
+  if(file!=='audio-'+i+'.json'||raw.includes('<')||Object.keys(pack).length!==groups[i].words.length)
+    throw Error('Invalid audio package '+file)
+  for(const w of groups[i].words)for(const lang of ['us','gb']){
+    const data=Buffer.from(pack[w.en]?.[lang]||'','base64')
+    const note=recordings[w.en]?.[lang]
+    if(note&&sha(data)!==note.sha256)throw Error('录音文件不符 '+w.en+' '+lang)
+    if(data.length<1024)throw Error(w.en+' '+lang)
+  }
+  if(i)fs.appendFileSync(dest,packSeparator)
+  fs.appendFileSync(dest,raw)
+  parts.push(sha(raw))
+}
+fs.appendFileSync(dest,end)
+const size=fs.statSync(dest).size
+fs.writeFileSync(root+'offline.json',JSON.stringify({start:sha(start),end:sha(end),parts,size}))
+const core=['index.html','manifest.webmanifest','wave.svg','cassette.webp','offline.json',...fs.readdirSync(root+'assets').map(x=>'assets/'+x)]
+const version=sha(core.map(f=>sha(fs.readFileSync(root+f))).join('')).slice(0,14)
+const assets=[...core,...packs,'offline-start.txt','offline-end.txt']
+for(const name of assets)if(fs.statSync(root+name).size>25*1024*1024)throw Error('Asset exceeds Cloudflare limit: '+name)
+const relative=s=>s==='index.html'?'./':'./'+s
+// Preload the original 760 entries. Fetch the large extension only as needed.
+const prefetch=[...core,...packs.slice(0,38)].map(relative)
+const sw=fs.readFileSync('scripts/sw.js','utf8')
+fs.writeFileSync(root+'sw.js','const version='+JSON.stringify(version)+'\nconst preload='+JSON.stringify(prefetch)+'\nconst assets='+JSON.stringify(assets.map(relative))+'\n'+sw)
+console.log('Offline '+version+' • '+Object.keys(entries).length+' entries • '+packs.length+' packs • '+(size/1048576).toFixed(2)+' MiB')
