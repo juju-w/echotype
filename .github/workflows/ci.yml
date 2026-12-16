@@ -32,6 +32,17 @@ jobs:
         run: git diff --exit-code --stat -- data/听写词库.csv
       - name: Check Worker packaging
         run: npx --no-install wrangler deploy --dry-run
+      - name: Deploy EchoType to Cloudflare
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'juju-w/echotype'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.ECHOTYPE_DEPLOY_TOKEN }}
+        run: |
+          test -n "$CLOUDFLARE_ACCOUNT_ID" && test -n "$CLOUDFLARE_API_TOKEN" || {
+            echo "::error::Missing Cloudflare deployment configuration"
+            exit 1
+          }
+          npx --no-install wrangler deploy --name echotype-practice --message "GitHub Actions $GITHUB_SHA"
       - name: Deliver standalone edition
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

@@ -72,6 +72,10 @@ CHOKIDAR_USEPOLLING=1 CHOKIDAR_INTERVAL=5000 npm run preview -- --ip 127.0.0.1 -
 
 [GitHub Actions](.github/workflows/ci.yml) 在推送 main 或发起 PR 时安装锁定的依赖、运行测试、构建、检查导出词表与 Worker 打包。main 构建提供保留 1 天的独立 HTML 构件，推送 v 开头的版本标签自动发布 GitHub Release。私有仓库的构件和发布文件需要仓库权限。
 
+只有推送到 `juju-w/echotype` 的 `main` 分支并通过以上检查，才会将本次构建部署到 `echotype-practice`。Cloudflare 版本说明中保留 Git 提交哈希。PR、版本标签和手动运行检查不会触发生产部署。
+
+部署步骤从仓库变量 `CLOUDFLARE_ACCOUNT_ID` 读取账户编号，从 Actions 加密密钥 `ECHOTYPE_DEPLOY_TOKEN` 读取部署令牌。令牌权限为该 Worker 的 Individual Workers Editor。更新时在 Worker 设置的「外部 CI/CD 的 API 令牌」中创建同范围令牌，替换仓库密钥，确认新部署生效后撤销旧令牌。现用令牌有效期 90 天，请在 2027 年 3 月 17 日前轮换。到期不会中断已部署站点的运行。
+
 Cloudflare 项目配置见 [wrangler.jsonc](wrangler.jsonc)。已绑定 D1 的环境可运行 `npm run deploy` 发布构建产物。新环境先创建自己的 D1 数据库并替换绑定，再执行 [schema.sql](backend/schema.sql)。部署令牌、本地密钥、进度与用户邮箱不应提交。
 
 ## 系统边界
