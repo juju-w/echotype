@@ -1,10 +1,10 @@
 import {accents} from './voices.js'
 import React,{useState} from 'react'
 import {Shelves,categoryFor} from './Shelves.jsx'
-import {ArrowRight,BookOpen,ChevronDown,ChevronRight,GraduationCap,Headphones,Volume2,LibraryBig} from 'lucide-react'
+import {ArrowRight,BookOpen,ChevronDown,ChevronRight,Headphones,Volume2,LibraryBig} from 'lucide-react'
 import './home.css'
 
-const covers={listening:Headphones,academic:GraduationCap,cet4:BookOpen,atlas:LibraryBig}
+const covers={listening:Headphones,cet4:BookOpen,atlas:LibraryBig}
 
 export function Home({progress,prefs,update,start,choose}){
   const {book,group,count,total,complete,advanced,books}=progress

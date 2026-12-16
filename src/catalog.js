@@ -7,6 +7,8 @@ export const pad = n => String(n).padStart(2,'0')
 const sources = {雅思听力场景:'listening', 雅思学术词汇:'academic', 四级常用词:'cet4', 雅思综合词汇:'atlas',
   小学英语:'primary',初中英语:'junior',高中英语:'senior','PET 备考词汇':'pet',牛津常用词:'oxford',
   六级常用词:'cet6',雅思考试词汇:'ielts',英语专四:'tem4',英语专八:'tem8'}
+// Retain original pack offsets and group IDs for shared words and old backups.
+const retired=new Set(['academic'])
 export function shuffle(items, salt) {
   const out = [...items]
   let seed = 2166136261
@@ -110,5 +112,6 @@ export function parseBooks(raw) {
       return groups[id]={id,ids,name:'第 '+pad(i+1)+' 组',n:i+1,book:b.id,kind:'mix'}
     })
   }
-  return {books,entries,packs,groups,first:books[0].mix[0].id}
+  const active=books.filter(b=>!retired.has(b.id))
+  return {books:active,allBooks:books,entries,packs,groups,first:active[0].mix[0].id}
 }

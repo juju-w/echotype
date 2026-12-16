@@ -1,4 +1,5 @@
 import {useEffect,useRef,useState} from 'react'
+import {playReward} from './reward.js'
 const packs=new Map()
 export function fetchPack(id){
   if(window.ECHO_AUDIO)return Promise.resolve(window.ECHO_AUDIO[id])
@@ -46,7 +47,7 @@ export function cue(kind,level,quiet){
   if(!ctx||ctx.state!=='running')return
   const [hz,end,length,gain]={
     key:[870,360,.025,.042],bad:[190,120,.082,.08],delete:[600,290,.028,.032],
-    good:[760,1120,.11,.056],miss:[300,178,.13,.055]
+    miss:[300,178,.13,.055]
   }[kind]
   const osc=ctx.createOscillator(),amp=ctx.createGain(),t=ctx.currentTime
   osc.type=kind==='key'?'triangle':'sine'
@@ -86,9 +87,18 @@ export function usePlayer(){
   const [status,setStatus]=useState('idle')
   const [actual,setActual]=useState(null)
   const state=useRef({sequence:0})
+  const reward=(volume,streak)=>{
+    if(!volume)return
+    unlock()
+    if(!ctx||ctx.state!=='running')return
+    const quiet=status==='playing'||status==='loading'
+    state.current.fadeReward=playReward(ctx,volume*(quiet?.4:1),streak)
+  }
   const stop=()=>{
     const s=state.current
     s.sequence++
+    s.fadeReward?.()
+    s.fadeReward=null
     if(s.source){s.source.onended=null;s.source.stop();s.source=null}
     if(s.media){
       s.media.onplaying=s.media.onended=s.media.onerror=null
@@ -133,5 +143,5 @@ export function usePlayer(){
     source.onended=()=>{if(seq===s.sequence){s.source=null;change('idle')}}
     source.start(0,item.start,item.length);change('playing')
   }
-  return {status,play,actual,clear:()=>{stop();setStatus('idle');setActual(null)}}
+  return {status,play,actual,reward,clear:()=>{stop();setStatus('idle');setActual(null)}}
 }

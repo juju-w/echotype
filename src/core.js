@@ -24,7 +24,7 @@ export function decode(raw,catalog){
   if(raw?.v===2&&Array.isArray(raw.events)&&raw.events.every(validEvent))return union(raw.events)
   if(raw?.v!==1||!raw.groups||!raw.mistakes||!raw.last)throw Error('无法识别此备份版本，原有进度已保留。')
   // v1 positions are mapped via the original, frozen manifest, never today's sort.
-  const topics=catalog.books.flatMap(b=>b.topics)
+  const topics=catalog.allBooks.flatMap(b=>b.topics)
   const priorGroup=i=>{
     const ids=legacy.slice(+i*20,+i*20+20)
     const original=topics.find(g=>g.ids.includes(ids[0]))
@@ -52,14 +52,16 @@ export function decode(raw,catalog){
 
 export function project(events,catalog){
   const sessions=new Map(),marks=new Map(),skill=new Map(),incompatible=[]
+  const activeBooks=new Set(catalog.books.map(b=>b.id))
   const sorted=[...events].sort((a,b)=>a.at-b.at||a.id.localeCompare(b.id))
   let current
   for(const e of sorted){
     if(!Object.hasOwn(tasks,e.mode)||e.version>tasks[e.mode].version){incompatible.push(e);continue}
     if(e.type==='start'){
       if(!Object.hasOwn(catalog.groups,e.group)||!e.order.every(id=>Object.hasOwn(catalog.entries,id))){incompatible.push(e);continue}
-      current=sessionKey(e.mode,e.group)
-      sessions.set(current,{plan:e,done:new Map()})
+      const key=sessionKey(e.mode,e.group)
+      if(activeBooks.has(catalog.groups[e.group].book))current=key
+      sessions.set(key,{plan:e,done:new Map()})
     }
   }
   for(const e of sorted){

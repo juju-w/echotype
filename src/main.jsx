@@ -8,6 +8,7 @@ import {project,event,markKey,sessionKey} from './core.js'
 import {tasks,makePlan} from './tasks.js'
 import {useProgress,read,save} from './storage.js'
 import {usePlayer,prepare,unlock,cue,fetchPair} from './audio.js'
+import {correctStreak} from './reward.js'
 import {presenters,Scope,Sound,Feedback} from './Exercises.jsx'
 import {Clock,Modal,Account,Library,Settings,Notebook} from './Panels.jsx'
 import {Home} from './Home.jsx'
@@ -175,8 +176,10 @@ function Study({progress}){
     else if(session===initial)batch.push(event('start',plan))
     batch.push(result)
     append(batch)
-    setAnswer(result);start(true)
-    cue(result.ok?'good':'miss',prefs.volume,playing)
+    const streak=result.ok?correctStreak(order,done,index):0
+    setAnswer({...result,streak});start(true)
+    if(result.ok)player.reward(prefs.volume,streak)
+    else cue('miss',prefs.volume,playing)
   }
   function type(value){
     if(answer||!word||panel||!practising||lock.current)return

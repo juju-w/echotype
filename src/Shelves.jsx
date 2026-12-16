@@ -1,6 +1,6 @@
 import React from 'react'
 const shelves=[
-  ['雅思',['listening','atlas','ielts','academic']],
+  ['雅思',['listening','atlas','ielts']],
   ['中小学',['primary','junior','senior']],
   ['四六级 · 专四八',['cet4','cet6','tem4','tem8']],
   ['PET · 牛津',['pet','oxford']]

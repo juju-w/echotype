@@ -1,6 +1,6 @@
 import {accents,isRecording,voiceLabel} from './voices.js'
 import React,{useLayoutEffect,useRef,useState,useEffect} from 'react'
-import {Bookmark,CircleCheck,CircleX,Timer,ArrowRight,RotateCw,BookOpen,ChevronDown,ChevronLeft,Volume2,FileSearch,PauseCircle,PlayCircle} from 'lucide-react'
+import {Bookmark,Check,Zap,CircleX,Timer,ArrowRight,RotateCw,BookOpen,ChevronDown,ChevronLeft,Volume2,FileSearch,PauseCircle,PlayCircle} from 'lucide-react'
 import {align,difference,feedbackSeconds} from './tasks.js'
 import {pad} from './catalog.js'
 
@@ -69,7 +69,7 @@ function Spelling({word,answer,input,typed,change,keydown}){
   const aligned=answer?align(target,typed):null
   const simpleOmission=aligned&&aligned.actual.length===0&&aligned.expected.length>0
   let offset=0
-  return <div ref={field} className={'typing'+(wrap?' wrap':'')} style={{'--scale':scale+'px'}}>
+  return <div ref={field} className={'typing'+(wrap?' wrap':'')+(answer?.ok?' solved':'')} style={{'--scale':scale+'px'}}>
     <input ref={input} lang="en" type="text" aria-label="输入听到的单词" autoCapitalize="off" inputMode="text" enterKeyHint="next"
       autoComplete="off" autoCorrect="off" spellCheck={false} value={draft??typed} maxLength={count}
       onCompositionStart={()=>{composing.current=true;setDraft(typed)}}
@@ -90,7 +90,7 @@ function Spelling({word,answer,input,typed,change,keydown}){
         const glyph=v===' '?(bad?'␣':''):v===ch?word.en[i]:v
         const shape=ch===' '?' space':!glyph?'':/[mwMW]/.test(glyph)?' wide':
           /[ilj']/.test(glyph)?' slim':/[frt-]/.test(glyph)?' narrow':''
-        return <span key={i} className={'cell '+state+shape}>
+        return <span key={i} className={'cell '+state+shape} style={answer?.ok?{'--beat':Math.round(190*i/count)+'ms'}:undefined}>
           <span>{glyph}</span>
         </span>
       })}</span>
@@ -99,15 +99,36 @@ function Spelling({word,answer,input,typed,change,keydown}){
 }
 export const presenters={spell:Spelling}
 
+function Sparks(){
+  return <span aria-hidden="true" className="sparks"><svg viewBox="0 0 64 48">
+    <path fill="#ffb524" d="M25 0Q27 12 36 13Q27 15 25 26Q23 15 14 13Q23 12 25 0"/>
+    <circle cx="8" cy="32" r="4" fill="#58cc99"/>
+    <path d="m40 27 13-6" stroke="#17aa65" strokeWidth="5" strokeLinecap="round"/>
+    <path d="m32 37 6 5" stroke="#ff8548" strokeWidth="5" strokeLinecap="round"/>
+  </svg></span>
+}
+
+function Success({streak}){
+  return <div className="success">
+    <Sparks/>
+    <strong className="right"><span aria-hidden="true" className="success-check"><Check/></span>拼写正确</strong>
+    {streak>=3&&<span className="streak"><Zap aria-hidden="true" fill="currentColor"/>连对 {streak} 题</span>}
+    <Sparks/>
+  </div>
+}
+
 function Result({answer,word,accent,marked,toggle}){
-  const errors=difference(word.en,answer.response).expected
-  const result=answer.kind==='skip'?'已跳过':answer.kind==='reveal'?'已看答案':'拼写'+(answer.ok?'正确':'错误')
+  const errors=answer.ok?[]:difference(word.en,answer.response).expected
+  const result=answer.kind==='skip'?'已跳过':answer.kind==='reveal'?'已看答案':'拼写错误'
   return <div className="feedback" role="status">
     <div className="outcome">
-      <strong className={answer.ok?'right':'wrong'}>{answer.ok?<CircleCheck/>:<CircleX/>}{result}</strong>
-      {!answer.ok&&<><i className="divider"/><strong className="correct-word" aria-label={word.en}>
-        {Array.from(word.en).map((c,i)=>errors.includes(i)?<span key={i} className="right">{c}</span>:c)}
-      </strong></>}
+      {answer.ok?<Success streak={answer.streak}/>:<>
+        <strong className="wrong"><CircleX/>{result}</strong>
+        <i className="divider"/>
+        <strong className="correct-word" aria-label={word.en}>
+          {Array.from(word.en).map((c,i)=>errors.includes(i)?<span key={i} className="right">{c}</span>:c)}
+        </strong>
+      </>}
     </div>
     <div className="definition">
       {word[accent]&&<><span className="ipa">{word[accent]}</span><i className="divider"/></>}

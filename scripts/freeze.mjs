@@ -1,7 +1,7 @@
 // Run only after reviewing the candidate lists. Never reorder an existing group.
 import {readFileSync,writeFileSync} from 'node:fs'
 import {parseBooks} from '../src/catalog.js'
-const {books}=parseBooks(readFileSync('src/books.txt','utf8'))
+const {allBooks:books}=parseBooks(readFileSync('src/books.txt','utf8'))
 for(const [name,kind] of [['published','mix'],['human-published','human']]){
   const data=Object.fromEntries(books.map(book=>[book.id,book[kind].map(group=>group.ids)]))
   writeFileSync('src/'+name+'.json',JSON.stringify(data)+'\n')

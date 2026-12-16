@@ -152,6 +152,31 @@ nav svg,.scope svg,.sound label svg{width:1em;height:1em}
 .outcome{font-size:min(1.5em,3.8vh)}
 .outcome strong{display:inline-flex;align-items:center;gap:.48em;font-weight:580}
 .outcome strong.correct-word{display:inline;font-weight:620}
+/* Celebrate inside the result line. Keep the input, baselines and definition fixed. */
+.solved .cell.right{transition:none}
+.solved .cell:not(.space)>span{animation:reward-hop .29s var(--beat) ease-out}
+.success{display:inline-flex;align-items:center;position:relative;gap:.56em}
+.success-check{position:relative;display:grid;place-items:center;width:1.23em;aspect-ratio:1;border-radius:50%;color:white;
+  background:#14965a;box-shadow:inset 0 -.09em #087743;animation:reward-pop .4s ease-out}
+.success-check svg{width:.86em;height:.86em;stroke-width:3.5;stroke-dasharray:26;animation:reward-tick .22s .045s ease-out backwards}
+.success-check:before{content:"";position:absolute;inset:0;border:2px solid #46cf88;border-radius:50%;opacity:0;animation:reward-ring .42s .08s ease-out}
+.success .sparks{position:absolute;pointer-events:none;opacity:0;right:calc(100% + .24em);width:2.4em;height:1.8em;
+  animation:reward-sparks .67s .055s ease-out}
+.success .sparks:last-child{right:auto;left:calc(100% + .24em);scale:-1 1;animation-delay:.085s}
+.sparks svg{display:block;width:100%;height:100%}
+.streak{display:inline-flex;align-items:center;gap:.24em;font-size:.67em;font-weight:650;line-height:1.8;white-space:nowrap;
+  color:#9c4907;background:#ffedcc;padding:0 .65em 0 .45em;border-radius:2em;animation:reward-pop .36s .18s ease-out backwards}
+.streak svg{width:1.2em;height:1.2em;color:#f47a13}
+@keyframes reward-hop{36%{transform:translateY(-.095em) scale(1.035)}72%{transform:translateY(.014em)}}
+@keyframes reward-pop{from{transform:scale(.35);opacity:0}44%{transform:scale(1.16);opacity:1}72%{transform:scale(.96)}}
+@keyframes reward-tick{from{stroke-dashoffset:26}}
+@keyframes reward-ring{from{transform:scale(.92);opacity:.8}to{transform:scale(1.78);opacity:0}}
+@keyframes reward-sparks{
+  from{transform:translate(.75em,.18em) scale(.2) rotate(-20deg)}
+  28%{opacity:1;transform:translate(-.08em,-.1em) scale(1.05)}
+  60%{opacity:.95}
+  to{opacity:0;transform:translate(-.8em,.1em) scale(.72) rotate(10deg)}
+}
 .definition{font-size:min(1.24em,3.3vh)}
 .definition strong{font-weight:550}
 .definition .ipa{color:#65605c}
@@ -249,14 +274,14 @@ dialog{overscroll-behavior:contain}
   .compact .sound{top:26%}
   .compact .typing{top:49%}
   .compact .below{top:60%;height:40%}
-  .compact .feedback{height:48%;gap:4px}
+  .compact .feedback{height:50%;gap:clamp(5px,calc(var(--view)*.02),9px)}
   .compact .definition .ipa,.compact .definition .divider{display:none}
   .compact .hints{top:auto;bottom:0;transform:none;border-top:1px solid #e1deda;min-height:clamp(46px,calc(var(--view)*.15),72px)}
   .short .scope{font-size:13px;height:14%}
   .short .sound{font-size:14px;top:23%}
   .short .typing{top:44%;font-size:min(var(--scale),8vw,calc(var(--view)*.114))}
   .short .below{top:55%;height:45%}
-  .short .feedback{font-size:13px;gap:0;height:55%}
+  .short .feedback{font-size:13px;height:58%}
 }
 @media(max-width:370px){
   .brand{font-size:0}.brand img{width:30px;height:30px}

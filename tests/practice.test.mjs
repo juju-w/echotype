@@ -120,7 +120,7 @@ test('the original 400 positions are frozen and the new listening groups are rep
   const fingerprints=['5fe241d0f2fc83ebd1d1a3a10971b994d613b6501f29b0164609bf51aa5ed933',
     'd1f3d40e6c8a3ba0224506ae8df7b5795ba95e334c40981b9044357e94ba0a91',
     '4a6848998d1ccaf1167abba1c124dc932d7ae776eef7559678146f96074b71c9']
-  for(const [i,b] of c.books.slice(0,3).entries()){
+  for(const [i,b] of c.allBooks.slice(0,3).entries()){
     const prior=published[b.id].slice(0,i?4:12)
     assert.equal(createHash('sha256').update(JSON.stringify(prior)).digest('hex'),fingerprints[i])
     assert.deepEqual(mixedOrder(b,c.entries,prior),published[b.id])
@@ -139,7 +139,7 @@ test('all Atlas terms can be entered, recorded and resumed with stable reference
   assert.equal(full.mix.length,365)
   assert.deepEqual(full.topics.flatMap(g=>g.ids),full.ids)
   assert.equal(new Set(full.topics.map(g=>g.name)).size,full.topics.length)
-  const original=new Set(c.books.slice(0,3).flatMap(b=>b.topics.flatMap(g=>g.ids)))
+  const original=new Set(c.allBooks.slice(0,3).flatMap(b=>b.topics.flatMap(g=>g.ids)))
   assert.equal(full.ids.filter(id=>original.has(id)).length,516)
   for(const g of full.mix){
     const plan=makePlan(c,g,'spell')
@@ -153,7 +153,7 @@ test('all Atlas terms can be entered, recorded and resumed with stable reference
 })
 test('all books keep stable ids, support typing and have specific source records',()=>{
   assert.deepEqual(Object.fromEntries(c.books.map(b=>[b.id,b.ids.length])),{
-    listening:600,academic:80,cet4:3871,atlas:7298,primary:816,junior:1603,
+    listening:600,cet4:3871,atlas:7298,primary:816,junior:1603,
     senior:3677,pet:2547,oxford:3461,cet6:5407,ielts:5040,tem4:4340,tem8:12410
   })
   const read=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'))
@@ -199,6 +199,32 @@ test('legacy v1 mapping is frozen and re-import is idempotent',()=>{
   assert.deepEqual(decode({v:2,events:rows},c),rows)
   assert.throws(()=>decode({v:2,events:[{type:'answer'}]},c))
   assert.throws(()=>decode({v:3},c))
+})
+test('retired IELTS sample keeps word history without taking over the next practice',()=>{
+  const active=new Set(c.books.flatMap(b=>b.ids))
+  assert.equal(active.size,15110)
+  assert.equal(c.books.reduce((n,b)=>n+b.ids.length,0),51070)
+  const old=c.allBooks.find(b=>b.id==='academic')
+  assert.equal(old.ids.length,80)
+  assert.ok(!c.books.includes(old)&&old.ids.every(id=>active.has(id)))
+  const plan=makePlan(c,old.mix[0],'spell')
+  const word=plan.order[0]
+  const start={...event('start',plan),at:2}
+  const miss=event('answer',{mode:'spell',run:plan.run,group:plan.group,word,response:'typo',ok:false,kind:'submitted'})
+  const rows=decode({v:2,events:[start,miss]},c)
+  const view=project(rows,c)
+  assert.equal(homeProgress(c,view).group.id,c.first)
+  assert.equal(view.marks.get(markKey('spell',word)).active,true)
+  assert.equal(view.skill.get(markKey('spell',word)).tried,1)
+  assert.deepEqual(view.incompatible,[])
+  const recent=c.books.find(b=>b.id==='ielts').mix[3]
+  const earlier={...event('start',makePlan(c,recent,'spell')),at:1}
+  assert.equal(homeProgress(c,project([...rows,earlier],c)).group.id,recent.id)
+  const v1=decode({v:1,last:{id:12,at:7},groups:{12:{answers:[]},16:{answers:[]}},mistakes:{}},c)
+  assert.deepEqual(v1.map(e=>[c.groups[e.group].book,e.order[0]]),[
+    ['academic','analysis'],['cet4','ability'],['academic','analysis']
+  ])
+  assert.equal(homeProgress(c,project(v1,c)).book.id,'cet4')
 })
 test('order-independent sync, new runs retain mistakes',()=>{
   const p=makePlan(c,g,'spell')

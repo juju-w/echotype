@@ -11,7 +11,7 @@
 | 练习集 | 选词依据 | 处理方式 |
 |---|---|---|
 | 雅思听力核心词 | EchoType 自编场景与搭配，[方法和参考材料](data/README.md) | 600 项含 205 个词组。未收录考试真题、试题音频或试卷 |
-| 雅思学术词汇 | 项目自选，部分内容来自 Word Atlas | 80 项，保留初版分组 |
+| 雅思学术词汇（已下架） | 项目自选，部分内容来自 Word Atlas | 80 项均已收录于其他词库。保留原编号，供旧备份和音频索引使用 |
 | 雅思综合词汇 | [Word Atlas 词表](https://github.com/designfuchen/word-atlas/blob/c54bb96e427c369169a9c92c592d170c97951506/data/word-atlas.json) | 7,298 项，按主题和难度重组。516 项复用此前的词条，统一部分拼写并选取释义 |
 | 雅思考试词汇、初中、高中、四级、六级 | [skywind3000/ECDICT](https://github.com/skywind3000/ECDICT/tree/39cfb9672c0906b63569e0453c2e6abfb9ab182a) 的 ielts、zk、gk、cet4、cet6 标签 | 对词头去重，精简释义、统一词性标记。四级保留早期自编的 80 项并集，含 22 项补充词 |
 | 牛津常用词 | 同一版本 ECDICT 的 oxford 字段 | 3,461 项，按该字段筛选，不能等同 Oxford 3000 或 Oxford 5000。未复制牛津出版社词典内容 |
