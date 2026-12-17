@@ -1,27 +1,48 @@
-# VocaTape
+<p align="center">
+  <a href="https://vocatape.com/"><img src="public/cassette.webp" alt="VocaTape 橙色磁带" width="196"></a>
+</p>
 
-**[在线练习](https://echotype-practice.847459455.workers.dev/) · [数据来源、署名与许可](SOURCES.md) · [逐条录音署名](src/recordings.json) · [GitHub 构建](https://github.com/juju-w/echotype/actions)**
+<h1 align="center">VocaTape · 英语听写</h1>
 
-免登录即可练习。网页端支持同步码，邮箱注册暂未开放。完整离线文件可在网页设置下载，约 309 MiB。如旧版首页仍显示 80 词的测试词库，请在同一浏览器[打开最新版](https://echotype-practice.847459455.workers.dev/latest)，无需清除网站数据。可在「练习设置 → 离线与备份」查看版本号。已下载的独立文件需重新下载才能更新。
+<p align="center">
+  听发音，敲单词，练完一组再专练错词。免费使用，无需注册。
+</p>
 
-## 开始练习
+<p align="center">
+  <strong><a href="https://vocatape.com/">打开 vocatape.com</a></strong> ·
+  <a href="https://github.com/juju-w/echotype/releases/latest/download/VocaTape.html">下载完整离线版</a> ·
+  <a href="SOURCES.md">数据来源与许可</a> ·
+  <a href="https://github.com/juju-w/echotype/issues">反馈问题</a>
+</p>
 
-首页可选词库、分组和口音。点击「开始听写」或「继续练习」进入第一道未完成的题。已做完一整组时，首页优先推荐同一练习方式下的下一组。词库总进度按已练过的不同词条统计，同一词在分组和场景里练过多次只计一次。点击标志或「首页」可返回。手机键盘展开时从左上角练习菜单返回首页。
+## 开始听写
 
-点播放按钮，或在桌面听写页按 Tab 听题。打字或查看答案时都可按 Tab 重听。输入时绿色表示匹配，红色表示不匹配。可以退格修正，词组需输入空格。拼对直接结算，输满仍有错时保留 0.7 秒修改时间。按 Enter 可以提交当前内容，空白提交会查看答案。答对或主动跳过后等 3 秒，答错或查看答案后等 7 秒。重听结束后重新计时，手动暂停的倒计时仍保持暂停。按 Enter 立即继续，也可以点倒计时暂停。用 Esc 退出输入框后可按 Tab 浏览其他控件。
+1. 打开 [VocaTape](https://vocatape.com/)，选一本词库。第一次练习可以直接点「开始听写」，从雅思听力核心词的第 01 组开始。
+2. 听到发音后直接输入。绿色表示该字母正确，红色表示需要修改。输入词组时记得打空格，例如 `mineral water`。
+3. 答题后查看音标、中文释义和拼写差异。错词自动记入错词本，也可以点书签手动收藏。
+4. 完成一组后点「只练错词」立即复习，或到「错词本」跨组复习、导出 CSV。
 
-- 点词库名切换词库，点组号切换分层随机、场景专项和真人专练。默认按难度和词组比例均衡分组，分层和真人专练每组最多 20 项。重新练习时可以组内乱序。
-- 点「练习」打开词库、分组和设置菜单。手机半屏时，左上角返回图标打开同一个菜单。
-- 拼对时，字母会轻跳并响起短旋律。本轮连对 3 题后显示连对数，第 3 题和每满 5 题多响一个音。答错、跳过或查看答案会中断连对。按 Tab 重听或 Enter 继续时，提示音立即淡出。
-- 错题会自动进入错词本，也可以点书签主动记录。错词本支持重练、手动移出和导出 CSV。设置里可以调节键盘与提示音、减少动效或关闭倒计时。
-- 网页先缓存原有基础词库，新增语音包随使用缓存。独立 HTML 内置词库与音频，适合用桌面浏览器打开。独立文件和网页的浏览器存储分开，在设置里用「导出进度」和「合并备份」转移。移动文件、换浏览器或清理网站数据前，建议先备份。
-- 本地预览的同步码只对应本机测试数据库。同步码等同于账号凭证，请私密保存。浏览器会保存登录状态和本地学习记录。JSON 备份包含明文学习记录，不含同步码。
+| 想做什么 | 操作 |
+| --- | --- |
+| 再听一次 | 按 `Tab` 或点喇叭。查看答案时也可以重听 |
+| 纠正拼写 | 按退格键修改。输满后仍有错误时，留有 0.7 秒修改时间 |
+| 提交或看答案 | 按 `Enter` 提交，留空按 `Enter` 查看答案 |
+| 进入下一题 | 按 `Enter` 立即继续。默认答对等 3 秒，答错或查看答案等 7 秒 |
+| 暂停自动切题 | 点倒计时，或在「练习设置」里关闭自动继续 |
+| 换口音和语速 | 在听写页选自动、英音或美音，语速可设为 0.8×、1.0× 或 1.2× |
+
+手机键盘展开时，左上角的练习菜单可以切换词库、分组或返回首页。桌面端按 `Esc` 退出输入框后，按 `Tab` 可在控件间移动。练习设置还可以调节键盘与提示音、减少动效。
 
 ## 词库与发音
 
-12 套词库共 52,470 项收录，跨词库去重后有 15,110 个词条。各库独立保存组进度，同词复用错词记录和语音。早期的 80 词「雅思学术词汇」已下架，全部词条仍可在其他词库练习。旧分组仅用于还原历史记录和错词。
+**12 套词库，共 15,110 个不同的单词和词组。** 同一个词可以出现在多本词库里，各词库单独记录分组进度。三套雅思词库合计去重后有 9,045 个词条。
 
-三套雅思词库去重后有 9,045 个词条。听力核心词是项目自编的 100 个场景，含 1,735 个单词和 265 个词组。想练常见场景，可以先练前 30 组，再练新增的 70 组。综合词汇与考试词汇可用于扩大覆盖面。详见[选词方法](data/README.md)。
+- **分层随机**适合日常练习。每组最多 20 条，按难度和词组比例分配，已发布的组序保持稳定。重新练习时可以在组内打乱顺序。
+- **场景专项**适合集中练习某一类表达。雅思听力核心词由项目按 100 个场景选编，包含 1,735 个单词和 265 个词组。详见[选词方法和场景目录](data/README.md)。
+- **真人专练**仅收录有真人录音的词条。普通练习会在已有音轨中自动选择，固定口音后只播放该口音。
+
+<details>
+<summary>查看各词库的词条数、分组数和真人录音覆盖量</summary>
 
 | 词库 | 收录 | 分层组数 | 有真人发音 |
 |---|---:|---:|---:|
@@ -38,57 +59,57 @@
 | PET 备考词汇 | 2,547 | 128 | 1,271 |
 | 牛津常用词 | 3,461 | 174 | 1,701 |
 
-口音默认为「自动」。播放器按顺序选用 Word Atlas 成品录音（7,046 词）、真人录音（3,772 词）和已生成的 Kokoro 音频（4,292 词）。同类先英音后美音，固定口音时只使用对应口音。「真人专练」只听真人。网页和离线版都无需实时合成。
+各词库合计收录 52,470 项。表中「有真人发音」指至少有一种口音提供真人录音的词条数。词表由项目整理，供备考练习使用。
 
-网页版按词加载，同一词的英美音放在一起，切换口音无需重复下载。首页预取当前第一题，练习时最多预取后四题，浏览器开启省流量模式时只预取下一题。小文件使用内容版本标记，缺失时可回退到完整包。
+</details>
 
-[词库 CSV](data/听写词库.csv) · [英美音轨清单](data/音轨清单.csv) · [数据处理与验收范围](data/README.md) · [构建验收](design-qa.md)
+[完整词表 CSV](data/听写词库.csv) · [英美音轨清单](data/音轨清单.csv) · [数据处理与检查](data/README.md)
 
-### 主要来源
+## 离线练习与进度
 
-- [Word Atlas contributors — CC BY 4.0](licenses/Word-Atlas.md) 提供综合词库、部分释义、分级、音标和成品合成录音。
-- [ECDICT — MIT](licenses/ECDICT.txt) 提供词库标签和部分释义。[mikigo/english-chinese-words — Apache 2.0](licenses/english-chinese-words.txt) 用于小学与专四专八词头分类。
-- 真人录音来自 Wikimedia Commons 和 Lingua Libre，按[每条原件的作者及许可](src/recordings.json)分发。词表经过整理和改编，PET 为对照练习集，牛津常用词按 ECDICT 标签筛选。各版本和使用范围见 [SOURCES.md](SOURCES.md)。
+| 方式 | 适用场景 | 保存进度 |
+| --- | --- | --- |
+| [网页版](https://vocatape.com/) | 手机或电脑直接练习，发音随使用缓存 | 自动保存在当前浏览器，可用同步码跨设备合并 |
+| [独立 HTML](https://github.com/juju-w/echotype/releases/latest/download/VocaTape.html) | 约 309 MiB，包含全部词库与音频。下载后用桌面浏览器打开 | 保存在本机，可导入导出备份 |
 
-## 发音对照实验
+**跨设备同步**可以在网页右上角点「登录 → 创建同步码」，在另一台设备输入同一个码。请私下保存同步码，其他人拿到后也能访问学习记录。邮箱登录暂未开放。
 
-[Colab 实验笔记本](experiments/voice-pilot.ipynb) 可在 Colab 导入本地文件运行。使用两段由模型自行设计的英美参考音色，对 department、mineral water 等 12 项各制作英美两条候选，和本版 24 条音频逐对盲听。实验台不自动写入网站。Notebook 已做代码语法和线上对照音轨哈希检查，未在 GPU 上验收。使用时先检查 Colab 的实际算力点消耗。
+**从旧网址或离线版迁移**时，先在原页面点「练习设置 → 导出进度」，再到新页面点「合并备份」选择 JSON 文件。重复记录会自动去重。浏览器会为不同域名、不同本地路径分别存储记录，移动离线文件或清理浏览器数据前建议先备份。
 
-## 本地运行
+## 在本地运行
 
-[邮箱登录方案与配置说明](backend/邮箱登录.md)。未配置时保留同步码登录，独立文件可以导入导出备份。
-
-安装项目锁定的依赖，使用支持 JSON 导入属性和 node:sqlite 的 Node.js 版本。在项目根目录运行以下命令。数据库命令仅操作本机。
+使用 Node.js 24 和 npm。仓库包含发音文件，首次下载较大。
 
 ```sh
+git clone --depth 1 https://github.com/juju-w/echotype.git
+cd echotype
 npm ci
+npm run dev
+```
+
+按终端提示打开本地网址即可练习。只运行前端无需配置 Cloudflare。要测试完整构建和本地 D1 同步服务，可在项目根目录运行以下命令。
+
+```sh
 npm test
 npm run build
 npx wrangler d1 execute echotype-progress --local --file=backend/schema.sql
-CHOKIDAR_USEPOLLING=1 CHOKIDAR_INTERVAL=5000 npm run preview -- --ip 127.0.0.1 --port 8787
+npm run preview -- --ip 127.0.0.1 --port 8787
 ```
 
-`npm run dev` 适合仅开发前端。构建生成网页目录 `dist/` 和离线文件 `offline/VocaTape.html`，两者复用同一套程序。修改源码后重新构建即可刷新本机预览。
+构建产物为 `dist/` 和 `offline/VocaTape.html`。本地预览地址为 [127.0.0.1:8787](http://127.0.0.1:8787/)。若本机监听大量音频文件时出错，在 macOS 或 Linux 上可用 `CHOKIDAR_USEPOLLING=1 CHOKIDAR_INTERVAL=5000 npm run preview -- --ip 127.0.0.1 --port 8787`。
 
-## 构建与发布
+<details>
+<summary>自行部署、项目结构和发音实验</summary>
 
-### 自定义域名与进度
+### 部署到 Cloudflare
 
-VocaTape 沿用原来的 Worker、D1 数据库和同步码。域名在同一 Cloudflare 账户启用后，打开 `echotype-practice` 的 Settings → Domains & Routes → Add → Custom Domain，填入要使用的完整域名。Cloudflare 会创建 DNS 记录并签发证书。配置前检查该主机名是否正在使用，保留原有的 `workers.dev` 入口。[Cloudflare 自定义域名说明](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
+1. 在自己的 Cloudflare 账户下创建 Worker 和 D1 数据库，在 [wrangler.jsonc](wrangler.jsonc) 中替换 Worker 名称、数据库名称与 ID，并核对限流配置。
+2. 用自己的数据库名执行 `npx wrangler d1 execute 你的数据库名 --remote --file=backend/schema.sql` 初始化数据库。先运行 `npm run build`，再运行 `npm run deploy`。
+3. 域名在 Cloudflare 激活后，可按[自定义域名说明](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)绑定 Worker。同步码功能使用同域 API。邮箱登录为可选模块，详见[配置说明](backend/邮箱登录.md)。
 
-浏览器会为每个域名分别存储进度。首次切换前，在原站「练习设置」导出进度，在新站用「合并备份」导入。已开启同步的用户可以在新站使用原同步码。已下载的离线版也可通过进度备份迁移。本机重新构建时，如果已有 `offline/EchoType.html`，会一并更新这个文件，方便沿用原来的书签。
+[GitHub Actions](.github/workflows/ci.yml) 运行测试、构建、词表一致性检查与 Worker 打包检查。仅原仓库 `main` 的推送会部署到线上站点，版本标签触发[离线版发布](https://github.com/juju-w/echotype/releases)。如需在自己的仓库自动部署，请同步调整工作流的仓库和 Worker 名称，并配置自己的账户变量与部署密钥。
 
-### 自动发布
-
-[GitHub Actions](.github/workflows/ci.yml) 在推送 main 或发起 PR 时安装锁定的依赖、运行测试、构建、检查导出词表与 Worker 打包。main 构建提供保留 1 天的独立 HTML 构件，推送 v 开头的版本标签自动发布 GitHub Release。私有仓库的构件和发布文件需要仓库权限。
-
-只有推送到 `juju-w/echotype` 的 `main` 分支并通过以上检查，才会将本次构建部署到 `echotype-practice`。Cloudflare 版本说明中保留 Git 提交哈希。PR、版本标签和手动运行检查不会触发生产部署。
-
-部署步骤从仓库变量 `CLOUDFLARE_ACCOUNT_ID` 读取账户编号，从 Actions 加密密钥 `ECHOTYPE_DEPLOY_TOKEN` 读取部署令牌。令牌权限为该 Worker 的 Individual Workers Editor。更新时在 Worker 设置的「外部 CI/CD 的 API 令牌」中创建同范围令牌，替换仓库密钥，确认新部署生效后撤销旧令牌。现用令牌有效期 90 天，请在 2027 年 3 月 17 日前轮换。到期不会中断已部署站点的运行。
-
-Cloudflare 项目配置见 [wrangler.jsonc](wrangler.jsonc)。已绑定 D1 的环境可运行 `npm run deploy` 发布构建产物。新环境先创建自己的 D1 数据库并替换绑定，再执行 [schema.sql](backend/schema.sql)。部署令牌、本地密钥、进度与用户邮箱不应提交。
-
-## 系统边界
+### 项目结构
 
 | 模块 | 责任与扩展方法 |
 |---|---|
@@ -99,3 +120,23 @@ Cloudflare 项目配置见 [wrangler.jsonc](wrangler.jsonc)。已绑定 D1 的�
 | 语音和离线 | `src/voices.js` 按词条与口音选择来源，`src/audio.js` 管理音轨、重听、语速及键音，`scripts/prepare.mjs` 校验音频并打包缓存和独立文件。 |
 
 当前版本按标准化英文拼写生成词条编号。同形词如需按多个义项独立教学，应先扩展义项编号与旧记录的映射。
+
+### 发音实验
+
+自动模式依次选择 Word Atlas 成品录音、真人录音和预生成的 Kokoro 音频。同类先英音后美音。网页按词加载，同一请求返回两种口音，预取后续题目。网页和离线版均无需实时合成。
+
+[Colab 发音对照实验](experiments/voice-pilot.ipynb) 用 12 个词条比较英美音候选与原录音。实验结果不会自动写入站点。笔记本尚未在 GPU 上完成验收。
+
+</details>
+
+## 来源与许可
+
+- [Word Atlas contributors — CC BY 4.0](licenses/Word-Atlas.md) 提供综合词库、部分释义、分级、音标和成品合成录音。
+- [ECDICT — MIT](licenses/ECDICT.txt) 提供词库标签和部分释义。[mikigo/english-chinese-words — Apache 2.0](licenses/english-chinese-words.txt) 用于小学与专四专八词头分类。
+- 真人录音来自 Wikimedia Commons 和 Lingua Libre，按[每条原件的作者及许可](src/recordings.json)分发。词表经过整理和改编，PET 为对照练习集，牛津常用词按 ECDICT 标签筛选。各版本和使用范围见 [SOURCES.md](SOURCES.md)。
+
+词库、录音、字体和依赖分别保留原有许可。详见[完整来源与改动说明](SOURCES.md)、[许可文件](licenses/)及[逐条录音署名](src/recordings.json)。
+
+## 反馈问题
+
+欢迎通过 [GitHub Issues](https://github.com/juju-w/echotype/issues) 提交反馈。遇到发音或释义问题，请附上词库、组号、英文词条和所选口音。遇到界面问题，请注明设备和浏览器。请勿上传同步码、邮箱验证码、进度备份或部署密钥。
