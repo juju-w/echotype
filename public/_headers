@@ -13,6 +13,10 @@
   Cache-Control: no-cache
 /sw.js
   Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+/apple-touch-icon.png
+  Cache-Control: no-cache
 /VocaTape.html
   Content-Disposition: attachment; filename="VocaTape.html"
 /VocaTape

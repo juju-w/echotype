@@ -57,7 +57,8 @@ const legacy='offline/EchoType.html'
 if(dest!==legacy&&fs.existsSync(legacy))fs.copyFileSync(dest,legacy,fs.constants.COPYFILE_FICLONE)
 const size=fs.statSync(dest).size
 fs.writeFileSync(root+'offline.json',JSON.stringify({start:sha(start),end:sha(end),parts,size}))
-const core=['index.html','manifest.webmanifest','wave.svg','cassette.webp','offline.json',...fs.readdirSync(root+'assets').map(x=>'assets/'+x)]
+const icons=JSON.parse(get('manifest.webmanifest')).icons.map(icon=>icon.src.replace(/^\.\//,''))
+const core=['index.html','manifest.webmanifest','apple-touch-icon.png',...icons,'wave.svg','cassette.webp','offline.json',...fs.readdirSync(root+'assets').map(x=>'assets/'+x)]
 const sw=fs.readFileSync('scripts/sw.js','utf8')
 const version=sha(sw+core.map(f=>sha(fs.readFileSync(root+f))).join('')).slice(0,14)
 const assets=[...core,...packs,'offline-start.txt','offline-end.txt']
