@@ -303,8 +303,6 @@ dialog{overscroll-behavior:contain}
 }
 .reduce-motion *,.reduce-motion *:before,.reduce-motion *:after{transition:none!important;animation:none!important}
 
-.voice-kind{font-size:max(.73em,12px);line-height:1.45;font-weight:500;padding:.08em .38em;border-radius:.36em;color:#6d6359;background:#ece9e4}
-.voice-kind.recorded{background:#e2f1ea;color:#136e48}
 .switch.full button{padding-inline:4px}
 .credit-track{display:flex;gap:5px 12px;flex-wrap:wrap;font-size:14px;padding:10px 0;border-top:1px solid #eeeae6}
 .credit-track strong{flex-basis:100%;font-weight:550}

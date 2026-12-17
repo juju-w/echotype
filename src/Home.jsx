@@ -29,8 +29,8 @@ export function Home({progress,prefs,update,start,choose}){
           <button className="start" onClick={()=>complete?choose(book,group.kind):start(group)}>
             {complete?'选择分组':count?'继续练习':'开始听写'}<ArrowRight/>
           </button>
-          {group.kind==='human'?<span className="home-accent"><Volume2/>仅真人</span>:<label className="home-accent">
-            <Volume2/>{accents[prefs.accent]}<ChevronDown/>
+          {group.kind!=='human'&&<label className="home-accent">
+            <Volume2/>{prefs.accent==='auto'?'口音':accents[prefs.accent]}<ChevronDown/>
             <select aria-label="口音" value={prefs.accent} onChange={e=>update({accent:e.target.value})}>
               {Object.entries(accents).map(([key,label])=><option key={key} value={key}>{label}</option>)}
             </select>

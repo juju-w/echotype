@@ -1,4 +1,4 @@
-import {accents,isRecording,voiceLabel} from './voices.js'
+import {accents,isRecording} from './voices.js'
 import React,{useLayoutEffect,useRef,useState,useEffect} from 'react'
 import {Bookmark,Check,Zap,CircleX,Timer,ArrowRight,RotateCw,BookOpen,ChevronDown,ChevronLeft,Volume2,FileSearch,PauseCircle,PlayCircle} from 'lucide-react'
 import {align,difference,feedbackSeconds} from './tasks.js'
@@ -25,13 +25,12 @@ export function Scope({group,book,index,total,open,review}){
 export function Sound({word,prefs,play,change,status,humanOnly,currentVoice}){
   return <div className={'sound '+status}>
     <button aria-label="播放单词" aria-keyshortcuts="Tab" title="重听 (Tab)" className="speaker" onClick={play}><Volume2/></button>
-    <label title={(humanOnly?'真人专练':accents[prefs.accent])+' · '+currentVoice.source}>
-      <span>{accents[currentVoice.accent]}</span>
-      <small className={'voice-kind'+(currentVoice.human?' recorded':'')}>{voiceLabel(currentVoice.source)}</small><ChevronDown/>
+    <label>
+      <span>{accents[currentVoice.accent]}</span><ChevronDown/>
       <select aria-label="口音" value={humanOnly?currentVoice.accent:prefs.accent} onChange={e=>change({accent:e.target.value})}>
-        {!humanOnly&&<><option value="auto">Atlas 优先</option><option value="human">真人优先</option></>}
+        {!humanOnly&&<option value="auto">{accents.auto}</option>}
         {['gb','us'].map(a=><option key={a} value={a} disabled={humanOnly&&!isRecording(word,a)}>
-          {accents[a]} · {voiceLabel(word.voice[a])}
+          {accents[a]}
         </option>)}
       </select>
     </label>

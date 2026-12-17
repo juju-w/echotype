@@ -2,7 +2,7 @@ import React,{useState,useEffect,useLayoutEffect,useMemo,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Volume2,Settings as Gear,UserRound,CircleCheck,CircleX,RotateCw,Cloud,ChevronDown,ArrowRight} from 'lucide-react'
 import raw from './books.txt?raw'
-import {pronunciation,voiceCandidates} from './voices.js'
+import {normalizeAccent,pronunciation,voiceCandidates} from './voices.js'
 import {parseBooks,seriesFor} from './catalog.js'
 import {project,event,markKey,sessionKey} from './core.js'
 import {tasks,makePlan} from './tasks.js'
@@ -66,7 +66,10 @@ function Study({progress}){
   const [selected,setSelected]=useState(view.current)
   const [pinned,pin]=useState(null)
   const autoAdvance=useRef(-Infinity)
-  const [prefs,setPrefs]=useState(()=>({accent:'auto',speed:1,volume:.5,auto:true,...read('echo:prefs:v2',{})}))
+  const [prefs,setPrefs]=useState(()=>{
+    const saved=read('echo:prefs:v2',{})
+    return {speed:1,volume:.5,auto:true,...saved,accent:normalizeAccent(saved.accent)}
+  })
   const [panel,setPanel]=useState('')
   const [page,setPage]=useState(route)
   const home=page==='home',notebook=page==='notebook',practising=page==='practice'

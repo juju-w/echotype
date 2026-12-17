@@ -157,7 +157,6 @@ export function Settings({prefs,update,progress,catalog,cached,after}){
     <label className="row">减少动效<input type="checkbox" checked={!!prefs.reduceMotion} onChange={e=>update({reduceMotion:e.target.checked})}/></label>
     <label className="row">键盘与提示音<input aria-label="键盘与提示音" type="range" min="0" max="1" step="0.1" value={prefs.volume} onChange={e=>update({volume:+e.target.value})}/></label>
     <p>词组用空格分词，Enter 提交或继续。按 Tab 重听，答后重听会在播放结束后重新计时。点击倒计时可暂停。</p>
-    <p>默认「Atlas 优先」先用 Word Atlas 合成录音，缺少时选真人录音。可改为「真人优先」。两者都没有时使用预制的 Kokoro 合成音。同类优先英音。固定口音只播放对应口音，选「真人专练」只播放真人录音。播放时无需调用语音合成服务。</p>
     <h3>离线与备份</h3>
     <p>EchoType v{version} · {isFile?'独立离线版':'网页版'}{!isFile&&import.meta.env.PROD&&<> · <a className="link" href="./latest">打开最新版</a></>}</p>
     <p>{isFile?'已内置全部词库与发音，可导出进度与网页版合并。':cached?'基础词库已缓存。扩展词库的发音按需缓存，完整离线练习请下载独立文件。':'联网可下载内置所有词库与发音的独立文件。'}</p>

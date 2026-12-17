@@ -5,7 +5,7 @@ import {parseBooks,stratify,mixedOrder} from '../src/catalog.js'
 import {createHash} from 'node:crypto'
 import recordings from '../src/recordings.json' with {type:'json'}
 import atlas from '../src/voices.json' with {type:'json'}
-import {pronunciation,hasRecording,voiceCandidates} from '../src/voices.js'
+import {accents,normalizeAccent,pronunciation,hasRecording,voiceCandidates} from '../src/voices.js'
 import published from '../src/published.json' with {type:'json'}
 import {makePlan,tasks,difference,feedbackSeconds} from '../src/tasks.js'
 import {project,decode,event,union,markKey,csv} from '../src/core.js'
@@ -56,21 +56,29 @@ test('every entry has two local recordings, a sense and both transcriptions',()=
   const bySpelling=new Map(Object.values(c.entries).map(w=>[w.en,w]))
   for(const word of Object.keys(recordings)){
     const item=bySpelling.get(word)
-    assert.ok(pronunciation(item,'human').human)
+    assert.ok(pronunciation(item,'auto',true).human)
   }
 })
-test('prefer a real take without mislabelling the accent or the synthetic fallback',()=>{
+test('accent options keep fixed accents and migrate old source choices to the default',()=>{
+  assert.deepEqual(Object.keys(accents),['auto','gb','us'])
+  for(const value of ['auto','gb','us'])assert.equal(normalizeAccent(value),value)
+  for(const value of [undefined,'human','unknown']){
+    assert.equal(normalizeAccent(value),'auto')
+    assert.equal(pronunciation(c.entries.department,value).source,'Word Atlas')
+  }
+})
+test('only play real takes in recording groups without mislabelling the accent',()=>{
   const d=c.entries.department
-  assert.deepEqual(pronunciation(d,'human'),{accent:'us',human:true,source:'Wikimedia Commons'})
+  assert.deepEqual(pronunciation(d,'auto',true),{accent:'us',human:true,source:'Wikimedia Commons'})
   assert.equal(pronunciation(d,'auto').source,'Word Atlas')
   assert.equal(pronunciation(c.entries.wednesday,'auto').accent,'gb')
   const example={voice:{gb:'Kokoro',us:'Wikimedia Commons'}}
   assert.equal(pronunciation(example,'gb').human,false)
   assert.equal(pronunciation(example,'gb',true).accent,'us')
   assert.equal(pronunciation({voice:{us:'Kokoro',gb:'Kokoro'}},'auto').accent,'gb')
-  for(const phrase of ['credit-card','carbon-dioxide','post-office'])assert.ok(pronunciation(c.entries[phrase],'human').human)
+  for(const phrase of ['credit-card','carbon-dioxide','post-office'])assert.ok(pronunciation(c.entries[phrase],'auto',true).human)
 })
-test('prefer Atlas or real recordings as selected, then local synthesis, with explicit exclusions',()=>{
+test('default to Atlas, then real recordings, then local synthesis',()=>{
   const mock={voice:{gb:'Kokoro',us:'Word Atlas'}}
   assert.deepEqual(voiceCandidates(mock,'auto').map(v=>v.source),['Word Atlas','Kokoro'])
   assert.deepEqual(voiceCandidates(mock,'auto',true),[])
@@ -79,7 +87,7 @@ test('prefer Atlas or real recordings as selected, then local synthesis, with ex
     const picks=voiceCandidates(w,'auto')
     assert.equal(picks.length,2)
     if(Object.values(w.voice).includes('Word Atlas'))assert.equal(picks[0].source,'Word Atlas')
-    assert.equal(voiceCandidates(w,'human')[0].human,hasRecording(w))
+    assert.equal(!!pronunciation(w,'auto',true),hasRecording(w))
     if(picks[0].source==='Kokoro')assert.ok(picks.every(p=>p.source==='Kokoro'))
     assert.ok(voiceCandidates(w,'auto',true).every(x=>x.human))
   }
