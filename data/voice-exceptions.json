@@ -82,7 +82,13 @@
     "hew": "bf_emma",
     "diarrhea": "bf_emma",
     "sucker": "bf_emma",
-    "pique": "bf_emma"
+    "pique": "bf_emma",
+    "jailer": "bf_emma",
+    "lute": "bf_emma",
+    "jeweler": "bf_emma",
+    "creak": "bf_emma",
+    "demeanor": "bf_emma",
+    "epitomize": "bf_emma"
   },
   "us": {
     "bus stop": "af_heart",
@@ -126,6 +132,23 @@
     "creak": "af_heart",
     "demeanor": "af_heart",
     "sucker": "af_heart",
-    "epitomize": "af_heart"
+    "epitomize": "af_heart",
+    "skilful": "af_heart",
+    "skillfully": "af_heart",
+    "tonne": "af_heart",
+    "favorable": "af_heart",
+    "chord": "af_heart",
+    "sheer": "af_heart",
+    "vigour": "af_heart",
+    "memorize": "af_heart",
+    "bale": "af_heart",
+    "stayed": "af_heart",
+    "gypsy": "af_heart",
+    "rye": "af_heart",
+    "hoard": "af_heart",
+    "complimentary": "af_heart",
+    "hue": "af_heart",
+    "diarrhea": "af_heart",
+    "pique": "af_heart"
   }
 }

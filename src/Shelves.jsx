@@ -6,14 +6,17 @@ const shelves=[
   ['PET · 牛津',['pet','oxford']]
 ]
 export function categoryFor(book){
+  if(book.custom)return shelves.length
   return shelves.findIndex(([,ids])=>ids.includes(book.id))
 }
 export function Shelves({books,active,select,children}){
-  const ids=shelves[active]?.[1]||shelves[0][1]
+  const custom=books.filter(b=>b.custom)
+  const tabs=custom.length?[...shelves,['自建',custom.map(b=>b.id)]]:shelves
+  const ids=tabs[active]?.[1]||shelves[0][1]
   const byId=new Map(books.map(b=>[b.id,b]))
   return <>
     <div className="shelf-tabs" role="group" aria-label="词库分类">
-      {shelves.map(([label],i)=><button key={label} aria-pressed={i===active} onClick={()=>select(i)}>{label}</button>)}
+      {tabs.map(([label],i)=><button key={label} aria-pressed={i===active} onClick={()=>select(i)}>{label}</button>)}
     </div>
     <div className="shelf-list">{ids.map(id=>byId.get(id)).filter(Boolean).map(children)}</div>
   </>

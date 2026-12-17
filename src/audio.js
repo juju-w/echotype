@@ -17,6 +17,7 @@ export function fetchPack(id){
 const versions=import.meta.env.PROD?__PACK_HASHES__:[]
 const pairs=new Map()
 export function fetchPair(word,priority='auto'){
+  if(word.pack==null)return Promise.resolve(null)
   if(window.ECHO_AUDIO)return Promise.resolve(window.ECHO_AUDIO[word.pack]?.[word.en])
   const fallback=async()=> (await fetchPack(word.pack))?.[word.en]
   if(!versions[word.pack])return fallback()
@@ -94,6 +95,7 @@ async function decode(word,accent){
 }
 export function prepare(word,accent){
   if(!word)return
+  if(word.pack==null){window.speechSynthesis?.getVoices();return}
   if(ctx&&!output.mobile)decode(word,accent)
   else fetchPair(word)
 }
@@ -113,6 +115,7 @@ export function usePlayer(){
     s.sequence++
     s.fadeReward?.()
     s.fadeReward=null
+    if(s.speech){s.speech=null;window.speechSynthesis.cancel()}
     if(s.source){s.source.onended=null;s.source.stop();s.source=null}
     if(s.media){
       s.media.onplaying=s.media.onended=s.media.onerror=null
@@ -138,6 +141,26 @@ export function usePlayer(){
     const change=v=>{if(seq===s.sequence)setStatus(v)}
     unlock();change('loading')
     setActual(null)
+    // Imported terms outside the recorded catalog stay on the device.
+    if(word.pack==null){
+      const tts=window.speechSynthesis
+      const voices=tts?.getVoices().filter(v=>v.localService&&/^en[-_]/i.test(v.lang))||[]
+      const region=accent=>accent==='gb'?'en-GB':'en-US'
+      const choose=accent=>voices.find(v=>v.lang.replace('_','-').toLowerCase()===region(accent).toLowerCase())
+      const pick=candidates.find(v=>choose(v.accent))||candidates[0]
+      const voice=choose(pick.accent)||(candidates.length>1&&voices[0])
+      if(!voice){change('unavailable');return}
+      const speech=s.speech=new SpeechSynthesisUtterance(word.en)
+      speech.lang=voice.lang
+      speech.voice=voice
+      speech.rate=speed
+      speech.onstart=()=>change('playing')
+      speech.onend=()=>change('idle')
+      speech.onerror=()=>change('error')
+      setActual({word,voice:pick})
+      tts.speak(speech)
+      return
+    }
     // Play recordings directly through iOS's media channel even at 1x.
     // An interrupted Web Audio context must not block word playback.
     if(output.mobile||speed!==1||!ctx||ctx.state!=='running'){

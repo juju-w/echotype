@@ -9,7 +9,8 @@ root=Path(__file__).resolve().parents[1]
 cache=Path(sys.argv[1]) if len(sys.argv)>1 else None
 public=root/'public'
 fixed=set(json.loads((root/'src/voices.json').read_text()))
-human=json.loads((root/'src/recordings.json').read_text())
+credits=json.loads((root/'src/recordings.json').read_text())
+retired={info['sha256'] for pair in credits.values() for info in pair.values()}
 existing={}
 for path in public.glob('audio-*.json'):
     existing.update(json.loads(path.read_text()))
@@ -23,13 +24,13 @@ for line in (root/'src/books.txt').read_text().splitlines():
         pair={}
         for accent in ['gb','us']:
             fn=cache/f'{word}-{accent}.mp3' if cache else None
-            if accent not in human.get(word,{}) and word not in fixed and fn and fn.is_file():
+            if word not in fixed and fn and fn.is_file():
                 data=fn.read_bytes()
             else:
                 if not existing.get(word,{}).get(accent):raise ValueError(f'Missing {word} ({accent})')
                 data=base64.b64decode(existing[word][accent],validate=True)
-            if accent in human.get(word,{}) and hashlib.sha256(data).hexdigest()!=human[word][accent]['sha256']:
-                raise ValueError(f'Recording differs from credits for {word} ({accent})')
+            if hashlib.sha256(data).hexdigest() in retired:
+                raise ValueError(f'Retired recording for {word} ({accent})')
             if len(data)<1024:raise ValueError(f'Too short {word} ({accent})')
             pair[accent]=base64.b64encode(data).decode()
         pack[word]=pair

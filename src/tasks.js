@@ -30,11 +30,42 @@ export function difference(goal,typed){
   return {expected,actual}
 }
 
+// A phrase's separators occupy display slots, never keystrokes. Insert a
+// separator as soon as its preceding word is full, even before the next key.
+function spacePhrase(goal,input){
+  let value=input.toLowerCase().replace(/\s/g,'')
+  for(let i=goal.indexOf(' ');i!==-1&&i<=value.length;i=goal.indexOf(' ',i+1)){
+    value=value.slice(0,i)+' '+value.slice(i)
+  }
+  return value
+}
+
+// Some IMEs keep composing across prompts and insert separators as they
+// recognise syllables. Apply only the change in Latin letters to this answer.
+export function compositionEdit(typed,before,after){
+  const letters=s=>s.toLowerCase().replace(/\s/g,'')
+  const prev=letters(before),next=letters(after)
+  if(prev===next||/[^a-z.'’-]/.test(next))return typed
+  let i=0
+  while(i<prev.length&&prev[i]===next[i])i++
+  const current=letters(typed)
+  return current.slice(0,Math.max(0,current.length-(prev.length-i)))+next.slice(i)
+}
+
 const spell={
   id:'spell',name:'听音拼写',version:1,
   prepare:word=>word.en.toLowerCase(),
-  clean:(word,input)=>input.toLowerCase().replace(/[^a-z. '\-]/g,'').slice(0,word.en.length),
-  assess:(word,input)=>({ok:norm(input)===norm(word.en),response:input}),
+  clean(word,input,previous=''){
+    // Native Backspace first removes just the generated space. Remove the
+    // preceding letter in the same edit so the caret can cross the boundary.
+    if(previous.endsWith(' ')&&input===previous.slice(0,-1))input=input.slice(0,-1)
+    const letters=input.replace(/[’‘]/g,"'").replace(/[^a-z.'-]/gi,'')
+    return spacePhrase(word.en,letters).slice(0,word.en.length)
+  },
+  assess(word,input){
+    const response=spacePhrase(word.en,input).trimEnd()
+    return {ok:response===this.prepare(word),response}
+  },
   describe:event=>event.response
 }
 export const tasks={spell}

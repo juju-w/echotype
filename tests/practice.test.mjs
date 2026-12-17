@@ -5,7 +5,7 @@ import {parseBooks,stratify,mixedOrder,seriesFor} from '../src/catalog.js'
 import {createHash} from 'node:crypto'
 import recordings from '../src/recordings.json' with {type:'json'}
 import atlas from '../src/voices.json' with {type:'json'}
-import {accents,normalizeAccent,pronunciation,hasRecording,voiceCandidates} from '../src/voices.js'
+import {accents,normalizeAccent,pronunciation,voiceCandidates} from '../src/voices.js'
 import published from '../src/published.json' with {type:'json'}
 import archived from '../src/human-published.json' with {type:'json'}
 import {makePlan,tasks,difference,feedbackSeconds} from '../src/tasks.js'
@@ -36,29 +36,14 @@ test('every entry has two local recordings, a sense and both transcriptions',()=
       const digest=createHash('sha256').update(bytes).digest('hex')
       assert.ok(!hashes.has(digest),'duplicate track '+entry.en+' '+accent)
       hashes.add(digest)
-      const info=recordings[entry.en]?.[accent]
-      if(info){
-        assert.equal(info.sha256,digest)
-        assert.equal(entry.voice[accent],'Wikimedia Commons')
-        const file=new URL(info.source).pathname.split('File:')[1]
-        if(file.startsWith('LL-')){
-          assert.ok(file.endsWith('-'+entry.en.replaceAll(' ','_')+'.wav'))
-          assert.ok((accent==='gb'?['Southern-England','London','UK']:['General-American','US']).includes(info.dialect))
-        }else if(entry.en==='increase'&&accent==='us')assert.equal(file,'En-us-increase-noun.ogg')
-        else assert.equal(file,'En-'+(accent==='gb'?'uk':'us')+'-'+entry.en+'.ogg')
-        if(info.via)assert.match(info.inputSha256,/^[0-9a-f]{64}$/)
-        assert.ok(info.license.startsWith('https://creativecommons.org/'))
-        assert.ok(info.author&&info.license&&info.originalSha1)
-      }else assert.equal(entry.voice[accent],atlas.includes(entry.en)?'Word Atlas':'Kokoro')
+      assert.equal(entry.voice[accent],atlas.includes(entry.en)?'Word Atlas':'Kokoro')
       assert.equal(pronunciation(entry,accent).accent,accent)
     }
   }
-  assert.ok(Object.keys(recordings).length>200)
-  const bySpelling=new Map(Object.values(c.entries).map(w=>[w.en,w]))
-  for(const word of Object.keys(recordings)){
-    const item=bySpelling.get(word)
-    assert.ok(hasRecording(item))
-  }
+  // Historical credits are retained for older versions. No historical
+  // recording may be present in any pack, even under a different word.
+  for(const pair of Object.values(recordings))
+    for(const {sha256} of Object.values(pair))assert.ok(!hashes.has(sha256))
 })
 test('accent options keep fixed accents and migrate old source choices to the default',()=>{
   assert.deepEqual(Object.keys(accents),['auto','gb','us'])
@@ -68,27 +53,20 @@ test('accent options keep fixed accents and migrate old source choices to the de
     assert.equal(pronunciation(c.entries.department,value).source,'Word Atlas')
   }
 })
-test('play recordings in ordinary practice when available for the chosen accent',()=>{
-  const d=c.entries.department
-  assert.deepEqual(pronunciation(d,'us'),{accent:'us',human:true,source:'Wikimedia Commons'})
-  assert.equal(pronunciation(d,'auto').source,'Word Atlas')
-  assert.equal(pronunciation(c.entries.wednesday,'auto').accent,'gb')
-  const example={voice:{gb:'Kokoro',us:'Wikimedia Commons'}}
-  assert.equal(pronunciation(example,'gb').human,false)
-  assert.equal(pronunciation(example,'auto').accent,'us')
-  assert.equal(pronunciation({voice:{us:'Kokoro',gb:'Kokoro'}},'auto').accent,'gb')
-  for(const phrase of ['credit-card','carbon-dioxide','post-office'])assert.ok(hasRecording(c.entries[phrase]))
+test('both accents use the matching Atlas word or a pre-rendered Kokoro pair',()=>{
+  assert.equal(new Set(atlas).size,7297)
+  for(const id of ['department','part-time','first-aid','air-conditioning'])
+    assert.deepEqual(c.entries[id].voice,{gb:'Word Atlas',us:'Word Atlas'})
+  assert.deepEqual(c.entries.cheque.voice,{gb:'Kokoro',us:'Kokoro'})
 })
-test('default to Atlas, then real recordings, then local synthesis',()=>{
-  const mock={voice:{gb:'Kokoro',us:'Word Atlas'}}
-  assert.deepEqual(voiceCandidates(mock,'auto').map(v=>v.source),['Word Atlas','Kokoro'])
-  assert.deepEqual(voiceCandidates(mock,'gb').map(v=>v.source),['Kokoro'])
+test('auto offers both accents, explicit accent selection stays fixed',()=>{
   for(const w of Object.values(c.entries)){
     const picks=voiceCandidates(w,'auto')
-    assert.equal(picks.length,2)
-    if(Object.values(w.voice).includes('Word Atlas'))assert.equal(picks[0].source,'Word Atlas')
-    assert.equal(picks.some(v=>v.human),hasRecording(w))
-    if(picks[0].source==='Kokoro')assert.ok(picks.every(p=>p.source==='Kokoro'))
+    assert.deepEqual(picks.map(v=>v.accent),['gb','us'])
+    for(const pick of picks){
+      assert.ok(['Word Atlas','Kokoro'].includes(pick.source))
+      assert.deepEqual(voiceCandidates(w,pick.accent),[pick])
+    }
   }
 })
 test('offer only content-based series, with named sections where the book provides them',()=>{
@@ -171,7 +149,7 @@ test('listening expansion preserves published sessions and adds reviewed senses'
   const hash=items=>createHash('sha256').update(JSON.stringify(items.map(g=>g.ids))).digest('hex')
   assert.equal(hash(book.mix.slice(0,30)),'b37885e8e401156d7dfbda4611dd2fc21283d06695c44e872c86e09a57b0c7d5')
   assert.equal(hash(archived.listening.slice(0,11).map(ids=>({ids}))),'e992f75dd4914008c4a05661c26e5115dd946f4f90406fdcc2798c66c023f105')
-  assert.equal(book.ids.filter(id=>hasRecording(c.entries[id])).length,854)
+  assert.equal(book.ids.filter(id=>c.entries[id].voice.gb==='Word Atlas').length,1604)
   const added=book.topics.slice(30).flatMap(g=>g.ids)
   assert.equal(new Set(added).size,1400)
   assert.deepEqual(added.sort(),book.mix.slice(30).flatMap(g=>g.ids).sort())
@@ -318,6 +296,49 @@ test('review can contain one miss and keeps the separate words of a phrase',()=>
   assert.equal(tasks.spell.clean(w,'CrEdiT cArD!'),'credit card')
   assert.equal(tasks.spell.prepare(w),'credit card')
   assert.deepEqual(difference('credit card','creditcard'),{expected:[6],actual:[]})
+})
+test('phrase boundaries advance automatically and take one Backspace per letter',()=>{
+  const word=c.entries['mineral-water'],spell=tasks.spell
+  let value=''
+  const edit=key=>value=spell.clean(word,key==='Backspace'?value.slice(0,-1):value+key,value)
+  for(const key of 'mineral')edit(key)
+  assert.equal(value,'mineral ')
+  assert.equal(edit(' '),'mineral ')
+  assert.equal(edit('w'),'mineral w')
+  assert.equal(edit('Backspace'),'mineral ')
+  assert.equal(edit('Backspace'),'minera')
+  assert.equal(edit('x'),'minerax ')
+  assert.equal(edit('water'),'minerax water')
+  assert.deepEqual(spell.assess(word,value),{ok:false,response:'minerax water'})
+  assert.deepEqual(difference(word.en,value),{expected:[6],actual:[6]})
+  assert.equal(spell.assess(word,'mineralwaterx').ok,false)
+  assert.equal(spell.assess(word,'mineralwate').ok,false)
+  assert.equal(spell.clean(word,' MINERAL  water'),'mineral water')
+})
+test('every phrase can be typed continuously or with manual spaces, including in review',()=>{
+  for(const word of Object.values(c.entries).filter(w=>w.en.includes(' '))){
+    const goal=tasks.spell.prepare(word)
+    for(const input of [word.en,word.en.replaceAll(' ','')]){
+      let typed=''
+      for(const k of input)typed=tasks.spell.clean(word,typed+k,typed)
+      assert.equal(typed,goal,word.en)
+      assert.deepEqual(tasks.spell.assess(word,input),{ok:true,response:goal})
+      while(typed){
+        const shorter=tasks.spell.clean(word,typed.slice(0,-1),typed)
+        assert.equal(shorter.replaceAll(' ',''),typed.replaceAll(' ','').slice(0,-1))
+        typed=shorter
+      }
+    }
+  }
+})
+test('automatic spaces do not supply punctuation or a missing letter',()=>{
+  for(const en of ["o'clock",'mid-term','a.m.','take a dancing class']){
+    const word={en}
+    const input=en.replaceAll(' ','')
+    assert.equal(tasks.spell.clean(word,input),en)
+    assert.equal(tasks.spell.assess(word,input.replace(/[.'-]|d/g,'')).ok,false)
+  }
+  assert.equal(tasks.spell.clean({en:"o'clock"},'o’clock'),"o'clock")
 })
 
 import {homeProgress} from '../src/home.js'

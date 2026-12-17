@@ -27,7 +27,13 @@
 - **Cambridge University Press & Assessment**。上述 PET PDF 保留原版权，不作为开源素材分发。仅对照其中部分词头。对照文件 SHA-256 为 `df5e3c31bb26205c2cfc2e7a94a0171d4f4769d5c1e42a3615fe6aa1b5fdab29`。
 - 扩展词条的音标由发音工具生成并格式化，难度按所属词库估算。共享词条优先沿用已有记录。难度服务于分层分组，不代表官方 CEFR 定级或词频。
 
-## 真人录音
+## 扩展词典
+
+[skywind3000 / ECDICT](https://github.com/skywind3000/ECDICT/tree/39cfb9672c0906b63569e0453c2e6abfb9ab182a) 采用 [MIT 许可](licenses/ECDICT.txt)。使用与练习词表相同的 `ecdict.csv`，[输入校验值](data/source-files.json) 固定。执行 `python3 scripts/dictionary.py /path/to/ecdict.csv` 生成 26 份按英文首字母划分的本地索引。筛选有中文释义的词头，规范空白与大小写，合并重复项，每个词头保留原始参考音标和最多六行释义，共 764,899 项。参考音标沿用 ECDICT 的记法。练习词库另有英美音标。
+
+## 旧版真人录音存档
+
+v1.4.0 起，线上及独立离线版仅播放合成音。以下 7,468 条真人录音已全部移出音频包，原始署名仅供旧版查阅。
 
 **逐条作者与许可是本说明的组成部分**。在 [recordings.json](src/recordings.json) 按英文和 `gb` 或 `us` 检索。每条包括作者、Commons 文件描述页、许可 URL、上传时间、原件 SHA-1 和成品 SHA-256。部分为 [Lingua Libre](https://lingualibre.org/) 录制。来自 [Wikimedia Commons](https://commons.wikimedia.org/) 的录音按各原件的许可单独分发，经截取首尾静音、滤波、降噪、重采样、音量调整和 MP3 转码。采用相同方式共享许可的录音，改编音轨继续使用对应原许可。
 
@@ -42,14 +48,14 @@
 
 其中 67 条直接校验 Commons 原件，7,401 条通过 [Reza2kn / Wiktionary IPA Audio 英语镜像快照](https://huggingface.co/datasets/Reza2kn/wiktionary-ipa-audio-en/tree/6fddef704d13100a74e908872e339ea22a8aaaa6) 获取转码文件。镜像文件记录 `via` 和 `inputSha256`，核对 Commons 文件名、完整转码路径及署名，转码文件和原件的哈希不同。镜像的数据集许可不能替代每条录音的许可。另见[未采用录音及原因](data/audio-exclusions.json)。
 
-## 合成备选
+## 当前合成音频
 
 | 来源 | 线上和离线版音轨数 | 说明 |
 |---|---:|---|
-| Word Atlas contributors | 10,791 | 上述 CC BY 4.0 成品录音，见[上游音频目录](https://github.com/designfuchen/word-atlas/tree/c54bb96e427c369169a9c92c592d170c97951506/public/atlas/audio) |
-| [hexgrad / Kokoro-82M v1.0](https://huggingface.co/hexgrad/Kokoro-82M) | 11,961 | 模型标注 Apache 2.0，项目在本地预生成音频。默认英音 bm_fable、美音 af_bella，例外见[音色记录](data/voice-exceptions.json) |
+| Word Atlas contributors | 14,594 | 上述 CC BY 4.0 成品录音，见[上游音频目录](https://github.com/designfuchen/word-atlas/tree/c54bb96e427c369169a9c92c592d170c97951506/public/atlas/audio) |
+| [hexgrad / Kokoro-82M v1.0](https://huggingface.co/hexgrad/Kokoro-82M) | 15,626 | 模型标注 Apache 2.0，项目在本地预生成音频。默认英音 bm_fable、美音 af_bella，例外见[音色记录](data/voice-exceptions.json) |
 
-基础词库中英文词头与上游完全匹配的条目通过 [atlas_fallbacks.py](scripts/atlas_fallbacks.py) 补入 595 条成品音频，保留已校验的真人音轨。每个词按口音选取同一份来源，线上单词文件和离线大包使用完全相同的 MP3。
+使用 [导入脚本](scripts/atlas_fallbacks.py) 匹配 7,297 个 Word Atlas 词头，含 air conditioning、part time、first aid 的连字符变体。上游的 cheque/check 为组合词头，本站单独使用 cheque 的 Kokoro 读音。其余词条按整词或整句生成，英美口音各一条。构建会比对旧版音轨摘要，禁止重新打包真人音频。线上和独立离线版共用同一套 MP3。
 
 Kokoro 使用 [kokoro-onnx 模型发布页](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) 的浮点和量化模型。权重与语音向量未打包进网页。下列指纹便于复核本次生成环境。
 

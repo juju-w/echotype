@@ -1,12 +1,12 @@
 import {accents} from './voices.js'
 import React,{useState} from 'react'
 import {Shelves,categoryFor} from './Shelves.jsx'
-import {ArrowRight,BookOpen,ChevronDown,ChevronRight,Headphones,Volume2,LibraryBig} from 'lucide-react'
+import {ArrowRight,BookOpen,ChevronDown,ChevronRight,Headphones,Volume2,LibraryBig,Plus} from 'lucide-react'
 import './home.css'
 
 const covers={listening:Headphones,cet4:BookOpen,atlas:LibraryBig}
 
-export function Home({progress,prefs,update,start,choose}){
+export function Home({progress,prefs,update,start,choose,onImport}){
   const {book,group,count,total,complete,advanced,books}=progress
   const [shelf,select]=useState(()=>categoryFor(book))
   const title=complete?'所有分组已完成':count?'继续上次的听写':advanced?'开始下一组听写':'开始今天的听写'
@@ -40,7 +40,7 @@ export function Home({progress,prefs,update,start,choose}){
       <img className="cassette" src={window.ECHO_CASSETTE||'./cassette.webp'} alt="" width="1635" height="962" draggable="false"/>
     </section>
     <section className="home-shelf" aria-labelledby="shelf-title">
-      <h2 id="shelf-title">我的词库</h2>
+      <div className="between"><h2 id="shelf-title">我的词库</h2><button className="link import-book" onClick={onImport}><Plus/>导入词库</button></div>
       <Shelves books={books} active={shelf} select={select}>{b=>{
         const Icon=covers[b.id]||BookOpen
         return <button key={b.id} className="book-row" onClick={()=>choose(b,b.id===book.id?group.kind:'mix')}>

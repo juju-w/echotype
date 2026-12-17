@@ -1,7 +1,7 @@
 import {accents} from './voices.js'
 import React,{useLayoutEffect,useRef,useState,useEffect} from 'react'
 import {Bookmark,Check,Zap,CircleX,Timer,ArrowRight,RotateCw,BookOpen,ChevronDown,ChevronLeft,Volume2,FileSearch,PauseCircle,PlayCircle} from 'lucide-react'
-import {align,difference,feedbackSeconds} from './tasks.js'
+import {align,difference,feedbackSeconds,compositionEdit} from './tasks.js'
 import {pad} from './catalog.js'
 
 export function Scope({group,book,index,total,open,review}){
@@ -38,11 +38,12 @@ export function Sound({prefs,play,change,status,currentVoice}){
       </select>
     </label>
     {['error','blocked'].includes(status)&&<button className="retry" onClick={play}>{status==='blocked'?'轻触播放':'音频不可用，点击重试'}</button>}
+    {status==='unavailable'&&<button className="retry" onClick={play}>请安装对应的系统英语语音后重试</button>}
   </div>
 }
 
 function Spelling({word,answer,input,typed,change,keydown}){
-  const field=useRef(null),composing=useRef(false)
+  const field=useRef(null),composing=useRef(null)
   const [draft,setDraft]=useState(null)
   const [width,resize]=useState(0)
   useLayoutEffect(()=>{
@@ -58,32 +59,47 @@ function Spelling({word,answer,input,typed,change,keydown}){
   const count=target.length
   const available=width||600
   const wrap=available/count<15.5&&parts.length>1
-  // Leave room for the space key next to a centered word on a new line.
-  const units=wrap?Math.max(...parts.map((w,k)=>w.length+(k?2:0))):count
+  const units=wrap?Math.max(...parts.map(w=>w.length)):count
   const pitch=.72
   const scale=Math.min(available/(units*(pitch+.01)),available<600?44:102)
   const aligned=answer?align(target,typed):null
   const simpleOmission=aligned&&aligned.actual.length===0&&aligned.expected.length>0
+  function edit(e){
+    const value=e.currentTarget.value
+    if(composing.current===null)return change(value)
+    // Rewriting the marked text interrupts iOS Pinyin. Mirror it verbatim
+    // in the native field and send only the typed letters to spelling.
+    setDraft(value)
+    if(e.nativeEvent.inputType==='deleteCompositionText'||/[^a-z.\s'’-]/i.test(value))return
+    change(compositionEdit(typed,composing.current,value))
+    composing.current=value
+  }
   let offset=0
   return <div ref={field} className={'typing'+(wrap?' wrap':'')+(answer?.ok?' solved':'')} style={{'--scale':scale+'px','--pitch':pitch+'em'}}>
-    <input ref={input} lang="en" type="text" aria-label="输入听到的单词" autoCapitalize="off" inputMode="text" enterKeyHint="next"
-      autoComplete="off" autoCorrect="off" spellCheck={false} value={draft??typed} maxLength={count}
-      onCompositionStart={()=>{composing.current=true;setDraft(typed)}}
-      onCompositionEnd={e=>{composing.current=false;setDraft(null);change(e.currentTarget.value)}}
-      onChange={e=>composing.current?setDraft(e.target.value):change(e.target.value)}
-      onSelect={e=>{const el=e.currentTarget;if(!composing.current&&el.selectionStart!==typed.length)el.setSelectionRange(typed.length,typed.length)}}
+    <input ref={input} lang="en" type="text" aria-label="输入听到的单词" autoCapitalize="off" enterKeyHint="next"
+      inputMode="text"
+      autoComplete="off" autoCorrect="off" spellCheck={false} value={draft??typed}
+      onCompositionStart={e=>{composing.current=e.currentTarget.value;setDraft(composing.current)}}
+      onCompositionEnd={e=>{
+        if(composing.current!==null&&e.data)edit(e)
+        composing.current=null
+        setDraft(null)
+      }}
+      onChange={edit}
+      onSelect={e=>{const el=e.currentTarget;if(composing.current===null&&el.selectionStart!==typed.length)el.setSelectionRange(typed.length,typed.length)}}
       onKeyDown={keydown}/>
     {parts.map((part,k)=>{
       const start=offset
       offset+=part.length+1
       return <span className="token" key={k} aria-hidden="true">{[...(k?' ':'')+part].map((ch,j)=>{
         const i=start+j-Number(k>0)
+        if(ch===' ')return <span key={i} className="cell space"/>
         const source=simpleOmission?aligned.slots[i]:i
         const v=typed[source]
         const bad=v&&(aligned?aligned.actual.includes(source):v!==ch)
         const state=v?bad?'wrong':'right':answer?'missing':i===typed.length?'current':''
-        const glyph=v===' '?(bad?'␣':''):v===ch?word.en[i]:v
-        return <span key={i} className={'cell '+state+(ch===' '?' space':'')} style={answer?.ok?{'--beat':Math.round(190*i/count)+'ms'}:undefined}>
+        const glyph=v===ch?word.en[i]:v
+        return <span key={i} className={'cell '+state} style={answer?.ok?{'--beat':Math.round(190*i/count)+'ms'}:undefined}>
           <span data-glyph={glyph}>{glyph}</span>
         </span>
       })}</span>

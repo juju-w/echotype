@@ -5,6 +5,8 @@ import {DatabaseSync} from 'node:sqlite'
 import app from '../backend/worker.js'
 import {emailSession} from '../backend/email.js'
 import {createSync} from '../src/sync.js'
+import {collectionParts} from '../src/collections.js'
+import {event} from '../src/core.js'
 
 const base='https://study.example'
 const schema=readFileSync(new URL('../backend/schema.sql',import.meta.url),'utf8')
@@ -249,6 +251,20 @@ async function syncFixture(t){
   }
   return {db:env.DB.db,device,calls,first,second,useSecond:()=>{cookie=second.headers.Cookie}}
 }
+
+test('an imported book syncs in encrypted parts and restores on another device',async t=>{
+  const {device,db,useSecond}=await syncFixture(t)
+  const rows=Array.from({length:100},(_,i)=>['custom '+String.fromCharCode(97+Math.floor(i/26))+String.fromCharCode(97+i%26),'释义'.repeat(50),'n.','',''])
+  const events=collectionParts('自建词库测试',rows).map(v=>event('collection',v))
+  await device(events).resume().flush()
+  const payloads=db.prepare('SELECT payload FROM changes').all()
+  assert.equal(payloads.length,5)
+  assert.ok(payloads.every(r=>r.payload.length<48000&&!r.payload.includes('自建词库测试')))
+  useSecond()
+  const other=device()
+  await other.resume().flush()
+  assert.deepEqual([...other.local.values()],events)
+})
 
 test('idle checks do not slide the session but an active refresh does, with no extra network call',async t=>{
   let stamp=1800000000

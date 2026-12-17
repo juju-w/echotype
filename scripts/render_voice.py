@@ -19,7 +19,6 @@ overrides=json.loads((root/'scripts/pronunciation.json').read_text())
 voices=json.loads((root/'data/voice-exceptions.json').read_text())
 releases=json.loads((root/'data/release-gain.json').read_text())
 fixed=set(json.loads((root/'src/voices.json').read_text()))
-human=json.loads((root/'src/recordings.json').read_text())
 engine=Kokoro(str(args.models/'kokoro.onnx'),str(args.models/'voices.bin'))
 for i,line in enumerate(l for l in args.book.read_text().splitlines() if '|' in l):
     for item in line.split('|'):
@@ -27,7 +26,6 @@ for i,line in enumerate(l for l in args.book.read_text().splitlines() if '|' in 
         word=item.rsplit(' ',1)[0]
         if word in fixed:continue
         for idx,(region,voice) in enumerate((('gb','bm_fable'),('us','af_bella'))):
-            if region in human.get(word,{}):continue
             if args.region and region!=args.region:continue
             release=releases.get(word,{}).get(region)
             if args.voices_only and word not in voices[region] and word not in overrides and not release:continue

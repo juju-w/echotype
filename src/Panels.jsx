@@ -2,13 +2,12 @@ import {Shelves,categoryFor} from './Shelves.jsx'
 const notices=import.meta.glob('../licenses/*.txt',{query:'?raw',import:'default',eager:true})
 import {offlineFile} from './offline.js'
 import React,{useState,useEffect,useLayoutEffect,useRef} from 'react'
-import {Timer,Upload,Download,X,ChevronRight,ArrowLeft,BookOpen,Check,Bookmark} from 'lucide-react'
+import {Timer,Upload,Download,X,ChevronRight,ArrowLeft,BookOpen,Check,Bookmark,Volume2} from 'lucide-react'
 import {enabled,auth} from './sync.js'
 import {EmailLogin} from './EmailLogin.jsx'
 import {decode,download,csv,sessionKey} from './core.js'
 import {tasks,advanceDelay} from './tasks.js'
 import {pad,seriesFor} from './catalog.js'
-import recordings from './recordings.json' with {type:'json'}
 import {productName,version} from '../package.json'
 
 const duration=t=>pad(Math.floor(t/60))+':'+pad(t%60)
@@ -130,7 +129,7 @@ export function Settings({prefs,update,progress,catalog,cached,after}){
     <label className="row"><span className="col">自动继续<small>答对 {advanceDelay.correct} 秒，答错 {advanceDelay.correction} 秒</small></span><input type="checkbox" checked={prefs.auto} onChange={e=>update({auto:e.target.checked})}/></label>
     <label className="row">减少动效<input type="checkbox" checked={!!prefs.reduceMotion} onChange={e=>update({reduceMotion:e.target.checked})}/></label>
     <label className="row">键盘与提示音<input aria-label="键盘与提示音" type="range" min="0" max="1" step="0.1" value={prefs.volume} onChange={e=>update({volume:+e.target.value})}/></label>
-    <p>词组用空格分词，Enter 提交或继续。按 Tab 重听，答后重听会在播放结束后重新计时。点击倒计时可暂停。</p>
+    <p>词组会自动补空格，直接连着输入即可。按 Enter 提交或继续，按 Tab 重听。答后重听会在播放结束后重新计时。点击倒计时可暂停。</p>
     <h3>离线与备份</h3>
     <p>{productName} v{version} · {isFile?'独立离线版':'网页版'}{!isFile&&import.meta.env.PROD&&<> · <a className="link" href="./latest">打开最新版</a></>}</p>
     <p>{isFile?'已内置全部词库与发音，可导出进度与网页版合并。':cached?'基础词库已缓存。扩展词库的发音按需缓存，完整离线练习请下载独立文件。':'联网可下载内置所有词库与发音的独立文件。'}</p>
@@ -145,33 +144,17 @@ export function Settings({prefs,update,progress,catalog,cached,after}){
 }
 
 function Credits(){
-  const [expanded,expand]=useState(false)
-  const [search,find]=useState('')
-  const [limit,more]=useState(40)
-  const tracks=Object.entries(recordings).flatMap(([en,pair])=>Object.entries(pair).map(([accent,info])=>({en,accent,...info})))
-  const matches=expanded?tracks.filter(t=>t.en.toLowerCase().includes(search.toLowerCase())):[]
   return <details><summary>词库与录音来源</summary>
     <p>初中、高中、四六级和雅思考试词汇按 <a href="https://github.com/skywind3000/ECDICT/tree/39cfb9672c0906b63569e0453c2e6abfb9ab182a" target="_blank" rel="noreferrer">ECDICT</a>（MIT）标签整理，部分释义经过精简。牛津常用词取自其 oxford 字段，未按 Oxford 3000 或 5000 编排。</p>
     <p>小学三至六年级、专四和专八采用 <a href="https://github.com/mikigo/english-chinese-words/tree/1dc3ea383c11f8d2862233a745ba48018c65f573" target="_blank" rel="noreferrer">mikigo 的开源词表</a>（Apache 2.0）做分类，合并并校正词头。PET 对照 <a href="https://www.cambridgeenglish.org/Images/506887-b1-preliminary-vocabulary-list.pdf" target="_blank" rel="noreferrer">剑桥 B1 词表</a>筛选已有词条。均为备考练习，未覆盖全部官方考纲。扩展词条的音标由工具生成，难度仅用于分组。</p>
     <p>雅思综合词汇用于备考练习，未经考试主办方认证。综合词表、部分释义、音标、分级与合成音来自 <a href="https://github.com/designfuchen/word-atlas/blob/c54bb96e427c369169a9c92c592d170c97951506/CONTENT_LICENSE.md" target="_blank" rel="noreferrer">Word Atlas contributors</a>，经筛选、重排与补充，采用 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>。其余合成音来自 <a href="https://huggingface.co/hexgrad/Kokoro-82M" target="_blank" rel="noreferrer">Kokoro</a>，短语按整组朗读。</p>
-    <p>{Object.keys(recordings).length} 个词条共 {tracks.length} 条真人录音，来自 Wikimedia Commons，部分由 Lingua Libre 录制、经 <a href="https://huggingface.co/datasets/Reza2kn/wiktionary-ipa-audio-en/tree/6fddef704d13100a74e908872e339ea22a8aaaa6" target="_blank" rel="noreferrer">Wiktionary IPA Audio</a> 分发。经裁剪、滤波、降噪、响度调整和转码，沿用原录音各自的许可。</p>
-    <details onToggle={e=>expand(e.currentTarget.open)}><summary>逐条查看作者、原件和许可</summary>
-      {expanded&&<input type="search" className="filter-words" placeholder="按单词筛选录音" aria-label="按单词筛选录音" value={search} onChange={e=>{find(e.target.value);more(40)}}/>}
-      {expanded&&matches.slice(0,limit).map(({en,accent,author,license,source})=><div className="credit-track" key={source}>
-        <strong>{en} · {accent==='gb'?'英音':'美音'}</strong>
-        <span>{author}</span>
-        <a href={source} target="_blank" rel="noreferrer">原件</a>
-        <a href={license} target="_blank" rel="noreferrer">{license.includes('publicdomain')?license.includes('zero')?'CC0':'公有领域':'CC '+license.split('licenses/')[1].slice(0,-1).replaceAll('/',' ').toUpperCase()}</a>
-      </div>)}
-      {matches.length>limit&&<button className="link" onClick={()=>more(limit+40)}>更多录音（共 {matches.length} 条）</button>}
-    </details>
     <details><summary>第三方许可原文</summary>
       {Object.entries(notices).map(([name,value])=><details key={name}><summary>{name.split('/').pop().slice(0,-4)}</summary><pre className="legal-copy">{value}</pre></details>)}
     </details>
   </details>
 }
 
-export function Notebook({marks,entries,play,review,toggle,back,mode,fromPractice}){
+export function Notebook({marks,entries,play,dictionary,review,toggle,back,mode,fromPractice}){
   const list=Array.from(marks.values()).filter(m=>m.active&&m.mode===mode).sort((a,b)=>b.at-a.at)
   return <main className="listPage">
     <div className="between"><h1>错词本 <small>{list.length}</small></h1><button className="link" onClick={back}>{fromPractice?'返回练习':'返回首页'}</button></div>
@@ -181,7 +164,8 @@ export function Notebook({marks,entries,play,review,toggle,back,mode,fromPractic
     {list.map(e=>{
       const w=entries[e.word],value=tasks[mode].describe(e,entries)
       return <div key={e.word} className="row">
-        <button className="col" onClick={()=>play(w)}><strong>{w.en}</strong><small>{w.zh}</small></button>
+        <button className="link" aria-label={'重听 '+w.en} onClick={()=>play(w)}><Volume2/></button>
+        <button className="col" onClick={()=>dictionary(w)}><strong>{w.en}</strong><small>{w.zh}</small></button>
         {value&&<span className="typo">{value}</span>}
         <button className="link" onClick={()=>toggle(e.word,mode)}>移出</button>
       </div>

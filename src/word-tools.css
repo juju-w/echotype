@@ -1,0 +1,53 @@
+.home-shelf .import-book{gap:.28em;margin-right:1.45cqw;font-size:15px}
+.home-shelf .import-book svg{width:1.1em}
+.shelf-tabs{overflow-x:auto;scrollbar-width:thin}
+.shelf-tabs button{flex:none}
+.book-row .book-text,.home-selection button,.context .book-name{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.book-row .book-text strong{overflow-wrap:anywhere;white-space:normal}
+.context .book-name,.home-selection button:first-child{white-space:normal;overflow-wrap:anywhere;line-height:1.25;max-height:2.5em}
+.home-selection button:last-child{flex:none}
+.search-line{display:flex;align-items:center;gap:9px;background:#8881;border:1px solid var(--line);border-radius:12px;padding:0 13px}
+.search-line:focus-within{border-color:var(--accent)}
+.search-line svg,.lookup-results svg{color:var(--quiet);width:19px}
+.search-line input{background:none;border:none;outline:none;font-size:16px;flex:1;min-width:0;height:48px}
+.dictionary .row{text-align:left;white-space:normal;overflow-wrap:anywhere}
+.lookup-results{padding-top:10px}
+.lookup-results .row:first-child{border-top:none}
+.lookup-results .row strong,.word-detail h3,.importer .row strong{font:600 19px/1.25 Nunito,system-ui,sans-serif}
+.lookup-results .row small{line-height:1.4}
+.word-detail{padding-top:12px}
+.word-detail .between{margin:8px 0}
+.word-detail h3{font-size:clamp(27px,7vw,34px);margin:0;overflow-wrap:anywhere}
+.word-detail .icon{color:var(--quiet)}
+.pronunciations,.examples{display:flex;flex-wrap:wrap;gap:0 17px}
+.pronunciations button{gap:.25em;min-height:40px;font-size:16px;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.pronunciations svg{color:var(--accent);width:19px}
+.word-detail p{overflow-wrap:anywhere}
+.word-detail .main-meaning{font-size:18px;color:inherit;line-height:1.55;font-weight:550}
+.senses{border-top:1px solid var(--line);padding-top:6px}
+.senses p{line-height:1.55;margin:10px 0}
+.senses small,.voice-note{display:block;font-size:13px;margin-top:8px}
+.importer .between{margin:10px 0}
+.importer .row{overflow-wrap:anywhere}
+.importer .row small{max-width:60%}
+.importer textarea{box-sizing:border-box;padding:12px;font-family:inherit;font-size:16px;line-height:1.55;border:1px solid var(--line);background:transparent;width:100%;border-radius:10px;color:inherit;min-height:134px;resize:vertical}
+.importer textarea:focus,.importer .label input:focus{outline:2px solid var(--accent)}
+.importer>small{display:block;margin-top:6px;line-height:1.6}
+.importer .actions{justify-content:flex-end;margin-bottom:0}
+.importer .actions .primary{flex:1}
+.importer details{margin-top:14px}
+.importer summary{margin-bottom:8px;font-size:15px;color:inherit}
+.importer [role=alert]{color:var(--red)}
+@media(max-width:759px){
+  .app header nav{gap:clamp(5px,1.8vw,12px)}
+  .app header, .app.home header{grid-template-columns:auto 1fr auto}
+  .app header nav button{padding-inline:1px}
+  .app header .brand{font-size:0}
+  .app header .brand .mark{width:30px}
+  .home-shelf .import-book{margin:0;font-size:14px}
+  .home-shelf .shelf-tabs:has(button:nth-child(5)),dialog .shelf-tabs:has(button:nth-child(5)){gap:15px}
+}
+@media (max-width:365px){
+  .app header nav button{font-size:13px}
+  .app header .tools :is(button,.theme-picker){min-width:28px}
+}

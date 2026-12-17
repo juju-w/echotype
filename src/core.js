@@ -1,5 +1,6 @@
 import legacy from './legacy.json' with {type:'json'}
 import {makePlan,tasks} from './tasks.js'
+import {validPart} from './collections.js'
 
 export const sessionKey=(mode,group)=>mode+':'+group
 export const markKey=(mode,word)=>mode+':'+word
@@ -13,6 +14,7 @@ const validID=s=>typeof s==='string'&&s.length>0&&s.length<=256&&!['__proto__','
 const list=ids=>Array.isArray(ids)&&ids.length<=500&&ids.every(validID)
 function validEvent(e){
   if(!e||!validID(e.id)||!validID(e.mode)||!Number.isSafeInteger(e.at)||e.at<0||e.at>Date.now()+86400000)return false
+  if(e.type==='collection')return validPart(e)
   if(e.type==='mark')return validID(e.word)&&typeof e.active==='boolean'&&typeof e.response==='string'
   if(!validID(e.group)||!validID(e.run))return false
   if(e.type==='start')return list(e.order)&&e.order.length>0&&new Set(e.order).size===e.order.length
@@ -77,7 +79,7 @@ export function project(events,catalog){
     }
   }
   for(const e of sorted){
-    if(e.type==='start'||!catalog.entries[e.word]||!Object.hasOwn(tasks,e.mode)||e.version>tasks[e.mode].version)continue
+    if(!['answer','mark'].includes(e.type)||!catalog.entries[e.word]||!Object.hasOwn(tasks,e.mode)||e.version>tasks[e.mode].version)continue
     const key=markKey(e.mode,e.word)
     if(e.type==='mark'){marks.set(key,e);continue}
     const state=sessions.get(sessionKey(e.mode,e.group))

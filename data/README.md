@@ -1,6 +1,6 @@
 # VocaTape 词库与发音
 
-[真人和合成音对照试听](英美发音试听.html) · [完整词表](听写词库.csv) · [音轨清单](音轨清单.csv) · [转写差异](转写差异.csv)
+[旧版真人和合成音对照试听](英美发音试听.html) · [完整词表](听写词库.csv) · [音轨清单](音轨清单.csv) · [转写差异](转写差异.csv)
 
 当前版本有 12 套词库、15,110 条独立拼写、30,220 条英美音轨。上游固定版本、改动、许可和署名请查阅 **[SOURCES.md](../SOURCES.md)**。CSV 使用带 BOM 的 UTF-8，词表按词库分别列出共享条目，音轨按英文和口音列出。历史试听页只含初版的 47 组示例，历史转写差异也只针对初版的 1,520 条音轨。
 
@@ -52,6 +52,6 @@
 
 - 初版 760 项含早期精选的 502 项 Word Atlas、78 项另作编校和 180 项词组。其后用 [import_atlas.py](../scripts/import_atlas.py) 加入综合词表，再用 [import_exams.py](../scripts/import_exams.py) 按固定的原始文件提取补充词库。导入脚本用于构建一次性快照。正常运行和持续集成直接使用 Git 内的数据和音频包。
 - [lexical-sources.json](lexical-sources.json) 的 atlas、edited、composed 分别表示参考 Word Atlas、基础编校和基础组合词组。ecdict 和 supplement 是新增词条中精简释义和项目编校两类，补充词头分类另见[来源表](../SOURCES.md)。自动音标使用英美发音引擎输出的音素进行格式化，未逐词人工校音。
-- [human_audio.py](../scripts/human_audio.py) 在本机校验原件、镜像、许可、口音和署名后处理录音。[audio-exclusions.json](audio-exclusions.json) 记录已排除的样本。合成语音例外见[音色记录](voice-exceptions.json)、[读音覆盖](../scripts/pronunciation.json)。
-- 运行 `node scripts/freeze.mjs` 前先审查词条与真人录音的变更。该脚本会沿用既有顺序，追加新分组。通过 `node scripts/export_words.mjs` 生成词表，再用装有 numpy、soundfile 的 Python 运行 `python scripts/audit_tracks.py` 导出音轨清单，检查完整性、重复、时长、峰值和有效音量。
-- 本版 30,220 条音轨均已解码，时长 0.56–2.88 秒。真人录音 7,468 条，英音 2,442 条，美音 5,026 条。395 个词有双口音真人录音。基础集曾用 faster-whisper base 转写，105 项差异留作[抽听参考](转写差异.csv)。同音词和英美异拼会引起差异。未做扩展版全量转写或人工听审，解码检查不能证明读音准确。
+- 旧版 [human_audio.py](../scripts/human_audio.py) 在本机校验原件、镜像、许可、口音和署名后处理录音。[audio-exclusions.json](audio-exclusions.json) 记录已排除的样本。合成语音例外见[音色记录](voice-exceptions.json)、[读音覆盖](../scripts/pronunciation.json)。
+- 运行 `node scripts/freeze.mjs` 前先审查词条与分组的变更。该脚本会沿用既有顺序，追加新分组。通过 `node scripts/export_words.mjs` 生成词表，再用装有 numpy、soundfile 的 Python 运行 `python scripts/audit_tracks.py` 导出音轨清单，检查完整性、重复、时长、峰值和有效音量。
+- 本版 30,220 条音轨均已解码，时长 0.56–2.568 秒。Word Atlas 14,594 条，Kokoro 15,626 条。基础集曾用 faster-whisper base 转写，105 项差异留作[抽听参考](转写差异.csv)。同音词和英美异拼会引起差异。未做扩展版全量转写或人工听审，解码检查不能证明读音准确。

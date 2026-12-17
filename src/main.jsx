@@ -12,14 +12,15 @@ import {correctStreak} from './reward.js'
 import {presenters,Scope,Sound,Feedback} from './Exercises.jsx'
 import {Clock,Modal,Account,Library,Settings,Notebook} from './Panels.jsx'
 import {Home} from './Home.jsx'
+import {Dictionary,ImportBook} from './WordTools.jsx'
+import {collectionParts,withCollections} from './collections.js'
 import {homeProgress} from './home.js'
 import {productName} from '../package.json'
 import wordmark from './vocatape-wordmark.svg?inline'
 import './style.css'
 import './theme.css'
 
-const catalog=parseBooks(raw)
-const {groups,books,entries}=catalog
+const baseCatalog=parseBooks(raw)
 const file=location.protocol==='file:'
 const route=()=>location.hash==='#practice'?'practice':location.hash==='#notebook'?'notebook':'home'
 
@@ -77,6 +78,8 @@ function useViewport(){
 
 function Study({progress}){
   const {events,append,account,localError}=progress
+  const catalog=useMemo(()=>withCollections(baseCatalog,events),[events])
+  const {groups,books,entries}=catalog
   const view=useMemo(()=>project(events,catalog),[events])
   const initial=useMemo(()=>({plan:makePlan(catalog,groups[view.first],'spell'),done:new Map()}),[view.first])
   const [selected,setSelected]=useState(view.current)
@@ -87,6 +90,7 @@ function Study({progress}){
     return {speed:1,volume:.5,auto:true,...saved,accent:normalizeAccent(saved.accent)}
   })
   const [panel,setPanel]=useState('')
+  const [lookup,setLookup]=useState(null)
   const [page,setPage]=useState(route)
   const home=page==='home',notebook=page==='notebook',practising=page==='practice'
   const [picker,setPicker]=useState(null)
@@ -143,7 +147,17 @@ function Study({progress}){
   function open(name){
     player.clear();setPanel(name)
   }
-  function close(){setPanel('');setPicker(null)}
+  function close(){
+    if(panel==='词典')player.clear()
+    setPanel('');setPicker(null);setLookup(null)
+  }
+  function dictionary(item=null){setLookup(item);open('词典')}
+  function importBook(name,rows){
+    const batch=collectionParts(name,rows).map(part=>event('collection',part))
+    const book=withCollections(baseCatalog,batch).books.at(-1)
+    append(batch)
+    choose(book)
+  }
   function choose(target,kind='mix'){
     setPicker(target?{book:target,kind}:null)
     open(target?'选择分组':'选择词库')
@@ -201,13 +215,14 @@ function Study({progress}){
   }
   function type(value){
     if(answer||!word||panel||!practising||lock.current)return
-    const v=task.clean(word,value)
+    const v=task.clean(word,value,typed)
     if(v===typed)return
     if(!started&&!typed&&v)play()
     else if(!pinned)pinPrompt(id)
     start(true);setTyped(v)
-    if(v===task.prepare(word))finish(v)
-    else cue(v.length<typed.length?'delete':v.at(-1)===task.prepare(word)[v.length-1]?'key':'bad',prefs.volume,playing)
+    const goal=task.prepare(word),last=v.trimEnd().length-1
+    if(v===goal)finish(v)
+    else cue(v.length<typed.length?'delete':v[last]===goal[last]?'key':'bad',prefs.volume,playing)
   }
   function next(automatic=false){
     if(!answer||!lock.current)return
@@ -299,6 +314,10 @@ function Study({progress}){
       navigating.current=false
       if(practising)unlock()
       if(e.target===input.current&&!started&&word)play()
+    }}
+    onMouseDown={e=>{
+      // Cancel only the focus change. Cancelling pointerdown also suppresses
+      // WebKit's click after tapping replay, next or a bookmark.
       if(input.current===document.activeElement&&e.target.closest('.hints button,.sound button,.feedback button'))e.preventDefault()
     }}>
     <header>
@@ -310,6 +329,7 @@ function Study({progress}){
         <button className={home?'active':''} onClick={()=>switchPage('home')}>首页</button>
         <button className={practising?'active':''} onClick={()=>practising?open('练习菜单'):choose()}>练习<ChevronDown/></button>
         <button className={notebook?'active':''} onClick={()=>switchPage('notebook')}>错词本</button>
+        <button onClick={()=>dictionary()}>词典</button>
       </nav>
       <div className="tools">
         <ThemePicker theme={prefs.theme} update={update}/>
@@ -319,8 +339,8 @@ function Study({progress}){
     </header>
     {localError&&<div role="alert" className="warning">{localError}</div>}
     {view.incompatible.length>0&&<div className="warning">部分记录来自其他版本，暂未显示，原记录已保留。</div>}
-    {home?<Home key={overview.book.id} progress={overview} {...{prefs,update,choose}} start={g=>go(g,overview.mode)}/>:
-      notebook?<Notebook marks={view.marks} entries={entries} play={play} review={reviewWords} toggle={toggle} mode={mode}
+    {home?<Home key={overview.book.id} progress={overview} {...{prefs,update,choose}} start={g=>go(g,overview.mode)} onImport={()=>open('导入词库')}/>:
+      notebook?<Notebook marks={view.marks} entries={entries} play={play} dictionary={dictionary} review={reviewWords} toggle={toggle} mode={mode}
         fromPractice={history.state?.from==='practice'} back={()=>switchPage(history.state?.from==='practice'?'practice':'home')}/>:
       !word?<main className="summary listPage">
         <CircleCheck/>
@@ -356,10 +376,12 @@ function Study({progress}){
       </>}
     {panel&&<Modal title={panel} close={close}>
       {panel==='练习菜单'&&<>
-        {['首页','选择词库','选择分组','错词本','练习设置','登录同步','重新练习'].map(name=>
+        {['首页','选择词库','选择分组','错词本','词典','练习设置','登录同步','重新练习'].map(name=>
           <button key={name} className="row" onClick={()=>name==='首页'?switchPage('home'):name==='错词本'?switchPage('notebook'):open(name)}>{name}<ArrowRight/></button>)}
       </>}
       {panel==='登录同步'&&<Account {...{progress,close,after}}/>}
+      {panel==='词典'&&<Dictionary initial={lookup} {...{catalog,player,prefs}} marks={view.marks} toggle={id=>toggle(id,'spell')}/>}
+      {panel==='导入词库'&&<ImportBook catalog={catalog} account={account} submit={importBook}/>}
       {panel==='重新练习'&&<>
         <p>本组将开始新一轮练习，历史记录和错词本都会保留。</p>
         <div className="actions"><button onClick={close}>取消</button>
@@ -372,7 +394,7 @@ function Study({progress}){
   </div>
 }
 function App(){
-  const progress=useProgress(catalog)
+  const progress=useProgress(baseCatalog)
   if(!progress.events)return <div className="summary">{progress.localError||'正在打开练习…'}</div>
   return <Study progress={progress}/>
 }

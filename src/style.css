@@ -157,7 +157,6 @@ nav svg,.scope svg,.sound label svg{width:1em;height:1em}
 .right{color:var(--jade)}
 .wrong,.missing{color:var(--red)}
 .cell.right,.cell.wrong,.cell.missing{border-color:currentColor}
-.cell.space.right{border-color:transparent}
 .cell.wrong{background:#faebe7;border-radius:4px 4px 0 0;animation:error .13s ease-out}
 .cell.right{transition:color .075s}
 @keyframes error{from{background:#ffcfc6}}
