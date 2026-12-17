@@ -56,8 +56,8 @@ for(const [i,file] of packs.entries()){
 fs.appendFileSync(dest,end)
 const dictionary={}
 const dictionaryFiles=[]
-const illustrated=fs.readdirSync(root+'dictionary').filter(f=>/^atlas-\d+\.json$/.test(f)).sort().map(f=>f.slice(0,-5))
-for(const letter of [...'abcdefghijklmnopqrstuvwxyz',...illustrated]){
+const readingPacks=fs.readdirSync(root+'dictionary').filter(f=>/^(?:atlas|extra)-\d+\.json$/.test(f)).sort().map(f=>f.slice(0,-5))
+for(const letter of [...'abcdefghijklmnopqrstuvwxyz',...readingPacks]){
   const file='dictionary/'+letter+'.json'
   const raw=fs.readFileSync(root+file)
   if(raw.includes('<'))throw Error('Unsafe dictionary data')

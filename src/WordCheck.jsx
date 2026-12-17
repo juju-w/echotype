@@ -35,7 +35,7 @@ export function WordCheck({word,player,prefs,speak,append,close}){
     else cue(value.length<typed.length?'delete':task.prepare(word).startsWith(value)?'key':'bad',prefs.volume,player.status==='playing')
   }
   useEffect(()=>{
-    if(answer||typed.length!==word.en.length)return
+    if(answer||typed.length!==task.prepare(word).length)return
     const timer=setTimeout(()=>finish(typed),700)
     return ()=>clearTimeout(timer)
   },[typed,answer,word.en])
@@ -58,7 +58,7 @@ export function WordCheck({word,player,prefs,speak,append,close}){
       <div className="check-field"><Spelling {...{word,typed,answer,input,change,keydown}}/></div>
       <div role="status">
         {answer?<><strong className={answer.ok?'right':'wrong'}>{answer.ok?'拼写正确':'已加入错词本'}</strong>
-          <p>{word.en} · {word.zh}</p></>:<small>输入听到的单词</small>}
+          <p>{word.spelling||word.en} · {word.zh}</p></>:<small>输入听到的单词</small>}
       </div>
       <PronunciationError status={player.status}/>
       <div className="actions">

@@ -11,8 +11,8 @@ const books=parseBooks(readFileSync('src/books.txt','utf8'))
 test('all published illustrations match the spelling, pack and CC BY snapshot',()=>{
   const dir='public/dictionary/'
   const remaining=new Set(Object.values(books.entries)
-    .filter(w=>w.voice.gb==='Word Atlas'&&w.en!=='March').map(w=>w.en))
-  assert.equal(remaining.size,7296)
+    .filter(w=>w.voice.gb==='Word Atlas'||w.en==='cheque').map(w=>w.en))
+  assert.equal(remaining.size,7298)
   for(const file of readdirSync(dir).filter(name=>name.startsWith('atlas-'))){
     assert.ok(validDictionaryPart(file.slice(0,-5)))
     const raw=readFileSync(dir+file,'utf8')
@@ -20,6 +20,12 @@ test('all published illustrations match the spelling, pack and CC BY snapshot',(
     const pack=books.packs[Number(file.slice(6,-5))]
     for(const [en,row] of Object.entries(JSON.parse(raw))){
       assert.ok(remaining.delete(en),en)
+      if(en==='March'){
+        assert.equal(row.headword,'march')
+        assert.equal(row.month.senses[0].zh,'三月')
+        assert.ok(row.month.ex.every(s=>s.en.includes('March')))
+      }
+      if(en==='cheque')assert.equal(row.headword,'cheque/check')
       assert.ok(pack.words.some(w=>w.en===en),en)
       assert.ok(row.senses.length&&row.senses.every(s=>s.zh&&s.en),en)
       assert.ok(row.ex.length===2&&row.ex.every(s=>s.zh&&s.en),en)

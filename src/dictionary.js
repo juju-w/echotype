@@ -1,5 +1,5 @@
 // Fetch one initial or illustration pack. Never construct URLs from a search term.
-export const validDictionaryPart=key=>/^(?:[a-z]|atlas-\d{1,5})$/.test(key)
+export const validDictionaryPart=key=>/^(?:[a-z]|(?:atlas|extra)-\d{1,5})$/.test(key)
 const cache=new Map()
 export function dictionaryPart(letter){
   if(!validDictionaryPart(letter))return Promise.resolve({})
@@ -53,28 +53,30 @@ export function lookup(part,en){
 export function dictionaryMatches(words,query,part){
   const q=normalizeTerm(query)
   if(!q)return []
-  const results=new Map(),partial=[]
-  const add=w=>{
-    const key=normalizeTerm(w.en)
-    if(!results.has(key))results.set(key,w)
+  const results=searchIndex(words,q,part)
+  return results.keys.slice(0,10).map((_,i)=>results.at(i))
+}
+
+// Search is global. Prefer exact matches, then prefixes, then senses and phrases.
+// A key may occur in several books but the default lookup keeps the built-in entry.
+export function searchIndex(words,q,part){
+  const exact=[],prefix=[],more=[],seen=new Map()
+  for(const word of words){
+    const key=normalizeTerm(word.en)
+    if(seen.has(key))continue
+    if(key===q)exact.unshift(key)
+    else if(word.spelling===q)exact.push(key)
+    else if(key.startsWith(q))prefix.push(key)
+    else if(word.zh.includes(q)||(q.length>1&&key.includes(q)))more.push(key)
+    else continue
+    seen.set(key,word)
   }
-  for(const w of words){
-    const key=normalizeTerm(w.en)
-    if(key===q)add(w)
-    else if(key.startsWith(q)&&partial.length<10)partial.push(w)
+  const other=[]
+  for(const key of Object.keys(part)){
+    if(seen.has(key))continue
+    if(key===q)exact.push(key)
+    else if(key.startsWith(q))other.push(key)
   }
-  const exact=lookup(part,q)
-  if(exact)add(exact)
-  partial.forEach(add)
-  if((q.length>1||/\p{Script=Han}/u.test(q))&&results.size<10){
-    for(const w of words){
-      if(w.zh.includes(q)||normalizeTerm(w.en).includes(q))add(w)
-      if(results.size>=10)break
-    }
-    if(results.size<10)for(const key of Object.keys(part)){
-      if(key.startsWith(q))add(lookup(part,key))
-      if(results.size>=10)break
-    }
-  }
-  return [...results.values()].slice(0,10)
+  const keys=[...exact,...prefix.sort(),...other.sort(),...more.sort()]
+  return {keys,at:i=>keys[i]&&(seen.get(keys[i])||lookup(part,keys[i]))}
 }

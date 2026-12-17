@@ -1,5 +1,6 @@
 import lexicon from './lexicon.json' with {type:'json'}
 import glosses from '../data/listening-glosses.json' with {type:'json'}
+import reference from '../data/sol-reference.json' with {type:'json'}
 import {trackSources} from './voices.js'
 import published from './published.json' with {type:'json'}
 
@@ -9,6 +10,21 @@ const sources = {雅思听力场景:'listening', 雅思学术词汇:'academic', 
   六级常用词:'cet6',雅思考试词汇:'ielts',英语专四:'tem4',英语专八:'tem8'}
 // Retain original pack offsets and group IDs for shared words and old backups.
 const retired=new Set(['academic'])
+// Keep lookup, audio, old plans and saved entries keyed by the published form.
+const editorial={
+  hats:{zh:'帽子',pos:'n.'}, topics:{zh:'话题；主题',pos:'n.'},
+  levels:{zh:'水平；程度',pos:'n.'}, ideas:{zh:'想法；点子',pos:'n.'},
+  ohp:{zh:'投影仪（使用透明胶片）',pos:'abbr.',gb:'/ˌəʊ.eɪtʃˈpiː/',us:'/ˌoʊ.eɪtʃˈpiː/'},
+  pro:{zh:'专业人士；行家',pos:'n.'},
+  knowhow:{zh:'实用知识；实操技能（know-how）',pos:'n.'},
+  'sitting-room':{spelling:'sitting room'},
+  'world-wide':{spelling:'worldwide'},
+  'drop-out':{zh:'辍学者',pos:'n.',spelling:'dropout'},
+  'water-proof':{zh:'防水的',pos:'adj.',spelling:'waterproof'},
+  'water-clock':{zh:'水钟；滴漏',pos:'n.',spelling:'water clock'},
+  'hard-working':{spelling:'hardworking'}, 'co-operation':{spelling:'cooperation'},
+  'co-operative':{spelling:'cooperative'}, 'water-skiing':{spelling:'waterskiing'}
+}
 export function shuffle(items, salt) {
   const out = [...items]
   let seed = 2166136261
@@ -116,6 +132,15 @@ export function parseBooks(raw) {
   // to the definition shown in exercises, exports and the notebook.
   for(const [id,edit] of Object.entries(glosses)){
     if(entries[id])Object.assign(entries[id],edit)
+  }
+  for(const [id,edit] of Object.entries(editorial)){
+    if(entries[id]?.en.toLowerCase()!==id||glosses[id])continue
+    Object.assign(entries[id],edit)
+    if(edit.spelling&&entries[edit.spelling]?.en===edit.spelling)
+      entries[edit.spelling].hyphenAt=id.indexOf('-')
+  }
+  for(const [id,[pos,zh]] of Object.entries(reference)){
+    if(entries[id]&&!glosses[id])Object.assign(entries[id],{pos,zh,practice:'reference'})
   }
   for(const b of books){
     b.ids=[...new Set(b.ids)]

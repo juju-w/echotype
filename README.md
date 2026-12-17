@@ -10,10 +10,10 @@
 
 <p align="center">
   <strong><a href="https://vocatape.com/">打开 vocatape.com</a></strong> ·
-  <a href="https://github.com/juju-w/echotype/releases/latest/download/VocaTape.html">下载完整离线版</a> ·
+  <a href="https://github.com/juju-w/vocatape/releases/latest/download/VocaTape.html">下载完整离线版</a> ·
   <a href="#鸣谢">鸣谢</a> ·
   <a href="SOURCES.md">数据来源与许可</a> ·
-  <a href="https://github.com/juju-w/echotype/issues">反馈问题</a>
+  <a href="https://github.com/juju-w/vocatape/issues">反馈问题</a>
 </p>
 
 ## 开始听写
@@ -77,7 +77,11 @@ iPhone 上的单词发音使用媒体音量。如果从主屏幕切回应用后�
 
 ## 查词和导入自己的词库
 
-在[词典](https://vocatape.com/latest#dictionary/library)查英文单词和短语，也可以按中文释义搜索练习词库。按 `/` 聚焦搜索框，用上下键选词，按回车打开词条。点英音或美音对比发音，点「听写这个词」单独试练。试练不会替换正在练习的分组。扩展词典含 764,899 个 ECDICT 词头，有音标的条目会显示参考音标。支持拼写的扩展词也能加入错词本。
+在[词典](https://vocatape.com/latest#dictionary/library)查英文单词和短语，也可以按中文释义搜索练习词库。按 `/` 聚焦搜索框，用上下键选词，按回车打开词条。点英音或美音对比发音，点「听写这个词」单独试练。试练不会替换正在练习的分组。支持拼写的词条也能加入错词本。
+
+- 在桌面左栏或手机「A–Z 词目」按字母翻页，点页码可以直接跳页。选择词库后也能逐词浏览，不会改变听写分组或学习进度。
+- 15,110 个内置词条均有英美发音。7,298 个收录词光图文，另外 7,812 个收录 [VocaTape 自编词典](data/vocatape/)。每个义项都配有双语例句和搭配。例如查 [used](https://vocatape.com/latest#dictionary/used)，可以分别学习 used to、be used to 和 get used to。自编词典使用 AI 辅助编写与复核，尚未逐条人工审定。
+- 「全部词条」合并了 764,899 个 ECDICT 词头，去重后共 765,026 项。只在 ECDICT 中出现的词保留基础释义和可用的参考音标，发音使用设备语音。
 
 在听写结果、分组总结和错词本中点词条可以查词。同一页面内暂时离开听写，计时会暂停。通过「继续练习」或「返回练习」可接着输入。刷新页面仅恢复已提交的进度。
 
@@ -92,7 +96,7 @@ iPhone 上的单词发音使用媒体音量。如果从主屏幕切回应用后�
 | 方式 | 适用场景 | 保存进度 |
 | --- | --- | --- |
 | [网页版](https://vocatape.com/) | 手机或电脑直接练习，发音随使用缓存 | 自动保存到当前浏览器，可通过邮箱登录跨设备合并 |
-| [独立 HTML](https://github.com/juju-w/echotype/releases/latest/download/VocaTape.html) | 约 444 MiB，包含内置词库、图文词典、扩展词典与全部预制音频。下载后用桌面浏览器打开 | 保存在本机，可导入导出备份 |
+| [独立 HTML](https://github.com/juju-w/vocatape/releases/latest/download/VocaTape.html) | 约 455 MiB，包含内置词库、图文词典、扩展词典与全部预制音频。下载后用桌面浏览器打开 | 保存在本机，可导入导出备份 |
 
 要把 VocaTape **添加到 iPhone 主屏幕**，用 Safari 打开 [VocaTape 最新版](https://vocatape.com/latest)，点「分享 → 添加到主屏幕」。如果菜单里没看到该选项，先展开「查看更多」。更换图标时，请先从旧图标进入「练习设置 → 导出进度」，确认新入口能看到学习记录后再移除旧图标。
 
@@ -107,8 +111,8 @@ iPhone 上的单词发音使用媒体音量。如果从主屏幕切回应用后�
 使用 Node.js 24 和 npm。仓库包含发音文件，首次下载较大。
 
 ```sh
-git clone --depth 1 https://github.com/juju-w/echotype.git
-cd echotype
+git clone --depth 1 https://github.com/juju-w/vocatape.git
+cd vocatape
 npm ci
 npm run dev
 ```
@@ -133,7 +137,7 @@ npm run preview -- --ip 127.0.0.1 --port 8787
 2. 用自己的数据库名执行 `npx wrangler d1 execute 你的数据库名 --remote --file=backend/schema.sql` 初始化数据库。先运行 `npm run build`，再运行 `npm run deploy`。
 3. 域名在 Cloudflare 激活后，可按[自定义域名说明](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)绑定 Worker。邮箱登录和进度同步使用同域 API，未配置时仍可在本机练习，详见[配置说明](backend/邮箱登录.md)。
 
-[GitHub Actions](.github/workflows/ci.yml) 运行测试、构建、词表一致性检查与 Worker 打包检查。仅原仓库 `main` 的推送会部署到线上站点，版本标签触发[离线版发布](https://github.com/juju-w/echotype/releases)。如需在自己的仓库自动部署，请同步调整工作流的仓库和 Worker 名称，并配置自己的账户变量与部署密钥。
+[GitHub Actions](.github/workflows/ci.yml) 运行测试、构建、词表一致性检查与 Worker 打包检查。仅原仓库 `main` 的推送会部署到线上站点，版本标签触发[离线版发布](https://github.com/juju-w/vocatape/releases)。如需在自己的仓库自动部署，请同步调整工作流的仓库和 Worker 名称，并配置自己的账户变量与部署密钥。
 
 ### 项目结构
 
@@ -157,11 +161,13 @@ npm run preview -- --ip 127.0.0.1 --port 8787
 
 ## 鸣谢
 
-特别感谢 [词光 · Word Atlas](https://github.com/designfuchen/word-atlas) 的贡献者开放学习素材。VocaTape 的雅思综合词库基于词光的 7,298 个词条整理，沿用部分释义、音标、分级与主题分类。7,297 个词条使用词光的英美合成发音，7,296 个词条收录词光的插图、双语释义、例句与译文、常用搭配和学习提示。可以打开 [library](https://vocatape.com/latest#dictionary/library) 查看示例。
+特别感谢 [词光 · Word Atlas](https://github.com/designfuchen/word-atlas) 的贡献者开放学习素材。VocaTape 的雅思综合词库基于词光的 7,298 个词条整理，沿用部分释义、音标、分级与主题分类。7,297 个词条使用词光的英美合成发音，7,298 个词条收录词光的插图、双语释义、例句与译文、常用搭配和学习提示。可以打开 [library](https://vocatape.com/latest#dictionary/library) 查看示例。
 
 **[Word Atlas contributors](https://github.com/designfuchen/word-atlas/blob/c54bb96e427c369169a9c92c592d170c97951506/CONTENT_LICENSE.md) — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**。本项目对词条做了筛选、校订、重排和分包，插图沿用原 WebP 缩略图。上游内容由 AI 生成，未经逐条人工审校。详见[授权副本](licenses/Word-Atlas.md)与[图文词典处理说明](SOURCES.md#词光图文词典)。
 
 ## 来源与许可
+
+[VocaTape 自编词典](data/vocatape/) 的文本与第三方素材独立存放，目前尚未发布单独的数据许可。各项上游授权和改动见 [SOURCES.md](SOURCES.md)。
 
 - [词光 · Word Atlas](licenses/Word-Atlas.md) 的内容署名和使用范围见上方[鸣谢](#鸣谢)。
 - [ECDICT — MIT](licenses/ECDICT.txt) 提供词库标签和部分释义。[mikigo/english-chinese-words — Apache 2.0](licenses/english-chinese-words.txt) 用于小学与专四专八词头分类。
@@ -171,4 +177,4 @@ npm run preview -- --ip 127.0.0.1 --port 8787
 
 ## 反馈问题
 
-欢迎通过 [GitHub Issues](https://github.com/juju-w/echotype/issues) 提交反馈。遇到发音或释义问题，请附上词库、组号、英文词条和所选口音。遇到界面问题，请注明设备和浏览器。请勿上传邮箱验证码、进度备份或部署密钥。
+欢迎通过 [GitHub Issues](https://github.com/juju-w/vocatape/issues) 提交反馈。遇到发音或释义问题，请附上词库、组号、英文词条和所选口音。遇到界面问题，请注明设备和浏览器。请勿上传邮箱验证码、进度备份或部署密钥。

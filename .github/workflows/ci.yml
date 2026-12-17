@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: echotype-${{ github.ref }}
+  group: vocatape-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -33,7 +33,7 @@ jobs:
       - name: Check Worker packaging
         run: npx --no-install wrangler deploy --dry-run
       - name: Deploy VocaTape to Cloudflare
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'juju-w/echotype'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'juju-w/vocatape'
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.ECHOTYPE_DEPLOY_TOKEN }}

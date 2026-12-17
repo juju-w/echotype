@@ -5,7 +5,7 @@ import raw from './books.txt?raw'
 import {normalizeAccent,pronunciation,voiceCandidates} from './voices.js'
 import {parseBooks,seriesFor} from './catalog.js'
 import {project,event,markKey,sessionKey} from './core.js'
-import {tasks,makePlan} from './tasks.js'
+import {tasks,makePlan,practiceGroup} from './tasks.js'
 import {useProgress,read,save} from './storage.js'
 import {usePlayer,prepare,unlock,releaseAudio,cue,fetchPair} from './audio.js'
 import {correctStreak} from './reward.js'
@@ -91,7 +91,7 @@ function Study({progress}){
   const catalog=useMemo(()=>withSavedEntries(withCollections(baseCatalog,events),events),[events])
   const {groups,books,entries}=catalog
   const view=useMemo(()=>project(events,catalog),[events])
-  const initial=useMemo(()=>({plan:makePlan(catalog,groups[view.first],'spell'),done:new Map()}),[view.first])
+  const initial=useMemo(()=>({plan:makePlan(catalog,practiceGroup(catalog,groups[view.first]),'spell'),done:new Map()}),[view.first])
   const [selected,setSelected]=useState(view.current)
   const [pinned,pin]=useState(null)
   const autoAdvance=useRef(-Infinity)
@@ -211,7 +211,7 @@ function Study({progress}){
   function go(g,kind=mode,restart=false,shuffle=false){
     const k=sessionKey(kind,g.id)
     const previous=view.sessions.get(k)
-    const p=(!restart&&previous?.plan)||makePlan(catalog,g,kind,crypto.randomUUID(),shuffle)
+    const p=(!restart&&previous?.plan)||makePlan(catalog,practiceGroup(catalog,g),kind,crypto.randomUUID(),shuffle)
     loadPlan(p)
     setReview(null);setSelected(k)
     append([event('start',p)])
@@ -293,7 +293,7 @@ function Study({progress}){
     }else keydown(e)
   })
   useEffect(()=>{
-    if(mode!=='spell'||hidden||panel||!practising||answer||!word||typed.length!==word.en.length)return
+    if(mode!=='spell'||hidden||panel||!practising||answer||!word||typed.length!==task.prepare(word).length)return
     const timer=setTimeout(()=>finish(typed),700)
     return ()=>clearTimeout(timer)
   },[mode,hidden,panel,practising,answer,word,typed])
@@ -374,7 +374,7 @@ function Study({progress}){
         <button aria-current={reading?'page':undefined} className={reading?'active':''} onClick={()=>dictionary()}>词典</button>
       </nav>
       <div className="tools">
-        <a className="github-link" href="https://github.com/juju-w/echotype" title="VocaTape 源码" aria-label="VocaTape GitHub 仓库" target="_blank" rel="noopener noreferrer"><Github/></a>
+        <a className="github-link" href="https://github.com/juju-w/vocatape" title="VocaTape 源码" aria-label="VocaTape GitHub 仓库" target="_blank" rel="noopener noreferrer"><Github/></a>
         <ThemePicker theme={prefs.theme} update={update}/>
         <button aria-label="练习设置" onClick={()=>open('练习设置')}><Gear/></button><i className="divider"/>
         <button className="account-link" aria-label="登录同步" title={account?progress.status:'登录同步'} onClick={()=>open('登录同步')}>{account?<Cloud/>:<UserRound/>}{home&&!file&&<span>{account?'账号':'登录'}</span>}</button>

@@ -46,7 +46,7 @@ export function Home({progress,prefs,update,start,choose,onImport,onNotebook,mar
         return <button key={b.id} className="book-row" onClick={()=>choose(b,b.id===book.id?group.kind:'mix')}>
           <span className={'cover '+b.id}><Icon/></span>
           <span className="book-text"><strong>{b.name}</strong><small>{b.ids.length} 词条 · {b.mix.length} 组</small></span>
-          <span className="book-count" title="已练过的不同词条数">{b.practised} / {b.ids.length}</span>
+          <span className="book-count" title="已练过的不同练习词数">{b.practised} / {b.practiceCount}</span>
           <ChevronRight/>
         </button>
       }}</Shelves>

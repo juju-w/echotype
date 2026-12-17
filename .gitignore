@@ -7,3 +7,7 @@ dist/
 .DS_Store
 __pycache__/
 offline/
+# Local editorial history and derived web packs. Published text is in data/vocatape/.
+data/sol-[0-9]*/
+data/sol-pilot.jsonl
+public/dictionary/extra-*.json

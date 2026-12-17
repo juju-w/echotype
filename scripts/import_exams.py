@@ -83,6 +83,7 @@ def gloss(w):
     zh=edits.get(w,zh).replace(' ','').strip('，。；')
     if not zh or '|' in zh or not re.match('[一-龥]',zh):raise ValueError((w,line,zh))
     pos={'a':'art.','am':'v.','i':'pron.','pets':'n.','no.':'abbr.','ok':'int.','us':'pron.',
+         'headdress':'n.','water-proof':'adj.','gm':'abbr.','i.e.':'abbr.','b.c.':'abbr.',
          'hi':'int.','ms':'n.','ms.':'n.','mr.':'n.','mrs':'n.','mrs.':'n.','oh':'int.','ah':'int.'}.get(w,pos)
     if w in "we'll aren't went woke gave ate rode slept bought watched cleaned felt studied drank had meant washed laughed took stayed fell licked stuck".split():pos='v.'
     if w in 'taller younger older heavier smarter stronger thinner longer shorter faster hard-working'.split():pos='adj.'

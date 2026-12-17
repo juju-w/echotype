@@ -54,7 +54,8 @@ function Spelling({word,answer,input,typed,change,keydown}){
     ob.observe(node)
     return ()=>ob.disconnect()
   },[])
-  const target=word.en.toLowerCase()
+  const spelling=word.spelling||word.en
+  const target=spelling.toLowerCase()
   const parts=target.split(' ')
   const count=target.length
   const available=width||600
@@ -98,7 +99,7 @@ function Spelling({word,answer,input,typed,change,keydown}){
         const v=typed[source]
         const bad=v&&(aligned?aligned.actual.includes(source):v!==ch)
         const state=v?bad?'wrong':'right':answer?'missing':i===typed.length?'current':''
-        const glyph=v===ch?word.en[i]:v
+        const glyph=v===ch?spelling[i]:v
         return <span key={i} className={'cell '+state} style={answer?.ok?{'--beat':Math.round(190*i/count)+'ms'}:undefined}>
           <span data-glyph={glyph}>{glyph}</span>
         </span>
@@ -127,15 +128,16 @@ function Success({streak}){
 }
 
 function Result({answer,word,accent,marked,toggle,lookup}){
-  const errors=answer.ok?[]:difference(word.en,answer.response).expected
+  const spelling=word.spelling||word.en
+  const errors=answer.ok?[]:difference(spelling,answer.response).expected
   const result=answer.kind==='skip'?'已跳过':answer.kind==='reveal'?'已看答案':'拼写错误'
   return <div className="feedback" role="status">
     <div className="outcome">
       {answer.ok?<Success streak={answer.streak}/>:<>
         <strong className="wrong"><CircleX/>{result}</strong>
         <i className="divider"/>
-        <strong className="correct-word" aria-label={word.en}>
-          {Array.from(word.en).map((c,i)=>errors.includes(i)?<span key={i} className="right">{c}</span>:c)}
+        <strong className="correct-word" aria-label={spelling}>
+          {Array.from(spelling).map((c,i)=>errors.includes(i)?<span key={i} className="right">{c}</span>:c)}
         </strong>
       </>}
     </div>

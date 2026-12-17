@@ -29,15 +29,35 @@
 
 ## 词光图文词典
 
-鸣谢 [词光 · Word Atlas](https://github.com/designfuchen/word-atlas) 提供图文素材。**[Word Atlas contributors](https://github.com/designfuchen/word-atlas/blob/c54bb96e427c369169a9c92c592d170c97951506/CONTENT_LICENSE.md) — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**。使用同一提交的[词库数据](https://github.com/designfuchen/word-atlas/blob/c54bb96e427c369169a9c92c592d170c97951506/data/word-atlas.json)和[插图缩略图](https://github.com/designfuchen/word-atlas/tree/c54bb96e427c369169a9c92c592d170c97951506/public/atlas/thumb)。保留 7,296 个词条的 13,729 条双语释义、14,592 组例句与译文、24,714 个搭配、学习提示及 7,296 张原始 WebP 缩略图。
+鸣谢 [词光 · Word Atlas](https://github.com/designfuchen/word-atlas) 提供图文素材。**[Word Atlas contributors](https://github.com/designfuchen/word-atlas/blob/c54bb96e427c369169a9c92c592d170c97951506/CONTENT_LICENSE.md) — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**。使用同一提交的[词库数据](https://github.com/designfuchen/word-atlas/blob/c54bb96e427c369169a9c92c592d170c97951506/data/word-atlas.json)和[插图缩略图](https://github.com/designfuchen/word-atlas/tree/c54bb96e427c369169a9c92c592d170c97951506/public/atlas/thumb)。保留 7,298 个词条的 13,733 条双语释义、14,596 组例句与译文、24,722 个搭配、学习提示及 7,298 张原始 WebP 缩略图。
 
-按已发布的词头和音频包序号筛选、重排，保留三项连字符变体映射。未将组合词头 `cheque/check` 映射到单独的练习词，也未将表示行进的 `march` 图文映射到月份 `March`。练习词库或自建词库中不同的释义另行标示。上游内容由 AI 生成，未逐条人工审校。
+按已发布的词头和音频包序号筛选、重排，保留三项连字符变体映射。组合词头 `cheque/check` 对应 `cheque`，标出英美拼法。词头 `March` 先显示月份义，再单列小写 `march` 的行进义与配图。练习词库或自建词库中不同的释义另行标示。上游内容由 AI 生成，未逐条人工审校。
 
 复现时下载[固定版本归档](https://github.com/designfuchen/word-atlas/archive/c54bb96e427c369169a9c92c592d170c97951506.tar.gz)，在项目根目录运行 `python3 scripts/import_dictionary_atlas.py /path/to/word-atlas.tar.gz`。脚本校验词表 SHA-256，将缩略图原始字节编码为数据网址，与词条一起存入 `public/dictionary/atlas-*.json`。网页从本站按需加载，独立 HTML 直接读取内嵌数据。
 
-## 扩展词典
+该版本的[音频脚本](https://github.com/designfuchen/word-atlas/blob/c54bb96e427c369169a9c92c592d170c97951506/scripts/atlas/gen_word_audio.py)默认使用 ElevenLabs `eleven_v4_turbo`、英音 Alicia 和美音 Talia。[文字脚本](https://github.com/designfuchen/word-atlas/blob/c54bb96e427c369169a9c92c592d170c97951506/scripts/atlas/gen_text.py)默认使用 `gpt-6`，[图像脚本](https://github.com/designfuchen/word-atlas/blob/c54bb96e427c369169a9c92c592d170c97951506/scripts/atlas/gen_images.py)默认使用 `gpt-image-2.5-flare`。脚本配置不足以确认每个存量文件的生成版本。本站只复用上游已发布的授权素材，未用其音频克隆音色。
 
-[skywind3000 / ECDICT](https://github.com/skywind3000/ECDICT/tree/39cfb9672c0906b63569e0453c2e6abfb9ab182a) 采用 [MIT 许可](licenses/ECDICT.txt)。使用与练习词表相同的 `ecdict.csv`，[输入校验值](data/source-files.json) 固定。执行 `python3 scripts/dictionary.py /path/to/ecdict.csv` 生成 26 份按英文首字母划分的本地索引。筛选有中文释义的词头，规范空白与大小写，合并重复项，每个词头保留原始参考音标和最多六行释义，共 764,899 项。参考音标沿用 ECDICT 的记法。练习词库另有英美音标。
+## VocaTape 扩展词典
+
+[VocaTape 自编词典](data/vocatape/) 收录 7,812 个词条。VocaTape 项目的贡献包括义项划分、中英文释义、双语例句、搭配、学习提示和校订。文本保存在 [entries.jsonl](data/vocatape/entries.jsonl)，开发和构建时按音频包编号生成 `public/dictionary/extra-*.json`。自编文本尚未发布单独的数据许可。词光图文、既有音频和基础词典分别沿用各自来源与许可。
+
+- 词头、原始编号和选词线索来自[内置词表](src/books.txt)和[词汇索引](src/lexicon.json)，上游词库见本页开头。词形核对参考 [ECDICT 固定版本](https://github.com/skywind3000/ECDICT/tree/39cfb9672c0906b63569e0453c2e6abfb9ab182a)，遵循 [MIT 许可](licenses/ECDICT.txt)。dioxide 的义项范围另参考 [Collins](https://www.collinsdictionary.com/dictionary/english/dioxide)，释义与例句另写。
+- 前 2,000 词的四轮稿件另经 Sol 逐条复审和退修。随后 5,712 词及最早的 100 个试验词使用 gpt-6.2-sol 分别完成主稿、主稿校对、补义、补义校对、整条验收。100 个试验词已重新编写，保留原有音频编号。早期试稿不参与构建。
+- 验收只作判断，退修后以新请求重验。程序核对词形、重复例句和译文、词条覆盖率及已验收正文的摘要。各次审核可能存在共同盲点，未经逐条人工审定。
+
+`headword` 保留内置索引，`display` 表示显示词头、短语或变体。主释义配两例三搭，补充义项各配一例一搭。各义项独立保存中英释义、双语例句和搭配。分包顶部保留两例两搭供旧版读取。词形和短语按实际语境处理，例如 take your shoes off 对应 take something off。少见拼法和有歧义的题目见[仅供查阅的词条](data/sol-reference.json)，新建分层随机练习会跳过，旧记录与音频编号保留。Cance 依据 ECDICT 的人名标注和 [Filae 姓氏资料](https://www.filae.com/nom-de-famille/CANCE.html) 处理。词条内容不代表上游词库或模型提供方的审核意见。
+
+在项目根目录可离线校验和重建分包，不会请求模型或传输学习记录。
+
+```sh
+node scripts/verify-sol.mjs
+node scripts/import-sol.mjs
+npm test
+```
+
+## ECDICT 基础词典
+
+[skywind3000 / ECDICT](https://github.com/skywind3000/ECDICT/tree/39cfb9672c0906b63569e0453c2e6abfb9ab182a) 采用 [MIT 许可](licenses/ECDICT.txt)。使用与练习词表相同的 `ecdict.csv`，[输入校验值](data/source-files.json) 固定。执行 `python3 scripts/dictionary.py /path/to/ecdict.csv` 生成 26 份按英文首字母划分的本地索引。筛选有中文释义的词头，规范空白与大小写，合并重复项，每个词头保留原始参考音标和最多六行释义，共 764,899 项。参考音标沿用 ECDICT 的记法。练习词库另有英美音标。两者重叠 14,983 项，按规范化词头合并后可浏览 765,026 项。
 
 ## 旧版真人录音存档
 

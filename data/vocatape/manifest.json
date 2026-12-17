@@ -1,0 +1,8483 @@
+{
+  "name": "VocaTape 自编词典",
+  "contributor": "VocaTape",
+  "formatVersion": 1,
+  "sha256": "47b12dda223671b7a019362ac8871934888219c1d161fba79d558a0edf46f879",
+  "entries": 7812,
+  "senses": 17673,
+  "examples": 25485,
+  "collocations": 33297,
+  "multipleSenses": 4537,
+  "multiplePartsOfSpeech": 1828,
+  "batches": [
+    {
+      "first": 1,
+      "last": 1000,
+      "verifiedTextSha256": "f7a1c37abeb9dafdb22e7240b27c0b54943a9a0ea89c225b62715e85a031b817",
+      "senses": 2508
+    },
+    {
+      "first": 1001,
+      "last": 2000,
+      "verifiedTextSha256": "898d3fb93a4cf3167df4dbd76df18ceb1b9880be7a40fd4396b996211114ef92",
+      "senses": 3573
+    },
+    {
+      "first": 2001,
+      "last": 3000,
+      "verifiedTextSha256": "8db3daafd80b031e47a88b09809e79ced1a591541e10a2cff7561dffeb339226",
+      "senses": 2122
+    },
+    {
+      "first": 3001,
+      "last": 4000,
+      "verifiedTextSha256": "d46da19c078795bd92ad37908380d09cd864023d3c46337f2ebd51c3d6e54dcc",
+      "senses": 1941
+    },
+    {
+      "first": 4001,
+      "last": 5000,
+      "verifiedTextSha256": "9f62b43ab6cfde3d8d0585791f1495e3346609f79b27ad2cad527fbd0abdaa70",
+      "senses": 1989
+    },
+    {
+      "first": 5001,
+      "last": 6000,
+      "verifiedTextSha256": "31ec94299d8b192bcdfbaea04707abf409e932809ecb7f755721d445e860aa1d",
+      "senses": 1939
+    },
+    {
+      "first": 6001,
+      "last": 7000,
+      "verifiedTextSha256": "0bef4a6e32f203543dc607cf8ea70450f218baa63d8ca19a7acd99c498a93951",
+      "senses": 1865
+    },
+    {
+      "first": 7001,
+      "last": 7712,
+      "verifiedTextSha256": "25b55f597f66678f87048a9779f4e568aced97b38a5470558c012bcfc60f161f",
+      "senses": 1408
+    },
+    {
+      "first": 7713,
+      "last": 7812,
+      "verifiedTextSha256": "b58f92786abea7687d77917f65bc37130104cb71661d86761cec1ba8169244fa",
+      "senses": 328
+    }
+  ],
+  "variants": {
+    "changing room": [
+      "changing rooms"
+    ],
+    "extension": [
+      "extensions"
+    ],
+    "cancellation": [
+      "cancellations"
+    ],
+    "interest rate": [
+      "interest rates"
+    ],
+    "exchange rate": [
+      "exchange rates"
+    ],
+    "bank transfer": [
+      "bank transfers"
+    ],
+    "change trains": [
+      "changed trains"
+    ],
+    "domestic flight": [
+      "domestic flights"
+    ],
+    "make an appointment": [
+      "made an appointment"
+    ],
+    "starter": [
+      "starters"
+    ],
+    "soft drinks": [
+      "soft drink"
+    ],
+    "postgraduate": [
+      "postgraduates"
+    ],
+    "group project": [
+      "group projects"
+    ],
+    "hand in": [
+      "hand oneself in",
+      "handed himself in",
+      "handed in"
+    ],
+    "take part": [
+      "took part"
+    ],
+    "respondent": [
+      "respondents"
+    ],
+    "interviewee": [
+      "interviewees"
+    ],
+    "interviewer": [
+      "interviewers"
+    ],
+    "graph": [
+      "graphed"
+    ],
+    "referee": [
+      "refereed"
+    ],
+    "tropical rainforest": [
+      "tropical rainforests"
+    ],
+    "coral reef": [
+      "coral reefs"
+    ],
+    "go shopping": [
+      "went shopping"
+    ],
+    "go swimming": [
+      "went swimming"
+    ],
+    "leaf": [
+      "leafed",
+      "leaves"
+    ],
+    "slow down": [
+      "slowed down"
+    ],
+    "football player": [
+      "football players"
+    ],
+    "first floor": [
+      "first-floor"
+    ],
+    "check": [
+      "checked",
+      "checks"
+    ],
+    "page": [
+      "paged"
+    ],
+    "search": [
+      "searched"
+    ],
+    "award": [
+      "awarded"
+    ],
+    "hunter": [
+      "hunters"
+    ],
+    "import": [
+      "imports"
+    ],
+    "origin": [
+      "origins"
+    ],
+    "output": [
+      "outputs"
+    ],
+    "reuse": [
+      "reuses"
+    ],
+    "viewer": [
+      "viewers"
+    ],
+    "zip": [
+      "zipped"
+    ],
+    "care for": [
+      "cares for"
+    ],
+    "consist of": [
+      "consisted of"
+    ],
+    "deal with": [
+      "deal directly with",
+      "deals directly with",
+      "deals with"
+    ],
+    "fall asleep": [
+      "fell asleep"
+    ],
+    "foundation": [
+      "foundations"
+    ],
+    "get off": [
+      "get a label off",
+      "get a package off",
+      "get the old label off",
+      "get this package off",
+      "got off"
+    ],
+    "get on": [
+      "get my gloves on",
+      "get your coat on",
+      "gets on",
+      "getting on",
+      "got on"
+    ],
+    "index": [
+      "indexed"
+    ],
+    "look after": [
+      "looks after"
+    ],
+    "reaction": [
+      "reactions"
+    ],
+    "refer to": [
+      "referred to",
+      "refers to"
+    ],
+    "stretch": [
+      "stretched",
+      "stretches"
+    ],
+    "take action": [
+      "take immediate action",
+      "took action"
+    ],
+    "take place": [
+      "takes place"
+    ],
+    "dock": [
+      "docked",
+      "docks"
+    ],
+    "dose": [
+      "dosed"
+    ],
+    "drain": [
+      "drained"
+    ],
+    "intern": [
+      "interned"
+    ],
+    "roman": [
+      "romans"
+    ],
+    "sketch": [
+      "sketched"
+    ],
+    "synthetic": [
+      "synthetics"
+    ],
+    "galaxy": [
+      "galaxies"
+    ],
+    "pier": [
+      "piers"
+    ],
+    "script": [
+      "scripted",
+      "scripts"
+    ],
+    "account for": [
+      "accounted for",
+      "accounts for"
+    ],
+    "antibiotic": [
+      "antibiotics"
+    ],
+    "commuter": [
+      "commuters"
+    ],
+    "courier": [
+      "couriered"
+    ],
+    "wetland": [
+      "wetlands"
+    ],
+    "diver": [
+      "divers"
+    ],
+    "takeaway": [
+      "takeaways"
+    ],
+    "publisher": [
+      "publishers"
+    ],
+    "part": [
+      "parted",
+      "parts"
+    ],
+    "gesture": [
+      "gestured",
+      "gestures"
+    ],
+    "consult": [
+      "consulted",
+      "consults"
+    ],
+    "desire": [
+      "desired"
+    ],
+    "arise": [
+      "arises",
+      "arose"
+    ],
+    "remark": [
+      "remarked",
+      "remarks"
+    ],
+    "appeal": [
+      "appealed"
+    ],
+    "abuse": [
+      "abused",
+      "abusing"
+    ],
+    "squeeze": [
+      "squeezed",
+      "squeezing"
+    ],
+    "acknowledge": [
+      "acknowledged",
+      "acknowledges"
+    ],
+    "overcome": [
+      "overcame"
+    ],
+    "barrier": [
+      "barriers"
+    ],
+    "association": [
+      "associations"
+    ],
+    "witness": [
+      "witnessed",
+      "witnesses"
+    ],
+    "transform": [
+      "transformed"
+    ],
+    "adjust": [
+      "adjusted"
+    ],
+    "absorb": [
+      "absorbed",
+      "absorbs"
+    ],
+    "accuse": [
+      "accused"
+    ],
+    "strengthen": [
+      "strengthened",
+      "strengthens"
+    ],
+    "assure": [
+      "assured"
+    ],
+    "fry": [
+      "fried",
+      "fries"
+    ],
+    "undo": [
+      "undid",
+      "undone"
+    ],
+    "exclude": [
+      "excluded",
+      "excludes"
+    ],
+    "opponent": [
+      "opponents"
+    ],
+    "exaggerate": [
+      "exaggerated",
+      "exaggerates"
+    ],
+    "scheme": [
+      "schemed"
+    ],
+    "pose": [
+      "posed"
+    ],
+    "flame": [
+      "flamed",
+      "flames"
+    ],
+    "flash": [
+      "flashed"
+    ],
+    "anticipate": [
+      "anticipated",
+      "anticipates",
+      "anticipating"
+    ],
+    "convey": [
+      "conveyed",
+      "conveys"
+    ],
+    "smash": [
+      "smashed"
+    ],
+    "loaf": [
+      "loafed",
+      "loaves"
+    ],
+    "scar": [
+      "scarred",
+      "scars"
+    ],
+    "lap": [
+      "lapped"
+    ],
+    "dump": [
+      "dumped",
+      "dumping"
+    ],
+    "participate": [
+      "participated"
+    ],
+    "screw": [
+      "screwed",
+      "screws"
+    ],
+    "scan": [
+      "scanned"
+    ],
+    "dominate": [
+      "dominated",
+      "dominates"
+    ],
+    "trial": [
+      "trialling",
+      "trials"
+    ],
+    "offend": [
+      "offended"
+    ],
+    "prompt": [
+      "prompted",
+      "prompts"
+    ],
+    "rumour": [
+      "rumoured"
+    ],
+    "circulate": [
+      "circulated",
+      "circulates"
+    ],
+    "slope": [
+      "slopes"
+    ],
+    "contrast": [
+      "contrasted",
+      "contrasts"
+    ],
+    "accumulate": [
+      "accumulated",
+      "accumulates"
+    ],
+    "crush": [
+      "crushed"
+    ],
+    "heal": [
+      "healed",
+      "heals"
+    ],
+    "institute": [
+      "instituted"
+    ],
+    "spray": [
+      "sprayed"
+    ],
+    "betray": [
+      "betrayed"
+    ],
+    "reinforce": [
+      "reinforced"
+    ],
+    "germ": [
+      "germs"
+    ],
+    "trifle": [
+      "trifled",
+      "trifles"
+    ],
+    "lodge": [
+      "lodged"
+    ],
+    "oppress": [
+      "oppressed"
+    ],
+    "scorn": [
+      "scorned"
+    ],
+    "rack": [
+      "racked"
+    ],
+    "particle": [
+      "particles"
+    ],
+    "preliminary": [
+      "preliminaries"
+    ],
+    "stripe": [
+      "stripes"
+    ],
+    "stiff": [
+      "stiffed"
+    ],
+    "accommodate": [
+      "accommodated",
+      "accommodates"
+    ],
+    "torrent": [
+      "torrents"
+    ],
+    "dictation": [
+      "dictations"
+    ],
+    "dash": [
+      "dashed",
+      "dashes"
+    ],
+    "frown": [
+      "frowned",
+      "frowns"
+    ],
+    "wrinkle": [
+      "wrinkled",
+      "wrinkles"
+    ],
+    "reckon": [
+      "reckoned"
+    ],
+    "despise": [
+      "despised"
+    ],
+    "molecule": [
+      "molecules"
+    ],
+    "gown": [
+      "gowns"
+    ],
+    "proclaim": [
+      "proclaimed"
+    ],
+    "persist": [
+      "persisted"
+    ],
+    "deduce": [
+      "deduced"
+    ],
+    "soak": [
+      "soaked"
+    ],
+    "condense": [
+      "condensed",
+      "condenses"
+    ],
+    "notify": [
+      "notified"
+    ],
+    "delegate": [
+      "delegated",
+      "delegates"
+    ],
+    "cube": [
+      "cubes"
+    ],
+    "grind": [
+      "grinds",
+      "ground"
+    ],
+    "consent": [
+      "consented"
+    ],
+    "inquire": [
+      "inquired"
+    ],
+    "pad": [
+      "padded",
+      "pads"
+    ],
+    "emphasize": [
+      "emphasized",
+      "emphasizes"
+    ],
+    "patch": [
+      "patched"
+    ],
+    "groan": [
+      "groaned",
+      "groaning"
+    ],
+    "discard": [
+      "discarded"
+    ],
+    "merit": [
+      "merits"
+    ],
+    "scatter": [
+      "scattered",
+      "scatters"
+    ],
+    "go": [
+      "goes",
+      "going",
+      "gone",
+      "went"
+    ],
+    "wit": [
+      "wits"
+    ],
+    "notion": [
+      "notions"
+    ],
+    "mutter": [
+      "muttered"
+    ],
+    "enterprise": [
+      "enterprises"
+    ],
+    "junk": [
+      "junked"
+    ],
+    "mine": [
+      "mined"
+    ],
+    "mould": [
+      "moulded"
+    ],
+    "thorn": [
+      "thorns"
+    ],
+    "raid": [
+      "raided"
+    ],
+    "revolt": [
+      "revolted"
+    ],
+    "missile": [
+      "missiles"
+    ],
+    "leap": [
+      "leapt"
+    ],
+    "lace": [
+      "laced",
+      "laces"
+    ],
+    "cue": [
+      "cued"
+    ],
+    "devise": [
+      "devised"
+    ],
+    "perceive": [
+      "perceived"
+    ],
+    "neglect": [
+      "neglected"
+    ],
+    "tremble": [
+      "trembled"
+    ],
+    "choke": [
+      "choked",
+      "chokes"
+    ],
+    "tumble": [
+      "tumbled"
+    ],
+    "execute": [
+      "executed"
+    ],
+    "limb": [
+      "limbs"
+    ],
+    "swamp": [
+      "swamped"
+    ],
+    "bolt": [
+      "bolted",
+      "bolts"
+    ],
+    "frontier": [
+      "frontiers"
+    ],
+    "intimate": [
+      "intimated",
+      "intimates"
+    ],
+    "vanish": [
+      "vanished"
+    ],
+    "coordinate": [
+      "coordinated",
+      "coordinates"
+    ],
+    "suspend": [
+      "suspended"
+    ],
+    "exploit": [
+      "exploited",
+      "exploiting",
+      "exploits"
+    ],
+    "palm": [
+      "palmed",
+      "palms"
+    ],
+    "sacrifice": [
+      "sacrificed",
+      "sacrifices"
+    ],
+    "expel": [
+      "expelled",
+      "expels"
+    ],
+    "corrupt": [
+      "corrupted"
+    ],
+    "bang": [
+      "banged",
+      "bangs"
+    ],
+    "dissolve": [
+      "dissolved",
+      "dissolves"
+    ],
+    "tuck": [
+      "tucked",
+      "tucks"
+    ],
+    "tramp": [
+      "tramped"
+    ],
+    "discharge": [
+      "discharged",
+      "discharges"
+    ],
+    "radiate": [
+      "radiated",
+      "radiates"
+    ],
+    "charter": [
+      "chartered"
+    ],
+    "evacuate": [
+      "evacuated"
+    ],
+    "addict": [
+      "addicted",
+      "addicts"
+    ],
+    "seam": [
+      "seams"
+    ],
+    "compact": [
+      "compacted"
+    ],
+    "persevere": [
+      "persevered"
+    ],
+    "harness": [
+      "harnessed"
+    ],
+    "defy": [
+      "defied"
+    ],
+    "gust": [
+      "gusted",
+      "gusts"
+    ],
+    "skim": [
+      "skimmed",
+      "skimming"
+    ],
+    "prolong": [
+      "prolonged"
+    ],
+    "cart": [
+      "carted"
+    ],
+    "divert": [
+      "diverted"
+    ],
+    "heave": [
+      "heaved",
+      "heaves"
+    ],
+    "layoff": [
+      "layoffs"
+    ],
+    "gleam": [
+      "gleamed"
+    ],
+    "penetrate": [
+      "penetrated",
+      "penetrates"
+    ],
+    "shear": [
+      "sheared",
+      "shorn"
+    ],
+    "buzz": [
+      "buzzed",
+      "buzzes"
+    ],
+    "revolve": [
+      "revolves"
+    ],
+    "gossip": [
+      "gossiped"
+    ],
+    "subdue": [
+      "subdued"
+    ],
+    "resent": [
+      "resents"
+    ],
+    "organism": [
+      "organisms"
+    ],
+    "withhold": [
+      "withheld"
+    ],
+    "bare": [
+      "bared"
+    ],
+    "martyr": [
+      "martyred",
+      "martyrs"
+    ],
+    "statute": [
+      "statutes"
+    ],
+    "retrieve": [
+      "retrieved"
+    ],
+    "conversion": [
+      "conversions"
+    ],
+    "flake": [
+      "flaked",
+      "flakes"
+    ],
+    "hurl": [
+      "hurled",
+      "hurling"
+    ],
+    "slander": [
+      "slandered"
+    ],
+    "bind": [
+      "binds",
+      "bound"
+    ],
+    "induce": [
+      "induced"
+    ],
+    "denounce": [
+      "denounced"
+    ],
+    "snatch": [
+      "snatched",
+      "snatches"
+    ],
+    "pant": [
+      "panted",
+      "panting"
+    ],
+    "arc": [
+      "arced"
+    ],
+    "deflect": [
+      "deflected"
+    ],
+    "growl": [
+      "growled",
+      "growls"
+    ],
+    "bleach": [
+      "bleached",
+      "bleaches"
+    ],
+    "deteriorate": [
+      "deteriorated"
+    ],
+    "trigger": [
+      "triggered"
+    ],
+    "sustain": [
+      "sustained"
+    ],
+    "saturate": [
+      "saturated"
+    ],
+    "rim": [
+      "rimmed"
+    ],
+    "scrap": [
+      "scrapped",
+      "scrapping",
+      "scraps"
+    ],
+    "spectacle": [
+      "spectacles"
+    ],
+    "dazzle": [
+      "dazzled"
+    ],
+    "immigrant": [
+      "immigrants"
+    ],
+    "willow": [
+      "willows"
+    ],
+    "nominate": [
+      "nominated"
+    ],
+    "grope": [
+      "groped"
+    ],
+    "commodity": [
+      "commodities"
+    ],
+    "myth": [
+      "myths"
+    ],
+    "excel": [
+      "excels"
+    ],
+    "cherish": [
+      "cherished",
+      "cherishes"
+    ],
+    "fake": [
+      "faked",
+      "fakes"
+    ],
+    "chord": [
+      "chords"
+    ],
+    "dedicate": [
+      "dedicated"
+    ],
+    "pilgrim": [
+      "pilgrims"
+    ],
+    "retort": [
+      "retorted"
+    ],
+    "haul": [
+      "hauled"
+    ],
+    "theft": [
+      "thefts"
+    ],
+    "comply": [
+      "complied"
+    ],
+    "doom": [
+      "doomed"
+    ],
+    "impair": [
+      "impaired"
+    ],
+    "wrestle": [
+      "wrestled"
+    ],
+    "equation": [
+      "equations"
+    ],
+    "blink": [
+      "blinked",
+      "blinks"
+    ],
+    "indulge": [
+      "indulged"
+    ],
+    "clutch": [
+      "clutched",
+      "clutches"
+    ],
+    "unfold": [
+      "unfolded",
+      "unfolds"
+    ],
+    "forge": [
+      "forged"
+    ],
+    "hum": [
+      "hummed",
+      "humming",
+      "hums"
+    ],
+    "overhear": [
+      "overheard"
+    ],
+    "tar": [
+      "tarred"
+    ],
+    "asset": [
+      "assets"
+    ],
+    "surge": [
+      "surged"
+    ],
+    "disc": [
+      "discs"
+    ],
+    "detain": [
+      "detained"
+    ],
+    "plead": [
+      "pleaded"
+    ],
+    "tug": [
+      "tugged"
+    ],
+    "berth": [
+      "berthed"
+    ],
+    "rupture": [
+      "ruptured"
+    ],
+    "scoop": [
+      "scooped"
+    ],
+    "trickle": [
+      "trickled"
+    ],
+    "fracture": [
+      "fractured"
+    ],
+    "generalize": [
+      "generalizes"
+    ],
+    "fret": [
+      "fretting"
+    ],
+    "ape": [
+      "aped",
+      "apes"
+    ],
+    "buckle": [
+      "buckled",
+      "buckles"
+    ],
+    "breach": [
+      "breached"
+    ],
+    "synonym": [
+      "synonyms"
+    ],
+    "x-ray": [
+      "x-rayed",
+      "x-rays"
+    ],
+    "denomination": [
+      "denominations"
+    ],
+    "doze": [
+      "dozed",
+      "dozing"
+    ],
+    "offshore": [
+      "offshored"
+    ],
+    "wield": [
+      "wielded",
+      "wields"
+    ],
+    "batter": [
+      "battered"
+    ],
+    "audit": [
+      "audited"
+    ],
+    "avail": [
+      "availed"
+    ],
+    "bearing": [
+      "bearings"
+    ],
+    "humanity": [
+      "humanities"
+    ],
+    "inundate": [
+      "inundated"
+    ],
+    "isle": [
+      "isles"
+    ],
+    "vent": [
+      "vents"
+    ],
+    "censor": [
+      "censored"
+    ],
+    "alternate": [
+      "alternates"
+    ],
+    "engrave": [
+      "engraved"
+    ],
+    "levy": [
+      "levies"
+    ],
+    "embargo": [
+      "embargoed"
+    ],
+    "misgiving": [
+      "misgivings"
+    ],
+    "manifest": [
+      "manifested"
+    ],
+    "necessitate": [
+      "necessitated"
+    ],
+    "gale": [
+      "gales"
+    ],
+    "menace": [
+      "menaced"
+    ],
+    "constrain": [
+      "constrained",
+      "constrains"
+    ],
+    "erase": [
+      "erased"
+    ],
+    "fixture": [
+      "fixtures"
+    ],
+    "eject": [
+      "ejected"
+    ],
+    "proceeding": [
+      "proceedings"
+    ],
+    "evade": [
+      "evaded"
+    ],
+    "avert": [
+      "averted"
+    ],
+    "recede": [
+      "receded",
+      "recedes",
+      "receding"
+    ],
+    "telex": [
+      "telexed"
+    ],
+    "entreat": [
+      "entreated"
+    ],
+    "petal": [
+      "petals"
+    ],
+    "surmount": [
+      "surmounted",
+      "surmounts"
+    ],
+    "nurture": [
+      "nurtured"
+    ],
+    "wholesale": [
+      "wholesales"
+    ],
+    "brew": [
+      "brewed",
+      "brewing",
+      "brews"
+    ],
+    "onlooker": [
+      "onlookers"
+    ],
+    "scroll": [
+      "scrolls"
+    ],
+    "cocktail": [
+      "cocktails"
+    ],
+    "enroll": [
+      "enrolled"
+    ],
+    "convene": [
+      "convened",
+      "convenes"
+    ],
+    "aspirin": [
+      "aspirins"
+    ],
+    "obstruct": [
+      "obstructed"
+    ],
+    "converge": [
+      "converges"
+    ],
+    "ravage": [
+      "ravaged",
+      "ravages"
+    ],
+    "falter": [
+      "faltered",
+      "faltering",
+      "falters"
+    ],
+    "paddle": [
+      "paddled"
+    ],
+    "deduct": [
+      "deducted"
+    ],
+    "aggravate": [
+      "aggravated"
+    ],
+    "bracket": [
+      "bracketed",
+      "brackets"
+    ],
+    "expend": [
+      "expended"
+    ],
+    "void": [
+      "voided"
+    ],
+    "girlfriend": [
+      "girlfriends"
+    ],
+    "sicken": [
+      "sickened",
+      "sickens"
+    ],
+    "rehabilitate": [
+      "rehabilitates"
+    ],
+    "affix": [
+      "affixed"
+    ],
+    "tilt": [
+      "tilting"
+    ],
+    "bully": [
+      "bullies"
+    ],
+    "chore": [
+      "chores"
+    ],
+    "refugee": [
+      "refugees"
+    ],
+    "gloss": [
+      "glossed"
+    ],
+    "foil": [
+      "foiled"
+    ],
+    "scapegoat": [
+      "scapegoated"
+    ],
+    "up-to-date": [
+      "up to date"
+    ],
+    "propel": [
+      "propelled",
+      "propels"
+    ],
+    "waver": [
+      "wavered",
+      "wavers"
+    ],
+    "maltreat": [
+      "maltreated"
+    ],
+    "sprout": [
+      "sprouted",
+      "sprouts"
+    ],
+    "incorporate": [
+      "incorporated"
+    ],
+    "militant": [
+      "militants"
+    ],
+    "waggon": [
+      "waggons"
+    ],
+    "dispel": [
+      "dispelled"
+    ],
+    "insulate": [
+      "insulated",
+      "insulates"
+    ],
+    "equity": [
+      "equities"
+    ],
+    "shed": [
+      "sheds"
+    ],
+    "trample": [
+      "trampled"
+    ],
+    "memorise": [
+      "memorised"
+    ],
+    "reassure": [
+      "reassured"
+    ],
+    "allot": [
+      "allotted"
+    ],
+    "gland": [
+      "glands"
+    ],
+    "belly": [
+      "bellies"
+    ],
+    "poise": [
+      "poised"
+    ],
+    "thaw": [
+      "thawed"
+    ],
+    "disdain": [
+      "disdained"
+    ],
+    "bump": [
+      "bumped"
+    ],
+    "reimburse": [
+      "reimbursed",
+      "reimburses"
+    ],
+    "inaugurate": [
+      "inaugurated"
+    ],
+    "turf": [
+      "turfed"
+    ],
+    "toil": [
+      "toiled"
+    ],
+    "shatter": [
+      "shattered"
+    ],
+    "correlate": [
+      "correlated"
+    ],
+    "slate": [
+      "slated",
+      "slates"
+    ],
+    "relapse": [
+      "relapsed"
+    ],
+    "opt": [
+      "opted"
+    ],
+    "fiber": [
+      "fibers"
+    ],
+    "smother": [
+      "smothered"
+    ],
+    "slab": [
+      "slabs"
+    ],
+    "succumb": [
+      "succumbed"
+    ],
+    "excerpt": [
+      "excerpted"
+    ],
+    "shimmer": [
+      "shimmered"
+    ],
+    "gape": [
+      "gaped"
+    ],
+    "weird": [
+      "weirds"
+    ],
+    "color": [
+      "colored",
+      "colors"
+    ],
+    "perturb": [
+      "perturbed"
+    ],
+    "charm": [
+      "charmed"
+    ],
+    "exacerbate": [
+      "exacerbated"
+    ],
+    "symbolize": [
+      "symbolized",
+      "symbolizes"
+    ],
+    "crease": [
+      "creases"
+    ],
+    "dividend": [
+      "dividends"
+    ],
+    "shred": [
+      "shredded",
+      "shreds"
+    ],
+    "magistrate": [
+      "magistrates"
+    ],
+    "mire": [
+      "mired"
+    ],
+    "fend": [
+      "fended"
+    ],
+    "rivet": [
+      "riveted",
+      "rivets"
+    ],
+    "aggregate": [
+      "aggregates"
+    ],
+    "standing": [
+      "standings"
+    ],
+    "engross": [
+      "engrossed"
+    ],
+    "annihilate": [
+      "annihilated",
+      "annihilates"
+    ],
+    "sterilize": [
+      "sterilized",
+      "sterilizes"
+    ],
+    "outstrip": [
+      "outstripped"
+    ],
+    "syndicate": [
+      "syndicated",
+      "syndicates"
+    ],
+    "defile": [
+      "defiled",
+      "defiling"
+    ],
+    "deflate": [
+      "deflated"
+    ],
+    "barricade": [
+      "barricaded"
+    ],
+    "ruffle": [
+      "ruffled",
+      "ruffles"
+    ],
+    "muddle": [
+      "muddled"
+    ],
+    "subside": [
+      "subsided",
+      "subsides"
+    ],
+    "protrude": [
+      "protruded",
+      "protrudes"
+    ],
+    "breakdown": [
+      "breakdowns"
+    ],
+    "unravel": [
+      "unraveled"
+    ],
+    "improvise": [
+      "improvised"
+    ],
+    "bustle": [
+      "bustled"
+    ],
+    "working": [
+      "workings"
+    ],
+    "harbor": [
+      "harbored",
+      "harbors"
+    ],
+    "instalment": [
+      "instalments"
+    ],
+    "impromptu": [
+      "impromptus"
+    ],
+    "pacify": [
+      "pacified"
+    ],
+    "abort": [
+      "aborted"
+    ],
+    "mar": [
+      "marred"
+    ],
+    "transfuse": [
+      "transfused"
+    ],
+    "lateral": [
+      "lateraled"
+    ],
+    "platitude": [
+      "platitudes"
+    ],
+    "endorse": [
+      "endorsed",
+      "endorses"
+    ],
+    "cliche": [
+      "cliches",
+      "cliché"
+    ],
+    "curtail": [
+      "curtailed"
+    ],
+    "purge": [
+      "purged"
+    ],
+    "tarnish": [
+      "tarnished"
+    ],
+    "dole": [
+      "doled"
+    ],
+    "defer": [
+      "deferred"
+    ],
+    "override": [
+      "overrode"
+    ],
+    "flirt": [
+      "flirted",
+      "flirting"
+    ],
+    "entangle": [
+      "entangled"
+    ],
+    "parody": [
+      "parodies"
+    ],
+    "crater": [
+      "cratered",
+      "craters"
+    ],
+    "escalate": [
+      "escalated",
+      "escalates"
+    ],
+    "incite": [
+      "incited"
+    ],
+    "partisan": [
+      "partisans"
+    ],
+    "tributary": [
+      "tributaries"
+    ],
+    "piety": [
+      "pieties"
+    ],
+    "dilate": [
+      "dilates"
+    ],
+    "counterfeit": [
+      "counterfeited",
+      "counterfeits"
+    ],
+    "contingency": [
+      "contingencies"
+    ],
+    "raft": [
+      "rafted"
+    ],
+    "grate": [
+      "grated"
+    ],
+    "infringe": [
+      "infringed",
+      "infringing"
+    ],
+    "brace": [
+      "braced",
+      "braces"
+    ],
+    "bulge": [
+      "bulged"
+    ],
+    "combustible": [
+      "combustibles"
+    ],
+    "jolt": [
+      "jolted"
+    ],
+    "banish": [
+      "banished"
+    ],
+    "underwrite": [
+      "underwrites"
+    ],
+    "manacle": [
+      "manacled",
+      "manacles"
+    ],
+    "staple": [
+      "staples"
+    ],
+    "secretion": [
+      "secretions"
+    ],
+    "juvenile": [
+      "juveniles"
+    ],
+    "westerner": [
+      "westerners"
+    ],
+    "tamper": [
+      "tampered"
+    ],
+    "flip": [
+      "flipped"
+    ],
+    "interrogate": [
+      "interrogated"
+    ],
+    "fester": [
+      "festered",
+      "festering"
+    ],
+    "extort": [
+      "extorted"
+    ],
+    "prosecute": [
+      "prosecuted"
+    ],
+    "cop": [
+      "copped",
+      "cops"
+    ],
+    "recline": [
+      "reclined"
+    ],
+    "consign": [
+      "consigned"
+    ],
+    "crouch": [
+      "crouched"
+    ],
+    "barter": [
+      "bartered"
+    ],
+    "zest": [
+      "zested"
+    ],
+    "nibble": [
+      "nibbled",
+      "nibbles",
+      "nibbling"
+    ],
+    "pinpoint": [
+      "pinpointed"
+    ],
+    "overture": [
+      "overtures"
+    ],
+    "outweigh": [
+      "outweighs"
+    ],
+    "harass": [
+      "harassed"
+    ],
+    "counterbalance": [
+      "counterbalances"
+    ],
+    "coerce": [
+      "coerced"
+    ],
+    "jumble": [
+      "jumbled"
+    ],
+    "sprint": [
+      "sprinted"
+    ],
+    "seep": [
+      "seeped"
+    ],
+    "mandate": [
+      "mandated"
+    ],
+    "suggestions": [
+      "suggestion"
+    ],
+    "non-drinker": [
+      "non-drinkers"
+    ],
+    "levels": [
+      "level",
+      "leveled",
+      "levelled"
+    ],
+    "professions": [
+      "profession"
+    ],
+    "jobs": [
+      "job"
+    ],
+    "options": [
+      "option",
+      "optioned"
+    ],
+    "center": [
+      "centered",
+      "centers"
+    ],
+    "teams": [
+      "team",
+      "teamed"
+    ],
+    "tunnels": [
+      "tunnel",
+      "tunneled"
+    ],
+    "toys": [
+      "toy",
+      "toyed",
+      "toying"
+    ],
+    "rules": [
+      "rule",
+      "ruled"
+    ],
+    "wheels": [
+      "wheel",
+      "wheeled"
+    ],
+    "damages": [
+      "damage",
+      "damaged"
+    ],
+    "fingers": [
+      "finger",
+      "fingered"
+    ],
+    "patterns": [
+      "pattern",
+      "patterned"
+    ],
+    "draws": [
+      "draw"
+    ],
+    "charges": [
+      "charged"
+    ],
+    "newspapers": [
+      "newspaper"
+    ],
+    "disputes": [
+      "dispute",
+      "disputing"
+    ],
+    "photocopies": [
+      "photocopy"
+    ],
+    "words": [
+      "worded"
+    ],
+    "factors": [
+      "factor"
+    ],
+    "examples": [
+      "example"
+    ],
+    "perks": [
+      "perk"
+    ],
+    "affairs": [
+      "affair"
+    ],
+    "protract": [
+      "protracted"
+    ],
+    "terms": [
+      "term"
+    ],
+    "soundproof": [
+      "soundproofed"
+    ],
+    "hits": [
+      "hit"
+    ],
+    "flats": [
+      "flat"
+    ],
+    "priorities": [
+      "priority"
+    ],
+    "notch": [
+      "notched"
+    ],
+    "interviews": [
+      "interview"
+    ],
+    "shanty": [
+      "shanties"
+    ],
+    "subtitles": [
+      "subtitle"
+    ],
+    "pounds": [
+      "pound",
+      "pounded",
+      "pounding"
+    ],
+    "stones": [
+      "stone",
+      "stoned"
+    ],
+    "styles": [
+      "style",
+      "styled"
+    ],
+    "issues": [
+      "issue",
+      "issued"
+    ],
+    "choices": [
+      "choice"
+    ],
+    "duties": [
+      "duty"
+    ],
+    "records": [
+      "record",
+      "recorded"
+    ],
+    "crops": [
+      "crop",
+      "cropped"
+    ],
+    "agencies": [
+      "agency"
+    ],
+    "details": [
+      "detail",
+      "detailed"
+    ],
+    "regulations": [
+      "regulation"
+    ],
+    "videos": [
+      "video",
+      "videoed"
+    ],
+    "plants": [
+      "plant",
+      "planted"
+    ],
+    "approaches": [
+      "approach",
+      "approached",
+      "approaching"
+    ],
+    "actions": [
+      "action",
+      "actioned"
+    ],
+    "companies": [
+      "company"
+    ],
+    "institutes": [
+      "institute",
+      "instituted"
+    ],
+    "workshops": [
+      "workshop",
+      "workshopped"
+    ],
+    "bring about": [
+      "brought about"
+    ],
+    "kids": [
+      "kid"
+    ],
+    "oblique": [
+      "obliques"
+    ],
+    "benefits": [
+      "benefit"
+    ],
+    "overhaul": [
+      "overhauled"
+    ],
+    "pollinate": [
+      "pollinated"
+    ],
+    "crumple": [
+      "crumpled",
+      "crumples"
+    ],
+    "ferries": [
+      "ferry"
+    ],
+    "cups": [
+      "cup",
+      "cupped"
+    ],
+    "fossils": [
+      "fossil"
+    ],
+    "pills": [
+      "pill"
+    ],
+    "birds": [
+      "bird"
+    ],
+    "curtains": [
+      "curtain"
+    ],
+    "mischance": [
+      "mischances"
+    ],
+    "water-proof": [
+      "waterproof",
+      "waterproofed"
+    ],
+    "caves": [
+      "cave",
+      "caved",
+      "caving"
+    ],
+    "bowel": [
+      "bowels"
+    ],
+    "eke": [
+      "eked"
+    ],
+    "stations": [
+      "station"
+    ],
+    "conditions": [
+      "condition"
+    ],
+    "accommodations": [
+      "accommodation"
+    ],
+    "increment": [
+      "increments"
+    ],
+    "difficulties": [
+      "difficulty"
+    ],
+    "wager": [
+      "wagered"
+    ],
+    "trends": [
+      "trend",
+      "trending"
+    ],
+    "parties": [
+      "partied",
+      "party"
+    ],
+    "dropout": [
+      "dropouts"
+    ],
+    "tools": [
+      "tool"
+    ],
+    "referees": [
+      "referee"
+    ],
+    "sentences": [
+      "sentenced"
+    ],
+    "keys": [
+      "keyed"
+    ],
+    "accidents": [
+      "accident"
+    ],
+    "donations": [
+      "donation"
+    ],
+    "riders": [
+      "rider"
+    ],
+    "mannerism": [
+      "mannerisms"
+    ],
+    "constrict": [
+      "constricted",
+      "constricts"
+    ],
+    "sources": [
+      "source"
+    ],
+    "urchin": [
+      "urchins"
+    ],
+    "contacts": [
+      "contact"
+    ],
+    "drop-out": [
+      "dropout",
+      "dropouts"
+    ],
+    "perishable": [
+      "perishables"
+    ],
+    "positions": [
+      "position"
+    ],
+    "habits": [
+      "habit"
+    ],
+    "groups": [
+      "group",
+      "grouped"
+    ],
+    "volunteers": [
+      "volunteer"
+    ],
+    "threats": [
+      "threat"
+    ],
+    "minutes": [
+      "minute"
+    ],
+    "pigment": [
+      "pigments"
+    ],
+    "guests": [
+      "guest"
+    ],
+    "nets": [
+      "net",
+      "netted"
+    ],
+    "blocks": [
+      "blocked"
+    ],
+    "organizer": [
+      "organizers"
+    ],
+    "beats": [
+      "beat"
+    ],
+    "maneuver": [
+      "maneuvered",
+      "maneuvers"
+    ],
+    "water-clock": [
+      "water clock"
+    ],
+    "walls": [
+      "wall",
+      "walled"
+    ],
+    "astound": [
+      "astounded",
+      "astounds"
+    ],
+    "concoct": [
+      "concocted"
+    ],
+    "outdo": [
+      "outdid"
+    ],
+    "repatriate": [
+      "repatriated"
+    ],
+    "misdeed": [
+      "misdeeds"
+    ],
+    "optic": [
+      "optics"
+    ],
+    "synchronize": [
+      "synchronized"
+    ],
+    "oxford": [
+      "oxfords"
+    ],
+    "clubs": [
+      "club"
+    ],
+    "mails": [
+      "mail"
+    ],
+    "perennial": [
+      "perennials"
+    ],
+    "palpitate": [
+      "palpitates"
+    ],
+    "oversee": [
+      "oversees"
+    ],
+    "apprentice": [
+      "apprenticed"
+    ],
+    "lender": [
+      "lenders"
+    ],
+    "examine": [
+      "examined",
+      "examines"
+    ],
+    "hamburger": [
+      "hamburgers"
+    ],
+    "ton": [
+      "tons"
+    ],
+    "heaven": [
+      "heavens"
+    ],
+    "aspect": [
+      "aspects"
+    ],
+    "reflect": [
+      "reflected",
+      "reflects"
+    ],
+    "work": [
+      "worked",
+      "works"
+    ],
+    "tone": [
+      "toned",
+      "tones"
+    ],
+    "camel": [
+      "camels"
+    ],
+    "seize": [
+      "seized",
+      "seizes"
+    ],
+    "hesitate": [
+      "hesitated"
+    ],
+    "quilt": [
+      "quilted"
+    ],
+    "pursue": [
+      "pursued"
+    ],
+    "command": [
+      "commanded",
+      "commands"
+    ],
+    "needle": [
+      "needles",
+      "needling"
+    ],
+    "hen": [
+      "hens"
+    ],
+    "liberty": [
+      "liberties"
+    ],
+    "eighty": [
+      "eighties"
+    ],
+    "atom": [
+      "atoms"
+    ],
+    "will": [
+      "i’ll",
+      "willed",
+      "won’t"
+    ],
+    "stocking": [
+      "stockings"
+    ],
+    "burst": [
+      "bursting",
+      "bursts"
+    ],
+    "govern": [
+      "governed",
+      "governing",
+      "governs"
+    ],
+    "unload": [
+      "unloaded"
+    ],
+    "reveal": [
+      "revealed"
+    ],
+    "breast": [
+      "breasts"
+    ],
+    "greek": [
+      "greeks"
+    ],
+    "pack": [
+      "packed",
+      "packs"
+    ],
+    "do": [
+      "did",
+      "does",
+      "doing",
+      "don't",
+      "done",
+      "dos"
+    ],
+    "chalk": [
+      "chalked"
+    ],
+    "amusement": [
+      "amusements"
+    ],
+    "vine": [
+      "vines"
+    ],
+    "peep": [
+      "peeped"
+    ],
+    "orient": [
+      "oriented",
+      "orienting"
+    ],
+    "miner": [
+      "miners"
+    ],
+    "pulse": [
+      "pulsed",
+      "pulses"
+    ],
+    "enable": [
+      "enabled",
+      "enables"
+    ],
+    "cloak": [
+      "cloaked"
+    ],
+    "glory": [
+      "gloried",
+      "glories"
+    ],
+    "hip": [
+      "hips"
+    ],
+    "devil": [
+      "devils"
+    ],
+    "harden": [
+      "hardened",
+      "hardens"
+    ],
+    "kneel": [
+      "knelt"
+    ],
+    "dye": [
+      "dyed"
+    ],
+    "frank": [
+      "franks"
+    ],
+    "beg": [
+      "begged",
+      "begs"
+    ],
+    "two": [
+      "twos"
+    ],
+    "while": [
+      "whiled"
+    ],
+    "mute": [
+      "muted"
+    ],
+    "hare": [
+      "hared",
+      "hares"
+    ],
+    "spade": [
+      "spades"
+    ],
+    "jolly": [
+      "jollied"
+    ],
+    "quart": [
+      "quarts"
+    ],
+    "have": [
+      "had",
+      "has",
+      "having"
+    ],
+    "alert": [
+      "alerted"
+    ],
+    "shilling": [
+      "shillings"
+    ],
+    "pluck": [
+      "plucked"
+    ],
+    "quarrel": [
+      "quarreled"
+    ],
+    "cord": [
+      "cords"
+    ],
+    "crayon": [
+      "crayoned",
+      "crayons"
+    ],
+    "supplement": [
+      "supplements"
+    ],
+    "evolve": [
+      "evolved"
+    ],
+    "comrade": [
+      "comrades"
+    ],
+    "lessen": [
+      "lessened"
+    ],
+    "beggar": [
+      "beggared",
+      "beggars"
+    ],
+    "pudding": [
+      "puddings"
+    ],
+    "verb": [
+      "verbs"
+    ],
+    "relieve": [
+      "relieved"
+    ],
+    "rod": [
+      "rods"
+    ],
+    "rebel": [
+      "rebelled",
+      "rebels"
+    ],
+    "twenty": [
+      "twenties"
+    ],
+    "five": [
+      "fives"
+    ],
+    "violet": [
+      "violets"
+    ],
+    "grandchild": [
+      "grandchildren"
+    ],
+    "widen": [
+      "widened",
+      "widens"
+    ],
+    "bristle": [
+      "bristled",
+      "bristles"
+    ],
+    "roller": [
+      "rollers"
+    ],
+    "robe": [
+      "robes"
+    ],
+    "slumber": [
+      "slumbered"
+    ],
+    "rinse": [
+      "rinsed"
+    ],
+    "terrorist": [
+      "terrorists"
+    ],
+    "taper": [
+      "tapered",
+      "tapers"
+    ],
+    "lengthen": [
+      "lengthened"
+    ],
+    "disapprove": [
+      "disapproved"
+    ],
+    "utensil": [
+      "utensils"
+    ],
+    "scrub": [
+      "scrubbed",
+      "scrubs"
+    ],
+    "glorify": [
+      "glorifies"
+    ],
+    "repeal": [
+      "repealed"
+    ],
+    "kitten": [
+      "kittens"
+    ],
+    "standardize": [
+      "standardized"
+    ],
+    "delusion": [
+      "delusions"
+    ],
+    "perch": [
+      "perched",
+      "perches"
+    ],
+    "displease": [
+      "displeased",
+      "displeasing"
+    ],
+    "peck": [
+      "pecked"
+    ],
+    "beer": [
+      "beers"
+    ],
+    "antenna": [
+      "antennae"
+    ],
+    "trot": [
+      "trotted"
+    ],
+    "dumpling": [
+      "dumplings"
+    ],
+    "manoeuvre": [
+      "manoeuvred",
+      "manoeuvres",
+      "manoeuvring"
+    ],
+    "tread": [
+      "treading",
+      "trod"
+    ],
+    "thresh": [
+      "threshes"
+    ],
+    "chatter": [
+      "chattered",
+      "chattering"
+    ],
+    "bugle": [
+      "bugled"
+    ],
+    "diversify": [
+      "diversified"
+    ],
+    "mule": [
+      "mules"
+    ],
+    "sardine": [
+      "sardines"
+    ],
+    "pioneer": [
+      "pioneered",
+      "pioneers"
+    ],
+    "ruby": [
+      "rubies"
+    ],
+    "automate": [
+      "automated"
+    ],
+    "stammer": [
+      "stammered"
+    ],
+    "rider": [
+      "riders"
+    ],
+    "jack": [
+      "jacked"
+    ],
+    "ninety": [
+      "nineties"
+    ],
+    "chestnut": [
+      "chestnuts"
+    ],
+    "yolk": [
+      "yolks"
+    ],
+    "raisin": [
+      "raisins"
+    ],
+    "noodle": [
+      "noodles"
+    ],
+    "snail": [
+      "snails"
+    ],
+    "interaction": [
+      "interactions"
+    ],
+    "loyalty": [
+      "loyalties"
+    ],
+    "scramble": [
+      "scrambled",
+      "scrambles"
+    ],
+    "capability": [
+      "capabilities"
+    ],
+    "revolutionary": [
+      "revolutionaries"
+    ],
+    "crab": [
+      "crabs"
+    ],
+    "fifty": [
+      "fifties"
+    ],
+    "vibration": [
+      "vibrations"
+    ],
+    "deploy": [
+      "deployed",
+      "deploying"
+    ],
+    "moor": [
+      "moored",
+      "moors"
+    ],
+    "nun": [
+      "nuns"
+    ],
+    "stalk": [
+      "stalked",
+      "stalks"
+    ],
+    "synthesize": [
+      "synthesizes"
+    ],
+    "attachment": [
+      "attachments"
+    ],
+    "stun": [
+      "stunned"
+    ],
+    "xerox": [
+      "xeroxed"
+    ],
+    "untie": [
+      "untied"
+    ],
+    "unlock": [
+      "unlocked",
+      "unlocks"
+    ],
+    "ranch": [
+      "ranched"
+    ],
+    "hibernate": [
+      "hibernates"
+    ],
+    "fable": [
+      "fables"
+    ],
+    "grunt": [
+      "grunted"
+    ],
+    "locust": [
+      "locusts"
+    ],
+    "rebuke": [
+      "rebuked"
+    ],
+    "stray": [
+      "strayed"
+    ],
+    "gnaw": [
+      "gnawed",
+      "gnaws"
+    ],
+    "gutter": [
+      "gutters"
+    ],
+    "dispense": [
+      "dispensed",
+      "dispensing"
+    ],
+    "mob": [
+      "mobbed"
+    ],
+    "monk": [
+      "monks"
+    ],
+    "squat": [
+      "squats",
+      "squatted"
+    ],
+    "ash": [
+      "ashes"
+    ],
+    "thrash": [
+      "thrashed",
+      "thrashing"
+    ],
+    "observer": [
+      "observers"
+    ],
+    "bandit": [
+      "bandits"
+    ],
+    "inflate": [
+      "inflated",
+      "inflates"
+    ],
+    "nickname": [
+      "nicknamed"
+    ],
+    "blare": [
+      "blared"
+    ],
+    "drizzle": [
+      "drizzled",
+      "drizzling"
+    ],
+    "blockade": [
+      "blockaded"
+    ],
+    "scythe": [
+      "scythed"
+    ],
+    "showcase": [
+      "showcases"
+    ],
+    "implant": [
+      "implanted"
+    ],
+    "smear": [
+      "smeared"
+    ],
+    "compatriot": [
+      "compatriots"
+    ],
+    "antic": [
+      "antics"
+    ],
+    "massage": [
+      "massaged"
+    ],
+    "eyeglass": [
+      "eyeglasses"
+    ],
+    "entrepot": [
+      "entrepôt"
+    ],
+    "buoy": [
+      "buoyed"
+    ],
+    "sophisticate": [
+      "sophisticates"
+    ],
+    "deform": [
+      "deformed"
+    ],
+    "dependant": [
+      "dependants"
+    ],
+    "vip": [
+      "vips"
+    ],
+    "skid": [
+      "skidded",
+      "skids"
+    ],
+    "chauffeur": [
+      "chauffeured"
+    ],
+    "underachieve": [
+      "underachieved"
+    ],
+    "stag": [
+      "stags"
+    ],
+    "creed": [
+      "creeds"
+    ],
+    "stud": [
+      "studded",
+      "studs"
+    ],
+    "elevation": [
+      "elevations"
+    ],
+    "peony": [
+      "peonies"
+    ],
+    "stink": [
+      "stinks"
+    ],
+    "shanghai": [
+      "shanghaied"
+    ],
+    "implore": [
+      "implored"
+    ],
+    "swede": [
+      "swedes"
+    ],
+    "czar": [
+      "czars"
+    ],
+    "bun": [
+      "buns"
+    ],
+    "oversea": [
+      "overseas"
+    ],
+    "shoplift": [
+      "shoplifted",
+      "shoplifting"
+    ],
+    "grimace": [
+      "grimaced"
+    ],
+    "lass": [
+      "lasses"
+    ],
+    "antiquity": [
+      "antiquities"
+    ],
+    "dissent": [
+      "dissented"
+    ],
+    "braid": [
+      "braided",
+      "braids"
+    ],
+    "holder": [
+      "holders"
+    ],
+    "cockroach": [
+      "cockroaches"
+    ],
+    "glint": [
+      "glinted"
+    ],
+    "flea": [
+      "fleas"
+    ],
+    "chap": [
+      "chapped"
+    ],
+    "scribble": [
+      "scribbled"
+    ],
+    "pollster": [
+      "pollsters"
+    ],
+    "streak": [
+      "streaked",
+      "streaks"
+    ],
+    "crest": [
+      "crested"
+    ],
+    "admiral": [
+      "admirals"
+    ],
+    "hassle": [
+      "hassling"
+    ],
+    "rattle": [
+      "rattled"
+    ],
+    "nazi": [
+      "nazis"
+    ],
+    "hobbyist": [
+      "hobbyists"
+    ],
+    "reflex": [
+      "reflexes"
+    ],
+    "horseman": [
+      "horsemen"
+    ],
+    "gull": [
+      "gulls"
+    ],
+    "leverage": [
+      "leveraged"
+    ],
+    "insulator": [
+      "insulators"
+    ],
+    "carol": [
+      "caroling",
+      "carols"
+    ],
+    "scripture": [
+      "scriptures"
+    ],
+    "quake": [
+      "quaked",
+      "quakes",
+      "quaking"
+    ],
+    "clamour": [
+      "clamouring"
+    ],
+    "replay": [
+      "replayed",
+      "replaying"
+    ],
+    "hydrocarbon": [
+      "hydrocarbons"
+    ],
+    "israeli": [
+      "israelis"
+    ],
+    "cobweb": [
+      "cobwebs"
+    ],
+    "silhouette": [
+      "silhouetted"
+    ],
+    "pretence": [
+      "pretences"
+    ],
+    "evergreen": [
+      "evergreens"
+    ],
+    "contraction": [
+      "contractions"
+    ],
+    "herdsman": [
+      "herdsmen"
+    ],
+    "disability": [
+      "disabilities"
+    ],
+    "byte": [
+      "bytes"
+    ],
+    "brow": [
+      "brows"
+    ],
+    "glisten": [
+      "glistened"
+    ],
+    "bookmark": [
+      "bookmarked",
+      "bookmarks"
+    ],
+    "peddle": [
+      "peddled",
+      "peddling"
+    ],
+    "spaniard": [
+      "spaniards"
+    ],
+    "relic": [
+      "relics"
+    ],
+    "chariot": [
+      "chariots"
+    ],
+    "fatten": [
+      "fattens"
+    ],
+    "sidelight": [
+      "sidelights"
+    ],
+    "postulate": [
+      "postulated",
+      "postulates"
+    ],
+    "stockholder": [
+      "stockholders"
+    ],
+    "landowner": [
+      "landowners"
+    ],
+    "spruce": [
+      "spruced",
+      "spruces"
+    ],
+    "reunite": [
+      "reunited"
+    ],
+    "harry": [
+      "harried"
+    ],
+    "migrant": [
+      "migrants"
+    ],
+    "domino": [
+      "dominoes"
+    ],
+    "drumstick": [
+      "drumsticks"
+    ],
+    "plum": [
+      "plums"
+    ],
+    "relegate": [
+      "relegated"
+    ],
+    "spike": [
+      "spiked",
+      "spikes"
+    ],
+    "blacken": [
+      "blackened"
+    ],
+    "sever": [
+      "severed"
+    ],
+    "deadweight": [
+      "dead weight"
+    ],
+    "eyeball": [
+      "eyeballed",
+      "eyeballs"
+    ],
+    "pessimist": [
+      "pessimists"
+    ],
+    "world-wide": [
+      "worldwide"
+    ],
+    "gut": [
+      "guts",
+      "gutted"
+    ],
+    "ford": [
+      "forded"
+    ],
+    "vault": [
+      "vaulted"
+    ],
+    "kowtow": [
+      "kowtowing"
+    ],
+    "thwart": [
+      "thwarted"
+    ],
+    "suffocate": [
+      "suffocated"
+    ],
+    "bellow": [
+      "bellowed",
+      "bellows"
+    ],
+    "fern": [
+      "ferns"
+    ],
+    "educator": [
+      "educators"
+    ],
+    "tory": [
+      "tories"
+    ],
+    "endanger": [
+      "endangers"
+    ],
+    "disfavour": [
+      "disfavours"
+    ],
+    "immortal": [
+      "immortals"
+    ],
+    "cadre": [
+      "cadres"
+    ],
+    "unearth": [
+      "unearthed"
+    ],
+    "retard": [
+      "retards"
+    ],
+    "clout": [
+      "clouted"
+    ],
+    "traveller": [
+      "travellers"
+    ],
+    "don": [
+      "donned"
+    ],
+    "transient": [
+      "transients"
+    ],
+    "serviceman": [
+      "servicemen"
+    ],
+    "chrysanthemum": [
+      "chrysanthemums"
+    ],
+    "grapevine": [
+      "grapevines"
+    ],
+    "woe": [
+      "woes"
+    ],
+    "hoover": [
+      "hoovered"
+    ],
+    "stutter": [
+      "stuttered",
+      "stutters"
+    ],
+    "spine": [
+      "spines"
+    ],
+    "blister": [
+      "blistered",
+      "blisters"
+    ],
+    "tally": [
+      "tallied"
+    ],
+    "chuckle": [
+      "chuckled"
+    ],
+    "fascist": [
+      "fascists"
+    ],
+    "renovate": [
+      "renovated"
+    ],
+    "playwright": [
+      "playwrights"
+    ],
+    "raspberry": [
+      "raspberries"
+    ],
+    "raven": [
+      "ravens"
+    ],
+    "elm": [
+      "elms"
+    ],
+    "seduce": [
+      "seduced"
+    ],
+    "nutrient": [
+      "nutrients"
+    ],
+    "digit": [
+      "digits"
+    ],
+    "beneficiary": [
+      "beneficiaries"
+    ],
+    "topple": [
+      "toppled"
+    ],
+    "garrison": [
+      "garrisoned"
+    ],
+    "scandinavian": [
+      "scandinavians"
+    ],
+    "scotch": [
+      "scotched"
+    ],
+    "emancipate": [
+      "emancipated"
+    ],
+    "wade": [
+      "waded",
+      "wading"
+    ],
+    "splinter": [
+      "splintered",
+      "splinters"
+    ],
+    "hem": [
+      "hemmed",
+      "hems"
+    ],
+    "dewdrop": [
+      "dewdrops"
+    ],
+    "deport": [
+      "deported"
+    ],
+    "diverge": [
+      "diverged"
+    ],
+    "ferment": [
+      "ferments"
+    ],
+    "saunter": [
+      "sauntered"
+    ],
+    "feeler": [
+      "feelers"
+    ],
+    "aborigine": [
+      "aborigines"
+    ],
+    "ram": [
+      "rammed",
+      "ramming",
+      "rams"
+    ],
+    "smudge": [
+      "smudged",
+      "smudges"
+    ],
+    "nappy": [
+      "nappies"
+    ],
+    "ramp": [
+      "ramped"
+    ],
+    "counterattack": [
+      "counterattacked"
+    ],
+    "tangerine": [
+      "tangerines"
+    ],
+    "malady": [
+      "maladies"
+    ],
+    "tinkle": [
+      "tinkled"
+    ],
+    "milligramme": [
+      "milligrammes"
+    ],
+    "juggle": [
+      "juggled",
+      "juggles",
+      "juggling"
+    ],
+    "genre": [
+      "genres"
+    ],
+    "schoolboy": [
+      "schoolboys"
+    ],
+    "okay": [
+      "okayed"
+    ],
+    "tulip": [
+      "tulips"
+    ],
+    "cataract": [
+      "cataracts"
+    ],
+    "lichen": [
+      "lichens"
+    ],
+    "alteration": [
+      "alterations"
+    ],
+    "reside": [
+      "resides"
+    ],
+    "cadet": [
+      "cadets"
+    ],
+    "thoroughbred": [
+      "thoroughbreds"
+    ],
+    "foe": [
+      "foes"
+    ],
+    "eggplant": [
+      "eggplants"
+    ],
+    "cone": [
+      "cones"
+    ],
+    "hebrew": [
+      "hebrews"
+    ],
+    "illumination": [
+      "illuminations"
+    ],
+    "parenthesis": [
+      "parentheses"
+    ],
+    "hippo": [
+      "hippos"
+    ],
+    "reminiscence": [
+      "reminiscences"
+    ],
+    "kilobyte": [
+      "kilobytes"
+    ],
+    "ebb": [
+      "ebbed",
+      "ebbs"
+    ],
+    "determiner": [
+      "determiners"
+    ],
+    "rebuff": [
+      "rebuffed"
+    ],
+    "enlist": [
+      "enlisted"
+    ],
+    "disciple": [
+      "disciples"
+    ],
+    "trough": [
+      "troughs"
+    ],
+    "mathematician": [
+      "mathematicians"
+    ],
+    "prune": [
+      "pruned",
+      "prunes"
+    ],
+    "sweatshop": [
+      "sweatshops"
+    ],
+    "usher": [
+      "ushered"
+    ],
+    "numeral": [
+      "numerals"
+    ],
+    "birch": [
+      "birches"
+    ],
+    "creditor": [
+      "creditors"
+    ],
+    "snooker": [
+      "snookered"
+    ],
+    "crutch": [
+      "crutches"
+    ],
+    "disqualify": [
+      "disqualified"
+    ],
+    "assassinate": [
+      "assassinated"
+    ],
+    "motorist": [
+      "motorists"
+    ],
+    "spearhead": [
+      "spearheaded",
+      "spearheading"
+    ],
+    "toenail": [
+      "toenails"
+    ],
+    "pillowcase": [
+      "pillowcases"
+    ],
+    "persian": [
+      "persians"
+    ],
+    "accomplishment": [
+      "accomplishments"
+    ],
+    "lust": [
+      "lusting"
+    ],
+    "hospitalize": [
+      "hospitalized"
+    ],
+    "outgoing": [
+      "outgoings"
+    ],
+    "rejuvenate": [
+      "rejuvenated",
+      "rejuvenates"
+    ],
+    "caste": [
+      "castes"
+    ],
+    "reappear": [
+      "reappeared"
+    ],
+    "hippopotamus": [
+      "hippopotamuses"
+    ],
+    "stifle": [
+      "stifled"
+    ],
+    "entertainer": [
+      "entertainers"
+    ],
+    "hippie": [
+      "hippies"
+    ],
+    "constellation": [
+      "constellations"
+    ],
+    "slant": [
+      "slanted",
+      "slants"
+    ],
+    "founder": [
+      "foundered",
+      "founders"
+    ],
+    "hindu": [
+      "hindus"
+    ],
+    "eyelash": [
+      "eyelashes"
+    ],
+    "troublemaker": [
+      "troublemakers"
+    ],
+    "smokestack": [
+      "smokestacks"
+    ],
+    "sapling": [
+      "saplings"
+    ],
+    "conifer": [
+      "conifers"
+    ],
+    "trafficker": [
+      "traffickers"
+    ],
+    "undesirable": [
+      "undesirables"
+    ],
+    "strangle": [
+      "strangled"
+    ],
+    "vaporize": [
+      "vaporized",
+      "vaporizes"
+    ],
+    "gash": [
+      "gashed"
+    ],
+    "gallop": [
+      "galloped"
+    ],
+    "sleet": [
+      "sleeting"
+    ],
+    "besiege": [
+      "besieged"
+    ],
+    "handgun": [
+      "handguns"
+    ],
+    "fathom": [
+      "fathoms"
+    ],
+    "peppermint": [
+      "peppermints"
+    ],
+    "axe": [
+      "axed"
+    ],
+    "fingernail": [
+      "fingernails"
+    ],
+    "crosscheck": [
+      "cross-check",
+      "cross-checked"
+    ],
+    "crib": [
+      "cribbed"
+    ],
+    "overcrowd": [
+      "overcrowded"
+    ],
+    "donut": [
+      "donuts"
+    ],
+    "implicate": [
+      "implicated",
+      "implicates"
+    ],
+    "clang": [
+      "clanged"
+    ],
+    "envelop": [
+      "enveloped"
+    ],
+    "overdo": [
+      "overdid"
+    ],
+    "quack": [
+      "quacked",
+      "quacks"
+    ],
+    "knuckle": [
+      "knuckles"
+    ],
+    "electrode": [
+      "electrodes"
+    ],
+    "botanical": [
+      "botanicals"
+    ],
+    "rep": [
+      "reps"
+    ],
+    "trash": [
+      "trashed"
+    ],
+    "bale": [
+      "baled",
+      "bales"
+    ],
+    "pod": [
+      "pods"
+    ],
+    "impoverish": [
+      "impoverished",
+      "impoverishes"
+    ],
+    "blessing": [
+      "blessings"
+    ],
+    "microchip": [
+      "microchipped",
+      "microchips"
+    ],
+    "clatter": [
+      "clattered"
+    ],
+    "modernise": [
+      "modernised"
+    ],
+    "sling": [
+      "slung"
+    ],
+    "slump": [
+      "slumped"
+    ],
+    "teaspoon": [
+      "teaspoons"
+    ],
+    "cactus": [
+      "cacti"
+    ],
+    "eyewitness": [
+      "eyewitnesses"
+    ],
+    "schoolchild": [
+      "schoolchildren"
+    ],
+    "moslem": [
+      "muslim",
+      "muslims"
+    ],
+    "mainstream": [
+      "mainstreamed"
+    ],
+    "substitution": [
+      "substitutions"
+    ],
+    "fingerprint": [
+      "fingerprinted",
+      "fingerprints"
+    ],
+    "townsman": [
+      "townsmen"
+    ],
+    "diner": [
+      "diners"
+    ],
+    "bodyguard": [
+      "bodyguards"
+    ],
+    "sadden": [
+      "saddened",
+      "saddens"
+    ],
+    "awe": [
+      "awed"
+    ],
+    "inhale": [
+      "inhaled"
+    ],
+    "meter": [
+      "meters"
+    ],
+    "concubine": [
+      "concubines"
+    ],
+    "exclusion": [
+      "exclusions"
+    ],
+    "ass": [
+      "asses"
+    ],
+    "demerit": [
+      "demerits"
+    ],
+    "italic": [
+      "italics"
+    ],
+    "moth": [
+      "moths"
+    ],
+    "trawl": [
+      "trawling"
+    ],
+    "goodbye": [
+      "goodbyes"
+    ],
+    "staunch": [
+      "staunched"
+    ],
+    "gild": [
+      "gilded"
+    ],
+    "situate": [
+      "situated",
+      "situates"
+    ],
+    "disillusion": [
+      "disillusioned"
+    ],
+    "bleat": [
+      "bleated",
+      "bleating"
+    ],
+    "superlative": [
+      "superlatives"
+    ],
+    "sledge": [
+      "sledged"
+    ],
+    "larva": [
+      "larvae"
+    ],
+    "harp": [
+      "harping"
+    ],
+    "rehouse": [
+      "rehoused"
+    ],
+    "scuttle": [
+      "scuttled"
+    ],
+    "zigzag": [
+      "zigzagged",
+      "zigzags"
+    ],
+    "semicolon": [
+      "semicolons"
+    ],
+    "mow": [
+      "mowed",
+      "mown"
+    ],
+    "complexity": [
+      "complexities"
+    ],
+    "smoker": [
+      "smokers"
+    ],
+    "labourer": [
+      "labourers"
+    ],
+    "sickle": [
+      "sickles"
+    ],
+    "vacate": [
+      "vacated"
+    ],
+    "finalist": [
+      "finalists"
+    ],
+    "renounce": [
+      "renounced"
+    ],
+    "peculiarity": [
+      "peculiarities"
+    ],
+    "decibel": [
+      "decibels"
+    ],
+    "waltz": [
+      "waltzed"
+    ],
+    "swap": [
+      "swapped"
+    ],
+    "precis": [
+      "précis"
+    ],
+    "wick": [
+      "wicks"
+    ],
+    "swathe": [
+      "swathed",
+      "swathes"
+    ],
+    "karat": [
+      "karats"
+    ],
+    "hacker": [
+      "hackers"
+    ],
+    "guillotine": [
+      "guillotined"
+    ],
+    "whiskey": [
+      "whiskeys"
+    ],
+    "rower": [
+      "rowers"
+    ],
+    "feeder": [
+      "feeders"
+    ],
+    "chronicle": [
+      "chronicles"
+    ],
+    "persimmon": [
+      "persimmons"
+    ],
+    "notification": [
+      "notifications"
+    ],
+    "cask": [
+      "casks"
+    ],
+    "tart": [
+      "tarted"
+    ],
+    "dissident": [
+      "dissidents"
+    ],
+    "apricot": [
+      "apricots"
+    ],
+    "flowerbed": [
+      "flowerbeds"
+    ],
+    "shareholder": [
+      "shareholders"
+    ],
+    "intercept": [
+      "intercepted",
+      "intercepts"
+    ],
+    "hitch": [
+      "hitched"
+    ],
+    "bail": [
+      "bailed"
+    ],
+    "golfer": [
+      "golfers"
+    ],
+    "absolve": [
+      "absolved"
+    ],
+    "muffle": [
+      "muffled"
+    ],
+    "ion": [
+      "ions"
+    ],
+    "snicker": [
+      "snickered",
+      "snickers"
+    ],
+    "baptize": [
+      "baptized"
+    ],
+    "watercolor": [
+      "watercolors"
+    ],
+    "dissect": [
+      "dissected"
+    ],
+    "prawn": [
+      "prawns"
+    ],
+    "prerequisite": [
+      "prerequisites"
+    ],
+    "spanner": [
+      "spanners"
+    ],
+    "mongolian": [
+      "mongolians"
+    ],
+    "reprint": [
+      "reprinted"
+    ],
+    "axiom": [
+      "axioms"
+    ],
+    "englishman": [
+      "englishmen"
+    ],
+    "syringe": [
+      "syringed"
+    ],
+    "annex": [
+      "annexed"
+    ],
+    "tattoo": [
+      "tattooed"
+    ],
+    "emerald": [
+      "emeralds"
+    ],
+    "squeak": [
+      "squeaked",
+      "squeaks"
+    ],
+    "spawn": [
+      "spawned",
+      "spawns"
+    ],
+    "scoff": [
+      "scoffed"
+    ],
+    "villager": [
+      "villagers"
+    ],
+    "crusade": [
+      "crusaded"
+    ],
+    "muse": [
+      "mused"
+    ],
+    "lioness": [
+      "lionesses"
+    ],
+    "heavyweight": [
+      "heavyweights"
+    ],
+    "smack": [
+      "smacked",
+      "smacks"
+    ],
+    "scour": [
+      "scoured"
+    ],
+    "khaki": [
+      "khakis"
+    ],
+    "guerrilla": [
+      "guerrillas"
+    ],
+    "annul": [
+      "annulled"
+    ],
+    "springlock": [
+      "spring lock"
+    ],
+    "sap": [
+      "sapped"
+    ],
+    "gourmet": [
+      "gourmets"
+    ],
+    "regain": [
+      "regained"
+    ],
+    "debut": [
+      "debuted"
+    ],
+    "corduroy": [
+      "corduroys"
+    ],
+    "categorize": [
+      "categorized",
+      "categorizes"
+    ],
+    "suckle": [
+      "suckling"
+    ],
+    "confiscate": [
+      "confiscated"
+    ],
+    "armpit": [
+      "armpits"
+    ],
+    "rewrite": [
+      "rewriting",
+      "rewrote"
+    ],
+    "rape": [
+      "raping"
+    ],
+    "alligator": [
+      "alligators"
+    ],
+    "hoop": [
+      "hoops"
+    ],
+    "hog": [
+      "hogged",
+      "hogs"
+    ],
+    "railroad": [
+      "railroaded"
+    ],
+    "foodstuff": [
+      "foodstuffs"
+    ],
+    "fairy": [
+      "fairies"
+    ],
+    "gong": [
+      "gongs"
+    ],
+    "ace": [
+      "aced",
+      "aces"
+    ],
+    "canine": [
+      "canines"
+    ],
+    "presume": [
+      "presumed"
+    ],
+    "livelihood": [
+      "livelihoods"
+    ],
+    "laureate": [
+      "laureates"
+    ],
+    "tarmac": [
+      "tarmacked"
+    ],
+    "savoury": [
+      "savouries"
+    ],
+    "daydream": [
+      "daydreaming"
+    ],
+    "disobey": [
+      "disobeyed",
+      "disobeys"
+    ],
+    "syllable": [
+      "syllables"
+    ],
+    "settler": [
+      "settlers"
+    ],
+    "prop": [
+      "propped",
+      "props"
+    ],
+    "rearrange": [
+      "rearranged"
+    ],
+    "freebie": [
+      "freebies"
+    ],
+    "overturn": [
+      "overturned"
+    ],
+    "solicit": [
+      "solicited",
+      "soliciting"
+    ],
+    "energize": [
+      "energized",
+      "energizes"
+    ],
+    "nightingale": [
+      "nightingales"
+    ],
+    "armament": [
+      "armaments"
+    ],
+    "scalp": [
+      "scalped",
+      "scalping"
+    ],
+    "runaway": [
+      "runaways"
+    ],
+    "thumbtack": [
+      "thumbtacks"
+    ],
+    "zoom": [
+      "zoomed",
+      "zooms"
+    ],
+    "squander": [
+      "squandered"
+    ],
+    "sophomore": [
+      "sophomores"
+    ],
+    "vintage": [
+      "vintages"
+    ],
+    "shudder": [
+      "shuddered"
+    ],
+    "suspender": [
+      "suspenders"
+    ],
+    "schoolgirl": [
+      "schoolgirls"
+    ],
+    "disinfect": [
+      "disinfected"
+    ],
+    "shortchange": [
+      "shortchanged",
+      "shortchanging"
+    ],
+    "saver": [
+      "savers"
+    ],
+    "maul": [
+      "mauled"
+    ],
+    "conjecture": [
+      "conjectured"
+    ],
+    "indict": [
+      "indicted",
+      "indicts"
+    ],
+    "look at": [
+      "looked at",
+      "looking at"
+    ],
+    "hooligan": [
+      "hooligans"
+    ],
+    "disenchant": [
+      "disenchanted"
+    ],
+    "depose": [
+      "deposed"
+    ],
+    "hoax": [
+      "hoaxed"
+    ],
+    "warp": [
+      "warped"
+    ],
+    "mammoth": [
+      "mammoths"
+    ],
+    "flex": [
+      "flexed"
+    ],
+    "prefabricate": [
+      "prefabricated",
+      "prefabricates"
+    ],
+    "blanch": [
+      "blanched"
+    ],
+    "ohm": [
+      "ohms"
+    ],
+    "eon": [
+      "eons"
+    ],
+    "demur": [
+      "demurred"
+    ],
+    "enliven": [
+      "enlivened"
+    ],
+    "revert": [
+      "reverted"
+    ],
+    "infuse": [
+      "infused"
+    ],
+    "having a class": [
+      "have a class"
+    ],
+    "play football": [
+      "played football",
+      "plays football"
+    ],
+    "homogenize": [
+      "homogenizes"
+    ],
+    "coax": [
+      "coaxed"
+    ],
+    "sheaf": [
+      "sheaves"
+    ],
+    "hornet": [
+      "hornets"
+    ],
+    "tyrannize": [
+      "tyrannized"
+    ],
+    "collude": [
+      "colluded"
+    ],
+    "feint": [
+      "feinted"
+    ],
+    "chime": [
+      "chimed",
+      "chimes"
+    ],
+    "impregnate": [
+      "impregnated",
+      "impregnates"
+    ],
+    "inoculate": [
+      "inoculated",
+      "inoculates"
+    ],
+    "bastion": [
+      "bastions"
+    ],
+    "incapacitate": [
+      "incapacitated"
+    ],
+    "outnumber": [
+      "outnumbered"
+    ],
+    "ratchet": [
+      "ratcheted"
+    ],
+    "horde": [
+      "hordes"
+    ],
+    "predicate": [
+      "predicated"
+    ],
+    "whoop": [
+      "whooped",
+      "whoops"
+    ],
+    "environmentalist": [
+      "environmentalists"
+    ],
+    "confide": [
+      "confided"
+    ],
+    "scaffold": [
+      "scaffolded"
+    ],
+    "federalist": [
+      "federalists"
+    ],
+    "jut": [
+      "juts"
+    ],
+    "jurisdiction": [
+      "jurisdictions"
+    ],
+    "lyric": [
+      "lyrics"
+    ],
+    "take something off": [
+      "take 10 percent off",
+      "take a dish off",
+      "take off",
+      "take the label off",
+      "take the lid off",
+      "take time off",
+      "take your glasses off",
+      "take your shoes off",
+      "taking time off",
+      "took her glasses off",
+      "took ten dollars off",
+      "took the soup off"
+    ],
+    "nab": [
+      "nabbed"
+    ],
+    "forewarn": [
+      "forewarned"
+    ],
+    "profiteer": [
+      "profiteering",
+      "profiteers"
+    ],
+    "solicitor": [
+      "solicitors"
+    ],
+    "be called": [
+      "is called",
+      "was called"
+    ],
+    "terrorize": [
+      "terrorized"
+    ],
+    "hotfoot": [
+      "hotfooted"
+    ],
+    "domicile": [
+      "domiciled"
+    ],
+    "gill": [
+      "gills"
+    ],
+    "attune": [
+      "attuned"
+    ],
+    "bisect": [
+      "bisects"
+    ],
+    "rumble": [
+      "rumbled",
+      "rumbles"
+    ],
+    "muck": [
+      "mucked",
+      "mucking"
+    ],
+    "sinew": [
+      "sinews"
+    ],
+    "extremity": [
+      "extremities"
+    ],
+    "incise": [
+      "incised"
+    ],
+    "hydroxide": [
+      "hydroxides"
+    ],
+    "jot": [
+      "jotted"
+    ],
+    "dweller": [
+      "dwellers"
+    ],
+    "ravish": [
+      "ravished",
+      "ravishing"
+    ],
+    "hemorrhage": [
+      "hemorrhaging"
+    ],
+    "hobnob": [
+      "hobnobbing"
+    ],
+    "caricature": [
+      "caricatured"
+    ],
+    "crook": [
+      "crooked",
+      "crooks"
+    ],
+    "absentee": [
+      "absentees"
+    ],
+    "briton": [
+      "britons"
+    ],
+    "pike": [
+      "pikes"
+    ],
+    "go home": [
+      "went home"
+    ],
+    "inhibition": [
+      "inhibitions"
+    ],
+    "seethe": [
+      "seethed",
+      "seething"
+    ],
+    "irk": [
+      "irked",
+      "irks"
+    ],
+    "nude": [
+      "nudes"
+    ],
+    "daunt": [
+      "daunted"
+    ],
+    "swagger": [
+      "swaggered"
+    ],
+    "ascetic": [
+      "ascetics"
+    ],
+    "floodgate": [
+      "floodgates"
+    ],
+    "heckle": [
+      "heckled",
+      "heckling"
+    ],
+    "play sports": [
+      "plays sports"
+    ],
+    "jaywalk": [
+      "jaywalked",
+      "jaywalking"
+    ],
+    "falsehood": [
+      "falsehoods"
+    ],
+    "contort": [
+      "contorted"
+    ],
+    "yank": [
+      "yanked",
+      "yanks"
+    ],
+    "waddle": [
+      "waddled"
+    ],
+    "attire": [
+      "attired"
+    ],
+    "bootleg": [
+      "bootlegged"
+    ],
+    "exponent": [
+      "exponents"
+    ],
+    "rowdy": [
+      "rowdies"
+    ],
+    "rewind": [
+      "rewound"
+    ],
+    "capitalist": [
+      "capitalists"
+    ],
+    "personify": [
+      "personifies"
+    ],
+    "keep to the right": [
+      "kept to the right"
+    ],
+    "go to bed": [
+      "went to bed"
+    ],
+    "mash": [
+      "mashed"
+    ],
+    "elate": [
+      "elated"
+    ],
+    "repress": [
+      "repressed"
+    ],
+    "isotherm": [
+      "isotherms"
+    ],
+    "orchestrate": [
+      "orchestrated"
+    ],
+    "squirm": [
+      "squirmed"
+    ],
+    "reinstate": [
+      "reinstated"
+    ],
+    "sensibility": [
+      "sensibilities"
+    ],
+    "personage": [
+      "personages"
+    ],
+    "incarnate": [
+      "incarnates"
+    ],
+    "whack": [
+      "whacked"
+    ],
+    "perpetrator": [
+      "perpetrators"
+    ],
+    "encompass": [
+      "encompassed",
+      "encompasses"
+    ],
+    "capsize": [
+      "capsized"
+    ],
+    "affront": [
+      "affronted"
+    ],
+    "disband": [
+      "disbanded"
+    ],
+    "creak": [
+      "creaked",
+      "creaking"
+    ],
+    "play the pipa": [
+      "played the pipa"
+    ],
+    "handtruck": [
+      "hand truck"
+    ],
+    "hurry up": [
+      "hurried up",
+      "hurry the kids up"
+    ],
+    "workmate": [
+      "workmates"
+    ],
+    "epitomise": [
+      "epitomised",
+      "epitomises"
+    ],
+    "parole": [
+      "paroled"
+    ],
+    "floodlight": [
+      "floodlights",
+      "floodlit"
+    ],
+    "chloroplast": [
+      "chloroplasts"
+    ],
+    "ambush": [
+      "ambushed"
+    ],
+    "fissure": [
+      "fissures"
+    ],
+    "televise": [
+      "televised"
+    ],
+    "encumber": [
+      "encumbered"
+    ],
+    "have a look": [
+      "had a look"
+    ],
+    "fishery": [
+      "fisheries"
+    ],
+    "wilt": [
+      "wilted"
+    ],
+    "slug": [
+      "slugged",
+      "slugs"
+    ],
+    "backhand": [
+      "backhanded",
+      "backhands"
+    ],
+    "enthusiast": [
+      "enthusiasts"
+    ],
+    "silo": [
+      "silos"
+    ],
+    "glean": [
+      "gleaned"
+    ],
+    "serenade": [
+      "serenaded"
+    ],
+    "iris": [
+      "irises"
+    ],
+    "surrealist": [
+      "surrealists"
+    ],
+    "speculator": [
+      "speculators"
+    ],
+    "censure": [
+      "censured"
+    ],
+    "misadventure": [
+      "misadventures"
+    ],
+    "lynch": [
+      "lynched"
+    ],
+    "swindle": [
+      "swindled"
+    ],
+    "pun": [
+      "puns"
+    ],
+    "clog": [
+      "clogged",
+      "clogs"
+    ],
+    "deacon": [
+      "deacons"
+    ],
+    "throb": [
+      "throbbed"
+    ],
+    "ruffian": [
+      "ruffians"
+    ],
+    "hurtle": [
+      "hurtled"
+    ],
+    "latch": [
+      "latched"
+    ],
+    "haggle": [
+      "haggled",
+      "haggling"
+    ],
+    "lop": [
+      "lopped"
+    ],
+    "vagrant": [
+      "vagrants"
+    ],
+    "squall": [
+      "squalling"
+    ],
+    "neuron": [
+      "neurons"
+    ],
+    "glamourous": [
+      "glamorous"
+    ],
+    "demoralize": [
+      "demoralized"
+    ],
+    "disembark": [
+      "disembarked"
+    ],
+    "swig": [
+      "swigged"
+    ],
+    "flashback": [
+      "flashbacks"
+    ],
+    "colonize": [
+      "colonized"
+    ],
+    "decry": [
+      "decried"
+    ],
+    "watch tv": [
+      "watched tv"
+    ],
+    "entice": [
+      "enticed"
+    ],
+    "puritan": [
+      "puritans"
+    ],
+    "prostitute": [
+      "prostitutes"
+    ],
+    "tonne": [
+      "tonnes"
+    ],
+    "derail": [
+      "derailed",
+      "derails"
+    ],
+    "topographer": [
+      "topographers"
+    ],
+    "foreground": [
+      "foregrounds"
+    ],
+    "mechanise": [
+      "mechanised"
+    ],
+    "unscrew": [
+      "unscrewed"
+    ],
+    "ligament": [
+      "ligaments"
+    ],
+    "elude": [
+      "eluded",
+      "eludes"
+    ],
+    "extricate": [
+      "extricated"
+    ],
+    "revere": [
+      "revered"
+    ],
+    "dollop": [
+      "dolloped"
+    ],
+    "thump": [
+      "thumped",
+      "thumping",
+      "thumps"
+    ],
+    "enrage": [
+      "enraged"
+    ],
+    "grouch": [
+      "grouched"
+    ],
+    "subversive": [
+      "subversives"
+    ],
+    "failing": [
+      "failings"
+    ],
+    "banter": [
+      "bantered"
+    ],
+    "reprove": [
+      "reproved"
+    ],
+    "suffragette": [
+      "suffragettes"
+    ],
+    "tether": [
+      "tethered"
+    ],
+    "garland": [
+      "garlanded"
+    ],
+    "quash": [
+      "quashed"
+    ],
+    "seedling": [
+      "seedlings"
+    ],
+    "yeoman": [
+      "yeomen"
+    ],
+    "evangelical": [
+      "evangelicals"
+    ],
+    "warship": [
+      "warships"
+    ],
+    "reciprocate": [
+      "reciprocated"
+    ],
+    "malfunction": [
+      "malfunctioned",
+      "malfunctions"
+    ],
+    "galvanize": [
+      "galvanized"
+    ],
+    "royalist": [
+      "royalists"
+    ],
+    "brawl": [
+      "brawling"
+    ],
+    "etch": [
+      "etched"
+    ],
+    "snowball": [
+      "snowballed"
+    ],
+    "slat": [
+      "slats"
+    ],
+    "boarder": [
+      "boarders"
+    ],
+    "scrummage": [
+      "scrummaged"
+    ],
+    "eavesdrop": [
+      "eavesdropping"
+    ],
+    "amalgamate": [
+      "amalgamated"
+    ],
+    "informant": [
+      "informants"
+    ],
+    "husky": [
+      "huskies"
+    ],
+    "neutralise": [
+      "neutralised",
+      "neutralises"
+    ],
+    "straddle": [
+      "straddled",
+      "straddles"
+    ],
+    "uptodate": [
+      "up to date",
+      "up-to-date"
+    ],
+    "pro": [
+      "pros"
+    ],
+    "stirrup": [
+      "stirrups"
+    ],
+    "tout": [
+      "touted",
+      "touting",
+      "touts"
+    ],
+    "have to": [
+      "has to"
+    ],
+    "homogenise": [
+      "homogenised",
+      "homogenises"
+    ],
+    "recess": [
+      "recessed",
+      "recesses"
+    ],
+    "padlock": [
+      "padlocked"
+    ],
+    "hispanic": [
+      "hispanics"
+    ],
+    "regenerate": [
+      "regenerates"
+    ],
+    "covenant": [
+      "covenanted"
+    ],
+    "demon": [
+      "demons"
+    ],
+    "contributor": [
+      "contributors"
+    ],
+    "nip": [
+      "nipped"
+    ],
+    "paramilitary": [
+      "paramilitaries"
+    ],
+    "stratify": [
+      "stratified",
+      "stratifies"
+    ],
+    "cinder": [
+      "cinders"
+    ],
+    "enfold": [
+      "enfolded"
+    ],
+    "neutron": [
+      "neutrons"
+    ],
+    "twitter": [
+      "twittered"
+    ],
+    "overcharge": [
+      "overcharged"
+    ],
+    "peek": [
+      "peeked"
+    ],
+    "vocalization": [
+      "vocalizations"
+    ],
+    "shrivel": [
+      "shriveled",
+      "shrivelled"
+    ],
+    "colonialist": [
+      "colonialists"
+    ],
+    "demobilize": [
+      "demobilized"
+    ],
+    "picket": [
+      "picketed",
+      "pickets"
+    ],
+    "go down": [
+      "goes down",
+      "gone down",
+      "went down"
+    ],
+    "revel": [
+      "reveled"
+    ],
+    "trounce": [
+      "trounced"
+    ],
+    "parry": [
+      "parried"
+    ],
+    "kilogramme": [
+      "kilogrammes"
+    ],
+    "slick": [
+      "slicked"
+    ],
+    "excise": [
+      "excised"
+    ],
+    "schematize": [
+      "schematized"
+    ],
+    "archive": [
+      "archived",
+      "archives"
+    ],
+    "rummage": [
+      "rummaged"
+    ],
+    "crap": [
+      "crapped"
+    ],
+    "indoctrinate": [
+      "indoctrinated"
+    ],
+    "boggle": [
+      "boggled",
+      "boggles"
+    ],
+    "malign": [
+      "maligned",
+      "maligning"
+    ],
+    "headwind": [
+      "headwinds"
+    ],
+    "sidestep": [
+      "sidestepped",
+      "sidesteps"
+    ],
+    "hoard": [
+      "hoarded",
+      "hoarding"
+    ],
+    "communique": [
+      "communiqué"
+    ],
+    "blitz": [
+      "blitzed"
+    ],
+    "recount": [
+      "recounted"
+    ],
+    "fuddle": [
+      "fuddled"
+    ],
+    "succulent": [
+      "succulents"
+    ],
+    "slink": [
+      "slunk"
+    ],
+    "characterise": [
+      "characterised",
+      "characterises"
+    ],
+    "swivel": [
+      "swivelled"
+    ],
+    "cuddle": [
+      "cuddled"
+    ],
+    "conspire": [
+      "conspired"
+    ],
+    "wince": [
+      "winced"
+    ],
+    "gag": [
+      "gagged",
+      "gagging",
+      "gags"
+    ],
+    "fritter": [
+      "frittered",
+      "fritters"
+    ],
+    "highchair": [
+      "high chair"
+    ],
+    "seatbelt": [
+      "seat belt"
+    ],
+    "wean": [
+      "weaned",
+      "weaning"
+    ],
+    "exonerate": [
+      "exonerated"
+    ],
+    "delimit": [
+      "delimited",
+      "delimits"
+    ],
+    "wow": [
+      "wowed"
+    ],
+    "sully": [
+      "sullied"
+    ],
+    "dumbfound": [
+      "dumbfounded"
+    ],
+    "trump": [
+      "trumped",
+      "trumps"
+    ],
+    "cobble": [
+      "cobbled",
+      "cobbles"
+    ],
+    "bemuse": [
+      "bemused"
+    ],
+    "hallucination": [
+      "hallucinations"
+    ],
+    "soprano": [
+      "sopranos"
+    ],
+    "accredit": [
+      "accredited",
+      "accredits"
+    ],
+    "pay attention to": [
+      "pay close attention to",
+      "pay more attention to"
+    ],
+    "derivative": [
+      "derivatives"
+    ],
+    "sleeper": [
+      "sleepers"
+    ],
+    "belie": [
+      "belied",
+      "belies"
+    ],
+    "demean": [
+      "demeaned"
+    ],
+    "sniffle": [
+      "sniffled",
+      "sniffles",
+      "sniffling"
+    ],
+    "entrench": [
+      "entrenched"
+    ],
+    "loft": [
+      "lofted"
+    ],
+    "ferret": [
+      "ferreted"
+    ],
+    "hotdog": [
+      "hot dog",
+      "hotdogging"
+    ],
+    "dignify": [
+      "dignified"
+    ],
+    "tinker": [
+      "tinkering"
+    ],
+    "coddle": [
+      "coddled"
+    ],
+    "beancurd": [
+      "bean curd"
+    ],
+    "minimize": [
+      "minimized"
+    ],
+    "earring": [
+      "earrings"
+    ],
+    "airlift": [
+      "airlifted"
+    ],
+    "suitor": [
+      "suitors"
+    ],
+    "mussel": [
+      "mussels"
+    ],
+    "highhanded": [
+      "high-handed"
+    ],
+    "haunch": [
+      "haunches"
+    ],
+    "dimple": [
+      "dimpled",
+      "dimples"
+    ],
+    "convulse": [
+      "convulsed"
+    ],
+    "preinstall": [
+      "preinstalled",
+      "preinstalls"
+    ],
+    "circumvent": [
+      "circumvented"
+    ],
+    "diehard": [
+      "diehards"
+    ],
+    "gloat": [
+      "gloated",
+      "gloating"
+    ],
+    "taunt": [
+      "taunted",
+      "taunts"
+    ],
+    "deride": [
+      "derided"
+    ],
+    "creator": [
+      "creators"
+    ],
+    "electrocute": [
+      "electrocuted"
+    ],
+    "bleep": [
+      "bleeped",
+      "bleeps"
+    ],
+    "ratepayer": [
+      "ratepayers"
+    ],
+    "assent": [
+      "assented"
+    ],
+    "glaze": [
+      "glazed"
+    ],
+    "odor": [
+      "odors"
+    ],
+    "tipper": [
+      "tippers"
+    ],
+    "slacken": [
+      "slackened",
+      "slackens"
+    ],
+    "bash": [
+      "bashed"
+    ],
+    "damper": [
+      "dampers"
+    ],
+    "hormone": [
+      "hormones"
+    ],
+    "engender": [
+      "engendered"
+    ],
+    "gobble": [
+      "gobbled"
+    ],
+    "thereabout": [
+      "thereabouts"
+    ],
+    "unwind": [
+      "unwound"
+    ],
+    "ensconce": [
+      "ensconced"
+    ],
+    "put something on": [
+      "put money on",
+      "put on",
+      "put some sunscreen on",
+      "put ten pounds on",
+      "put the heating on",
+      "put the kettle on",
+      "put your coat on",
+      "putting on"
+    ],
+    "flunk": [
+      "flunked"
+    ],
+    "emanate": [
+      "emanated",
+      "emanates",
+      "emanating"
+    ],
+    "idealize": [
+      "idealizes"
+    ],
+    "checkmate": [
+      "checkmated"
+    ],
+    "doing morning exercises": [
+      "do morning exercises"
+    ],
+    "donor": [
+      "donors"
+    ],
+    "detonate": [
+      "detonated"
+    ],
+    "exhibitor": [
+      "exhibitors"
+    ],
+    "fillet": [
+      "fillets"
+    ],
+    "graft": [
+      "grafted"
+    ],
+    "sunflower": [
+      "sunflowers"
+    ],
+    "despoil": [
+      "despoiled"
+    ],
+    "creole": [
+      "creoles"
+    ],
+    "dissociate": [
+      "dissociated",
+      "dissociates"
+    ],
+    "simmer": [
+      "simmered"
+    ],
+    "centralize": [
+      "centralized"
+    ],
+    "juxtapose": [
+      "juxtaposes"
+    ],
+    "pique": [
+      "piqued"
+    ],
+    "cedar": [
+      "cedars"
+    ],
+    "haystack": [
+      "haystacks"
+    ],
+    "befall": [
+      "befallen",
+      "befalls",
+      "befell"
+    ],
+    "foible": [
+      "foibles"
+    ],
+    "repayment": [
+      "repayments"
+    ],
+    "crunch": [
+      "crunched",
+      "crunches"
+    ],
+    "hash": [
+      "hashes"
+    ],
+    "defrost": [
+      "defrosted"
+    ],
+    "bask": [
+      "basked"
+    ],
+    "orchid": [
+      "orchids"
+    ],
+    "hew": [
+      "hewed"
+    ],
+    "kiwi": [
+      "kiwis"
+    ],
+    "grovel": [
+      "grovelled"
+    ],
+    "trinket": [
+      "trinkets"
+    ],
+    "handlebar": [
+      "handlebars"
+    ],
+    "headlight": [
+      "headlights"
+    ],
+    "duct": [
+      "ducts"
+    ],
+    "rebound": [
+      "rebounded",
+      "rebounds"
+    ],
+    "play basketball": [
+      "plays basketball"
+    ],
+    "councillor": [
+      "councillors"
+    ],
+    "incidental": [
+      "incidentals"
+    ],
+    "swipe": [
+      "swiped"
+    ],
+    "snarl": [
+      "snarled"
+    ],
+    "doodle": [
+      "doodled"
+    ],
+    "fleck": [
+      "flecked",
+      "flecks"
+    ],
+    "digress": [
+      "digressed",
+      "digresses"
+    ],
+    "nag": [
+      "nagged",
+      "nagging",
+      "nags"
+    ],
+    "dignitary": [
+      "dignitaries"
+    ],
+    "warhead": [
+      "warheads"
+    ],
+    "masquerade": [
+      "masqueraded"
+    ],
+    "centrist": [
+      "centrists"
+    ],
+    "twirl": [
+      "twirled"
+    ],
+    "perk": [
+      "perked",
+      "perks"
+    ],
+    "instigate": [
+      "instigated",
+      "instigating"
+    ],
+    "squint": [
+      "squinted"
+    ],
+    "arsenal": [
+      "arsenals"
+    ],
+    "darn": [
+      "darned"
+    ],
+    "hereabout": [
+      "hereabouts"
+    ],
+    "denizen": [
+      "denizens"
+    ],
+    "hallelujah": [
+      "hallelujahs"
+    ],
+    "remunerate": [
+      "remunerated",
+      "remunerates"
+    ],
+    "make something up": [
+      "made up",
+      "make it up",
+      "make up"
+    ],
+    "be sick": [
+      "i'm sick",
+      "was sick"
+    ],
+    "optimise": [
+      "optimised"
+    ],
+    "matinee": [
+      "matinees"
+    ],
+    "sing english songs": [
+      "sang english songs"
+    ],
+    "impel": [
+      "impelled"
+    ],
+    "frisk": [
+      "frisked"
+    ],
+    "extremist": [
+      "extremists"
+    ],
+    "grassland": [
+      "grasslands"
+    ],
+    "wrest": [
+      "wrested"
+    ],
+    "whizz": [
+      "whizzed"
+    ],
+    "untruth": [
+      "untruths"
+    ],
+    "align": [
+      "aligned",
+      "aligns"
+    ],
+    "carat": [
+      "carats"
+    ],
+    "gripe": [
+      "griping"
+    ],
+    "killing": [
+      "killings"
+    ],
+    "chastise": [
+      "chastised"
+    ],
+    "pagan": [
+      "pagans"
+    ],
+    "flier": [
+      "fliers"
+    ],
+    "vat": [
+      "vats"
+    ],
+    "supplant": [
+      "supplanted"
+    ],
+    "isotope": [
+      "isotopes"
+    ],
+    "befit": [
+      "befits",
+      "befitted"
+    ],
+    "disbelieve": [
+      "disbelieved"
+    ],
+    "civilise": [
+      "civilised",
+      "civilising"
+    ],
+    "lug": [
+      "lugged"
+    ],
+    "spew": [
+      "spewed"
+    ],
+    "undersell": [
+      "undersells"
+    ],
+    "federate": [
+      "federated"
+    ],
+    "booze": [
+      "boozing"
+    ],
+    "hobnail": [
+      "hobnails"
+    ],
+    "buff": [
+      "buffed"
+    ],
+    "investor": [
+      "investors"
+    ],
+    "callosity": [
+      "callosities"
+    ],
+    "expound": [
+      "expounded"
+    ],
+    "mooncake": [
+      "mooncakes"
+    ],
+    "cobra": [
+      "cobras"
+    ],
+    "expropriate": [
+      "expropriated"
+    ],
+    "preview": [
+      "previewed"
+    ],
+    "elope": [
+      "eloped"
+    ],
+    "gibber": [
+      "gibbered",
+      "gibbering"
+    ],
+    "adversary": [
+      "adversaries"
+    ],
+    "abstention": [
+      "abstentions"
+    ],
+    "skipper": [
+      "skippered"
+    ],
+    "flavoring": [
+      "flavorings"
+    ],
+    "emboss": [
+      "embossed"
+    ],
+    "educationist": [
+      "educationists"
+    ],
+    "grievance": [
+      "grievances"
+    ],
+    "nudge": [
+      "nudged",
+      "nudging"
+    ],
+    "vista": [
+      "vistas"
+    ],
+    "reconstruct": [
+      "reconstructed"
+    ],
+    "replenish": [
+      "replenishes"
+    ],
+    "inadequacy": [
+      "inadequacies"
+    ],
+    "equipe": [
+      "équipe"
+    ],
+    "domesticate": [
+      "domesticated"
+    ],
+    "abc": [
+      "abcs"
+    ],
+    "acknowledgement": [
+      "acknowledgements"
+    ],
+    "tie something up": [
+      "tie a boat up",
+      "tie me up",
+      "tie someone up",
+      "tie the bag up",
+      "tie up",
+      "tied the boat up",
+      "tied up"
+    ],
+    "detour": [
+      "detoured"
+    ],
+    "pelican": [
+      "pelicans"
+    ],
+    "bewitch": [
+      "bewitched",
+      "bewitches"
+    ],
+    "pleat": [
+      "pleated",
+      "pleats"
+    ],
+    "speak english": [
+      "speaks english",
+      "spoke english"
+    ],
+    "icicle": [
+      "icicles"
+    ],
+    "wafer": [
+      "wafers"
+    ],
+    "expurgate": [
+      "expurgated"
+    ],
+    "anaesthetize": [
+      "anaesthetized"
+    ],
+    "misplace": [
+      "misplaced"
+    ],
+    "faitour": [
+      "faitours"
+    ],
+    "sod": [
+      "sodded"
+    ],
+    "denture": [
+      "dentures"
+    ],
+    "punctuate": [
+      "punctuated"
+    ],
+    "rampage": [
+      "rampaged"
+    ],
+    "garnish": [
+      "garnished"
+    ],
+    "impersonate": [
+      "impersonated",
+      "impersonates"
+    ],
+    "rasp": [
+      "rasped"
+    ],
+    "trustee": [
+      "trustees"
+    ],
+    "crank": [
+      "cranked",
+      "cranks"
+    ],
+    "emend": [
+      "emended"
+    ],
+    "brainwash": [
+      "brainwashed"
+    ],
+    "vandal": [
+      "vandals"
+    ],
+    "habitue": [
+      "habitué",
+      "habitués"
+    ],
+    "handstand": [
+      "handstands"
+    ],
+    "entree": [
+      "entrée",
+      "entrées"
+    ],
+    "premiere": [
+      "premiered"
+    ],
+    "taint": [
+      "tainted"
+    ],
+    "vitamine": [
+      "vitamin"
+    ],
+    "fatality": [
+      "fatalities"
+    ],
+    "diddle": [
+      "diddled"
+    ],
+    "eat dinner": [
+      "ate dinner"
+    ],
+    "hack": [
+      "hacked",
+      "hacking"
+    ],
+    "ordain": [
+      "ordained"
+    ],
+    "undercut": [
+      "undercuts"
+    ],
+    "revamp": [
+      "revamped"
+    ],
+    "colonist": [
+      "colonists"
+    ],
+    "clinch": [
+      "clinched"
+    ],
+    "handicraft": [
+      "handicrafts"
+    ],
+    "cando": [
+      "can-do"
+    ],
+    "hemorrhoid": [
+      "hemorrhoids"
+    ],
+    "secrete": [
+      "secreted",
+      "secretes"
+    ],
+    "trawler": [
+      "trawlers"
+    ],
+    "lentil": [
+      "lentils"
+    ],
+    "loathe": [
+      "loathes"
+    ],
+    "broker": [
+      "brokered"
+    ],
+    "maggot": [
+      "maggots"
+    ],
+    "winning": [
+      "winnings"
+    ],
+    "herbivore": [
+      "herbivores"
+    ],
+    "hardwood": [
+      "hardwoods"
+    ],
+    "redirect": [
+      "redirected",
+      "redirects"
+    ],
+    "closure": [
+      "closures"
+    ],
+    "promulgate": [
+      "promulgated"
+    ],
+    "superimpose": [
+      "superimposed",
+      "superimposes"
+    ],
+    "malt": [
+      "malts"
+    ],
+    "sucker": [
+      "suckers"
+    ],
+    "compulsion": [
+      "compulsions"
+    ],
+    "vitalize": [
+      "vitalized"
+    ],
+    "cigaret": [
+      "cigarette",
+      "cigarettes"
+    ],
+    "rue": [
+      "rued"
+    ],
+    "trestle": [
+      "trestles"
+    ],
+    "vulture": [
+      "vultures"
+    ],
+    "overshadow": [
+      "overshadowed",
+      "overshadows"
+    ],
+    "sip": [
+      "sipped"
+    ],
+    "untouchable": [
+      "untouchables"
+    ],
+    "lobe": [
+      "lobes"
+    ],
+    "shunt": [
+      "shunted"
+    ],
+    "geologist": [
+      "geologists"
+    ],
+    "mellow": [
+      "mellowed"
+    ],
+    "hiccup": [
+      "hiccupped",
+      "hiccups"
+    ],
+    "protagonist": [
+      "protagonists"
+    ],
+    "poppy": [
+      "poppies"
+    ],
+    "understate": [
+      "understated"
+    ],
+    "sideway": [
+      "sideways"
+    ],
+    "estrange": [
+      "estranged"
+    ],
+    "cascade": [
+      "cascaded",
+      "cascades"
+    ],
+    "sit down": [
+      "sat down",
+      "sat me down",
+      "sit someone down"
+    ],
+    "rend": [
+      "rends",
+      "rent"
+    ],
+    "wheeze": [
+      "wheezing"
+    ],
+    "piss": [
+      "pissed",
+      "pisses",
+      "pissing"
+    ],
+    "overstate": [
+      "overstated",
+      "overstates"
+    ],
+    "defuse": [
+      "defused"
+    ],
+    "attest": [
+      "attested",
+      "attests"
+    ],
+    "smoulder": [
+      "smouldered",
+      "smouldering"
+    ],
+    "feign": [
+      "feigned"
+    ],
+    "meander": [
+      "meandered",
+      "meandering",
+      "meanders"
+    ],
+    "underdog": [
+      "underdogs"
+    ],
+    "claimant": [
+      "claimants"
+    ],
+    "immunize": [
+      "immunized",
+      "immunizes",
+      "immunizing"
+    ],
+    "ladle": [
+      "ladled"
+    ],
+    "cub": [
+      "cubs"
+    ],
+    "mumble": [
+      "mumbled",
+      "mumbling"
+    ],
+    "connotation": [
+      "connotations"
+    ],
+    "do morning exercise": [
+      "do morning exercises",
+      "does morning exercises"
+    ],
+    "chinese book": [
+      "chinese books"
+    ],
+    "slash": [
+      "slashed"
+    ],
+    "acquit": [
+      "acquitted"
+    ],
+    "rustle": [
+      "rustled"
+    ],
+    "bureaucrat": [
+      "bureaucrats"
+    ],
+    "repine": [
+      "repined"
+    ],
+    "imprint": [
+      "imprinted"
+    ],
+    "thank you": [
+      "thank-you"
+    ],
+    "niche": [
+      "niches"
+    ],
+    "antagonize": [
+      "antagonized"
+    ],
+    "haze": [
+      "hazing"
+    ],
+    "redraw": [
+      "redrew"
+    ],
+    "firebrick": [
+      "firebricks"
+    ],
+    "tenet": [
+      "tenets"
+    ],
+    "gravitate": [
+      "gravitated"
+    ],
+    "thud": [
+      "thudded",
+      "thudding"
+    ],
+    "beckon": [
+      "beckoned",
+      "beckons"
+    ],
+    "remembrance": [
+      "remembrances"
+    ],
+    "take advantage of": [
+      "took advantage of"
+    ],
+    "qualm": [
+      "qualms"
+    ],
+    "satirise": [
+      "satirises"
+    ],
+    "misfit": [
+      "misfits"
+    ],
+    "thug": [
+      "thugs"
+    ],
+    "vignette": [
+      "vignettes"
+    ],
+    "teeter": [
+      "teetered",
+      "teetering"
+    ],
+    "megacity": [
+      "megacities"
+    ],
+    "reprimand": [
+      "reprimanded"
+    ],
+    "protestant": [
+      "protestants"
+    ],
+    "deify": [
+      "deified",
+      "deifying"
+    ],
+    "veer": [
+      "veered"
+    ],
+    "systematise": [
+      "systematised"
+    ],
+    "crinkle": [
+      "crinkled",
+      "crinkles"
+    ],
+    "practicality": [
+      "practicalities"
+    ],
+    "footnote": [
+      "footnoted"
+    ],
+    "talk quietly": [
+      "talking quietly"
+    ],
+    "dampen": [
+      "dampened",
+      "dampens"
+    ],
+    "dredge": [
+      "dredged",
+      "dredging"
+    ],
+    "cannibal": [
+      "cannibals"
+    ],
+    "instil": [
+      "instilled"
+    ],
+    "bicker": [
+      "bickered",
+      "bickering"
+    ],
+    "spatter": [
+      "spattered",
+      "spatters"
+    ],
+    "unsettle": [
+      "unsettled"
+    ],
+    "leek": [
+      "leeks"
+    ],
+    "nobleman": [
+      "noblemen"
+    ],
+    "matriculate": [
+      "matriculated"
+    ],
+    "zealot": [
+      "zealots"
+    ],
+    "emulate": [
+      "emulates"
+    ],
+    "chum": [
+      "chums"
+    ],
+    "scupper": [
+      "scuppered"
+    ],
+    "fantasise": [
+      "fantasised"
+    ],
+    "ornamental": [
+      "ornamentals"
+    ],
+    "vulgarity": [
+      "vulgarities"
+    ],
+    "itinerant": [
+      "itinerants"
+    ],
+    "vestige": [
+      "vestiges"
+    ],
+    "forester": [
+      "foresters"
+    ],
+    "disarm": [
+      "disarmed"
+    ],
+    "paddy": [
+      "paddies"
+    ],
+    "humpback": [
+      "humpbacks"
+    ],
+    "christen": [
+      "christened"
+    ],
+    "gospel": [
+      "gospels"
+    ],
+    "spire": [
+      "spires"
+    ],
+    "fornicate": [
+      "fornicating"
+    ],
+    "knead": [
+      "kneaded"
+    ],
+    "trill": [
+      "trilled",
+      "trilling"
+    ],
+    "beet": [
+      "beets"
+    ],
+    "subtlety": [
+      "subtleties"
+    ],
+    "wiggle": [
+      "wiggled"
+    ],
+    "intersect": [
+      "intersects"
+    ],
+    "horsewhip": [
+      "horsewhipped"
+    ],
+    "reshape": [
+      "reshaped"
+    ],
+    "froth": [
+      "frothing"
+    ],
+    "woodpecker": [
+      "woodpeckers"
+    ],
+    "disclaim": [
+      "disclaimed",
+      "disclaims"
+    ],
+    "take a deep breath": [
+      "took a deep breath"
+    ],
+    "flail": [
+      "flailed"
+    ],
+    "regent": [
+      "regents"
+    ],
+    "throttle": [
+      "throttled"
+    ],
+    "antler": [
+      "antlers"
+    ],
+    "investigator": [
+      "investigators"
+    ],
+    "proponent": [
+      "proponents"
+    ],
+    "incriminate": [
+      "incriminating"
+    ],
+    "discredit": [
+      "discredited"
+    ],
+    "billow": [
+      "billowed",
+      "billowing",
+      "billows"
+    ],
+    "airhostess": [
+      "air hostess"
+    ],
+    "irregularity": [
+      "irregularities"
+    ],
+    "spout": [
+      "spouted",
+      "spouting"
+    ],
+    "desiccate": [
+      "desiccated",
+      "desiccates"
+    ],
+    "beehive": [
+      "beehives"
+    ],
+    "credential": [
+      "credentials"
+    ],
+    "straggle": [
+      "straggled"
+    ],
+    "zulu": [
+      "zulus"
+    ],
+    "be going to": [
+      "i'm going to",
+      "it's going to",
+      "we're going to"
+    ],
+    "flit": [
+      "flitted"
+    ],
+    "frivolity": [
+      "frivolities"
+    ],
+    "botanist": [
+      "botanists"
+    ],
+    "deregulate": [
+      "deregulated"
+    ],
+    "dab": [
+      "dabbed"
+    ],
+    "plutocrat": [
+      "plutocrats"
+    ],
+    "hanker": [
+      "hankering"
+    ],
+    "festoon": [
+      "festooned",
+      "festoons"
+    ],
+    "cremate": [
+      "cremated"
+    ],
+    "chirp": [
+      "chirped",
+      "chirping",
+      "chirps"
+    ],
+    "tryout": [
+      "tryouts"
+    ],
+    "zoologist": [
+      "zoologists"
+    ],
+    "tab": [
+      "tabs"
+    ],
+    "vertex": [
+      "vertices"
+    ],
+    "apprehend": [
+      "apprehended"
+    ],
+    "dramatist": [
+      "dramatists"
+    ],
+    "repose": [
+      "reposed"
+    ],
+    "horrify": [
+      "horrified"
+    ],
+    "organiser": [
+      "organisers"
+    ],
+    "reappraise": [
+      "reappraised"
+    ],
+    "go bad": [
+      "goes bad",
+      "going bad",
+      "gone bad",
+      "went bad"
+    ],
+    "scab": [
+      "scabbed",
+      "scabs"
+    ],
+    "connote": [
+      "connotes"
+    ],
+    "conscript": [
+      "conscripted",
+      "conscripting",
+      "conscripts"
+    ],
+    "resurrect": [
+      "resurrected",
+      "resurrects"
+    ],
+    "repercussion": [
+      "repercussions"
+    ],
+    "rhinoceros": [
+      "rhinoceroses"
+    ],
+    "take turns": [
+      "took turns"
+    ],
+    "put something out": [
+      "put her shoulder out",
+      "put me out",
+      "put my back out",
+      "put out",
+      "put someone out",
+      "put the bins out",
+      "put the candle out",
+      "put the lights out",
+      "put you out",
+      "put your back out",
+      "put your shoulder out",
+      "puts out"
+    ],
+    "hysteric": [
+      "hysterics"
+    ],
+    "wriggle": [
+      "wriggled"
+    ],
+    "vie": [
+      "vying"
+    ],
+    "regress": [
+      "regressed"
+    ],
+    "jest": [
+      "jested"
+    ],
+    "idolise": [
+      "idolised"
+    ],
+    "debase": [
+      "debased"
+    ],
+    "fudge": [
+      "fudged"
+    ],
+    "disparage": [
+      "disparaged",
+      "disparaging"
+    ],
+    "abnormality": [
+      "abnormalities"
+    ],
+    "husk": [
+      "husked",
+      "husks"
+    ],
+    "english book": [
+      "english books"
+    ],
+    "cormorant": [
+      "cormorants"
+    ],
+    "slither": [
+      "slithered"
+    ],
+    "gazette": [
+      "gazetted"
+    ],
+    "skimmer": [
+      "skimmers"
+    ],
+    "shroud": [
+      "shrouded"
+    ],
+    "amass": [
+      "amassed"
+    ],
+    "hump": [
+      "humping"
+    ],
+    "transpose": [
+      "transposed"
+    ],
+    "pastel": [
+      "pastels"
+    ],
+    "rampart": [
+      "ramparts"
+    ],
+    "unleash": [
+      "unleashed"
+    ],
+    "subvert": [
+      "subverts"
+    ],
+    "clump": [
+      "clumped",
+      "clumps"
+    ],
+    "disunite": [
+      "disunited"
+    ],
+    "writhe": [
+      "writhed"
+    ],
+    "playoff": [
+      "playoffs"
+    ],
+    "draught": [
+      "draughts"
+    ],
+    "delineate": [
+      "delineates"
+    ],
+    "debug": [
+      "debugged",
+      "debugging"
+    ],
+    "totter": [
+      "tottered",
+      "tottering"
+    ],
+    "liquidate": [
+      "liquidated"
+    ],
+    "wind something up": [
+      "wind him up",
+      "wind the clock up",
+      "wind up",
+      "winding you up",
+      "wound the interview up",
+      "wound up"
+    ],
+    "intermingle": [
+      "intermingled"
+    ],
+    "fig": [
+      "figs"
+    ],
+    "append": [
+      "appends"
+    ],
+    "sophist": [
+      "sophists"
+    ],
+    "tarry": [
+      "tarried"
+    ],
+    "legitimize": [
+      "legitimized"
+    ],
+    "caprice": [
+      "caprices"
+    ],
+    "pockmark": [
+      "pockmarked",
+      "pockmarks"
+    ],
+    "heathen": [
+      "heathens"
+    ],
+    "seesaw": [
+      "seesawed"
+    ],
+    "wed": [
+      "wedded",
+      "weds"
+    ],
+    "commentate": [
+      "commentated"
+    ],
+    "dandelion": [
+      "dandelions"
+    ],
+    "rivulet": [
+      "rivulets"
+    ],
+    "dynamite": [
+      "dynamited"
+    ],
+    "monopolise": [
+      "monopolised",
+      "monopolises"
+    ],
+    "dustman": [
+      "dustmen"
+    ],
+    "cleanse": [
+      "cleansed"
+    ],
+    "defame": [
+      "defamed"
+    ],
+    "purport": [
+      "purports"
+    ],
+    "germinate": [
+      "germinated"
+    ],
+    "susceptibility": [
+      "susceptibilities"
+    ],
+    "abstain": [
+      "abstained"
+    ],
+    "spangle": [
+      "spangled",
+      "spangles"
+    ],
+    "franc": [
+      "francs"
+    ],
+    "decimate": [
+      "decimated"
+    ],
+    "humanist": [
+      "humanists"
+    ],
+    "evince": [
+      "evinced"
+    ],
+    "lilac": [
+      "lilacs"
+    ],
+    "debilitate": [
+      "debilitated"
+    ],
+    "spar": [
+      "sparred",
+      "spars"
+    ],
+    "mutilate": [
+      "mutilated"
+    ],
+    "antibody": [
+      "antibodies"
+    ],
+    "scrawl": [
+      "scrawled"
+    ],
+    "integer": [
+      "integers"
+    ],
+    "drape": [
+      "draped",
+      "drapes"
+    ],
+    "shack": [
+      "shacked"
+    ],
+    "anguish": [
+      "anguished"
+    ],
+    "slur": [
+      "slurs"
+    ],
+    "weaver": [
+      "weavers"
+    ],
+    "loiter": [
+      "loitering"
+    ],
+    "debtor": [
+      "debtors"
+    ],
+    "stoke": [
+      "stoked"
+    ],
+    "deckhand": [
+      "deckhands"
+    ],
+    "kilowatt": [
+      "kilowatts"
+    ],
+    "technicality": [
+      "technicalities"
+    ],
+    "enthrone": [
+      "enthroned"
+    ],
+    "infirmity": [
+      "infirmities"
+    ],
+    "proton": [
+      "protons"
+    ],
+    "entwine": [
+      "entwined"
+    ],
+    "do homework": [
+      "did our homework",
+      "did their homework",
+      "do my homework",
+      "do your homework"
+    ],
+    "maori": [
+      "māori"
+    ],
+    "admonish": [
+      "admonished"
+    ],
+    "nymph": [
+      "nymphs"
+    ],
+    "fender": [
+      "fenders"
+    ],
+    "headlamp": [
+      "headlamps"
+    ],
+    "materialise": [
+      "materialised"
+    ],
+    "babble": [
+      "babbled",
+      "babbling"
+    ],
+    "grouse": [
+      "groused"
+    ],
+    "corroborate": [
+      "corroborated"
+    ],
+    "vector": [
+      "vectors"
+    ],
+    "antelope": [
+      "antelopes"
+    ],
+    "forbear": [
+      "forbore"
+    ],
+    "barrage": [
+      "barraged"
+    ],
+    "espouse": [
+      "espouses"
+    ],
+    "interject": [
+      "interjected"
+    ],
+    "hue": [
+      "hues"
+    ],
+    "wisp": [
+      "wisps"
+    ],
+    "blurt": [
+      "blurted"
+    ],
+    "decode": [
+      "decodes"
+    ],
+    "acquiesce": [
+      "acquiesced"
+    ],
+    "mime": [
+      "mimed"
+    ],
+    "sol": [
+      "soles"
+    ],
+    "unveil": [
+      "unveiled"
+    ],
+    "reparation": [
+      "reparations"
+    ],
+    "depopulate": [
+      "depopulated"
+    ],
+    "folivore": [
+      "folivores"
+    ],
+    "barbarian": [
+      "barbarians"
+    ],
+    "honk": [
+      "honked",
+      "honks"
+    ],
+    "shuffle": [
+      "shuffled"
+    ],
+    "transfigure": [
+      "transfigured"
+    ],
+    "quadruple": [
+      "quadrupled"
+    ],
+    "quaver": [
+      "quavered",
+      "quavers"
+    ],
+    "play ping-pong": [
+      "played ping-pong"
+    ],
+    "tapeworm": [
+      "tapeworms"
+    ],
+    "misapprehend": [
+      "misapprehended",
+      "misapprehends"
+    ],
+    "epitomize": [
+      "epitomized",
+      "epitomizes"
+    ],
+    "vertebrate": [
+      "vertebrates"
+    ],
+    "iterate": [
+      "iterated",
+      "iterates"
+    ],
+    "enfeeble": [
+      "enfeebled"
+    ],
+    "scruple": [
+      "scruples"
+    ],
+    "gesticulate": [
+      "gesticulated"
+    ],
+    "harrow": [
+      "harrowed"
+    ],
+    "formalise": [
+      "formalised"
+    ],
+    "exude": [
+      "exuded"
+    ],
+    "scrounge": [
+      "scrounged"
+    ],
+    "warlord": [
+      "warlords"
+    ],
+    "shit": [
+      "shitting"
+    ],
+    "raffle": [
+      "raffled"
+    ],
+    "hackle": [
+      "hackles"
+    ],
+    "rite": [
+      "rites"
+    ],
+    "frill": [
+      "frills"
+    ],
+    "snuff": [
+      "snuffed"
+    ],
+    "marker": [
+      "markers"
+    ],
+    "do kung fu": [
+      "doing kung fu"
+    ],
+    "grow up": [
+      "grew up"
+    ],
+    "slouch": [
+      "slouched"
+    ],
+    "captivate": [
+      "captivated"
+    ],
+    "migraine": [
+      "migraines"
+    ],
+    "knowhow": [
+      "know-how"
+    ],
+    "scaremonger": [
+      "scaremongers"
+    ],
+    "drawl": [
+      "drawled"
+    ],
+    "hobbyhorse": [
+      "hobbyhorses"
+    ],
+    "invigorate": [
+      "invigorated"
+    ],
+    "inflame": [
+      "inflamed"
+    ],
+    "symbolise": [
+      "symbolises"
+    ],
+    "atrocity": [
+      "atrocities"
+    ],
+    "comic book": [
+      "comic books"
+    ],
+    "make a snowman": [
+      "made a snowman"
+    ],
+    "splutter": [
+      "spluttered"
+    ],
+    "roach": [
+      "roaches"
+    ],
+    "cackle": [
+      "cackled",
+      "cackling"
+    ],
+    "hallucinate": [
+      "hallucinated"
+    ],
+    "infuriate": [
+      "infuriated"
+    ],
+    "devolve": [
+      "devolved"
+    ],
+    "conjure": [
+      "conjured",
+      "conjures"
+    ],
+    "quarantine": [
+      "quarantined"
+    ],
+    "ennoble": [
+      "ennobled"
+    ],
+    "bum": [
+      "bummed"
+    ],
+    "sag": [
+      "sagging",
+      "sags"
+    ],
+    "look forward to": [
+      "looking forward to"
+    ],
+    "monolingual": [
+      "monolinguals"
+    ],
+    "archer": [
+      "archers"
+    ],
+    "hiker": [
+      "hikers"
+    ],
+    "buffer": [
+      "buffering"
+    ],
+    "curd": [
+      "curds"
+    ],
+    "airforce": [
+      "air force"
+    ],
+    "memorize": [
+      "memorized"
+    ],
+    "hotelier": [
+      "hoteliers"
+    ],
+    "chimpanzee": [
+      "chimpanzees"
+    ],
+    "incubate": [
+      "incubated",
+      "incubating"
+    ],
+    "abduct": [
+      "abducted"
+    ],
+    "deprecate": [
+      "deprecated"
+    ],
+    "windfall": [
+      "windfalls"
+    ],
+    "draw cartoons": [
+      "draws cartoons"
+    ],
+    "diphthong": [
+      "diphthongs"
+    ],
+    "rosette": [
+      "rosettes"
+    ],
+    "heifer": [
+      "heifers"
+    ],
+    "gabble": [
+      "gabbled",
+      "gabbling"
+    ],
+    "shin": [
+      "shinned"
+    ],
+    "crucify": [
+      "crucified"
+    ],
+    "forage": [
+      "foraged",
+      "foraging"
+    ],
+    "viola": [
+      "violas"
+    ],
+    "heirloom": [
+      "heirlooms"
+    ],
+    "scurry": [
+      "scurried"
+    ],
+    "circumscribe": [
+      "circumscribed"
+    ],
+    "siphon": [
+      "siphoned"
+    ],
+    "girder": [
+      "girders"
+    ],
+    "microorganism": [
+      "microorganisms"
+    ],
+    "introvert": [
+      "introverts"
+    ],
+    "aromatic": [
+      "aromatics"
+    ],
+    "begrudge": [
+      "begrudged"
+    ],
+    "cede": [
+      "ceded",
+      "ceding"
+    ],
+    "dither": [
+      "dithered",
+      "dithering"
+    ],
+    "go to school": [
+      "goes to school",
+      "going to school"
+    ],
+    "eccentricity": [
+      "eccentricities"
+    ],
+    "daisy": [
+      "daisies"
+    ],
+    "certitude": [
+      "certitudes"
+    ],
+    "quip": [
+      "quipped"
+    ],
+    "nuzzle": [
+      "nuzzled"
+    ],
+    "electroplate": [
+      "electroplated",
+      "electroplates"
+    ],
+    "prod": [
+      "prodded"
+    ],
+    "interconnect": [
+      "interconnected",
+      "interconnects"
+    ],
+    "reformer": [
+      "reformers"
+    ],
+    "hardbitten": [
+      "hard-bitten"
+    ],
+    "mastermind": [
+      "masterminded"
+    ],
+    "earmark": [
+      "earmarked"
+    ],
+    "serf": [
+      "serfs"
+    ],
+    "grapple": [
+      "grappled",
+      "grappling"
+    ],
+    "underlie": [
+      "underlies"
+    ],
+    "tabulate": [
+      "tabulated"
+    ],
+    "muffin": [
+      "muffins"
+    ],
+    "gibbon": [
+      "gibbons"
+    ],
+    "leftover": [
+      "leftovers"
+    ],
+    "had a cold": [
+      "had a bad cold"
+    ],
+    "scrutinise": [
+      "scrutinised"
+    ],
+    "hobgoblin": [
+      "hobgoblins"
+    ],
+    "reservior": [
+      "reservoir"
+    ],
+    "stricture": [
+      "strictures"
+    ],
+    "snub": [
+      "snubbed"
+    ],
+    "suction": [
+      "suctioned"
+    ],
+    "ejaculate": [
+      "ejaculates"
+    ],
+    "pheasant": [
+      "pheasants"
+    ],
+    "newborn": [
+      "newborns"
+    ],
+    "clot": [
+      "clotted"
+    ],
+    "scallop": [
+      "scallops"
+    ],
+    "seduction": [
+      "seductions"
+    ],
+    "defoliate": [
+      "defoliated"
+    ],
+    "artifact": [
+      "artifacts"
+    ],
+    "nipple": [
+      "nipples"
+    ],
+    "fete": [
+      "feted"
+    ],
+    "fawn": [
+      "fawned"
+    ],
+    "intoxicant": [
+      "intoxicants"
+    ],
+    "flop": [
+      "flopped"
+    ],
+    "ooze": [
+      "oozed",
+      "oozing"
+    ],
+    "anarchist": [
+      "anarchists"
+    ],
+    "fertilise": [
+      "fertilised",
+      "fertilises"
+    ],
+    "penalize": [
+      "penalized"
+    ],
+    "separatist": [
+      "separatists"
+    ],
+    "seashell": [
+      "seashells"
+    ],
+    "recreate": [
+      "recreated"
+    ],
+    "finesse": [
+      "finessed"
+    ],
+    "sulk": [
+      "sulked",
+      "sulking"
+    ],
+    "reaffirm": [
+      "reaffirmed"
+    ],
+    "yuppie": [
+      "yuppies"
+    ],
+    "sizzle": [
+      "sizzled"
+    ],
+    "jean": [
+      "jeans"
+    ],
+    "matrix": [
+      "matrices"
+    ],
+    "planter": [
+      "planters"
+    ],
+    "imbue": [
+      "imbued"
+    ],
+    "camouflage": [
+      "camouflaged",
+      "camouflages"
+    ],
+    "sunbathe": [
+      "sunbathed",
+      "sunbathing"
+    ],
+    "disparity": [
+      "disparities"
+    ],
+    "incinerate": [
+      "incinerated"
+    ],
+    "cringe": [
+      "cringed"
+    ],
+    "artisan": [
+      "artisans"
+    ],
+    "overestimate": [
+      "overestimated"
+    ],
+    "earthwork": [
+      "earthworks"
+    ],
+    "bequeath": [
+      "bequeathed"
+    ],
+    "silt": [
+      "silted"
+    ],
+    "rsvp": [
+      "rsvped",
+      "rsvps"
+    ],
+    "pare": [
+      "pared"
+    ],
+    "dislocate": [
+      "dislocated"
+    ],
+    "contour": [
+      "contoured",
+      "contours"
+    ],
+    "exporter": [
+      "exporters"
+    ],
+    "frolic": [
+      "frolicked"
+    ],
+    "demo": [
+      "demoed"
+    ],
+    "crackle": [
+      "crackled",
+      "crackles",
+      "crackling"
+    ],
+    "balk": [
+      "balked"
+    ],
+    "go wrong": [
+      "go badly wrong",
+      "goes wrong",
+      "went wrong"
+    ],
+    "dealing": [
+      "dealings"
+    ],
+    "dissuade": [
+      "dissuaded"
+    ],
+    "insinuate": [
+      "insinuated",
+      "insinuating"
+    ],
+    "allegation": [
+      "allegations"
+    ],
+    "orator": [
+      "orators"
+    ],
+    "invoke": [
+      "invoked",
+      "invokes"
+    ],
+    "bitch": [
+      "bitching"
+    ],
+    "spore": [
+      "spores"
+    ],
+    "tint": [
+      "tinted"
+    ],
+    "duckling": [
+      "ducklings"
+    ],
+    "umpire": [
+      "umpires"
+    ],
+    "spasm": [
+      "spasms"
+    ],
+    "deviant": [
+      "deviants"
+    ],
+    "spook": [
+      "spooked"
+    ],
+    "disassociate": [
+      "disassociated"
+    ],
+    "earplug": [
+      "earplugs"
+    ],
+    "flog": [
+      "flogged",
+      "flogging",
+      "flogs"
+    ],
+    "hector": [
+      "hectored",
+      "hectoring"
+    ],
+    "infiltrate": [
+      "infiltrated",
+      "infiltrates"
+    ],
+    "combatant": [
+      "combatants"
+    ],
+    "magnolia": [
+      "magnolias"
+    ],
+    "legalise": [
+      "legalised"
+    ],
+    "pitcher": [
+      "pitchers"
+    ],
+    "cache": [
+      "cached",
+      "caches"
+    ],
+    "pantomime": [
+      "pantomimed"
+    ],
+    "cheetah": [
+      "cheetahs"
+    ],
+    "whiten": [
+      "whitened"
+    ],
+    "con": [
+      "conned",
+      "cons"
+    ],
+    "bawl": [
+      "bawled",
+      "bawling"
+    ],
+    "dribble": [
+      "dribbled"
+    ],
+    "racer": [
+      "racers"
+    ],
+    "consummate": [
+      "consummated"
+    ],
+    "quaker": [
+      "quakers"
+    ],
+    "irritant": [
+      "irritants"
+    ],
+    "shortlist": [
+      "shortlisted"
+    ],
+    "amenity": [
+      "amenities"
+    ],
+    "get up": [
+      "get the kids up",
+      "got up"
+    ],
+    "slop": [
+      "slopped"
+    ],
+    "efface": [
+      "effaced"
+    ],
+    "disorient": [
+      "disoriented"
+    ],
+    "gurgle": [
+      "gurgled"
+    ],
+    "cajole": [
+      "cajoled"
+    ],
+    "adventurist": [
+      "adventurists"
+    ],
+    "surfboard": [
+      "surfboards"
+    ],
+    "authorise": [
+      "authorised"
+    ],
+    "faze": [
+      "fazed"
+    ],
+    "modulate": [
+      "modulated",
+      "modulates"
+    ],
+    "foothill": [
+      "foothills"
+    ],
+    "stick out": [
+      "stick it out",
+      "stick your tongue out",
+      "sticks out",
+      "stuck out"
+    ],
+    "demote": [
+      "demoted"
+    ],
+    "salivate": [
+      "salivating"
+    ],
+    "scribe": [
+      "scribes"
+    ],
+    "wrapper": [
+      "wrappers"
+    ],
+    "thistle": [
+      "thistles"
+    ],
+    "raiser": [
+      "raisers"
+    ],
+    "quantifier": [
+      "quantifiers"
+    ],
+    "clamber": [
+      "clambered"
+    ],
+    "lychee": [
+      "lychees"
+    ],
+    "drone": [
+      "droned",
+      "drones",
+      "droning"
+    ],
+    "hogshead": [
+      "hogsheads"
+    ],
+    "abdicate": [
+      "abdicated"
+    ],
+    "foreshadow": [
+      "foreshadowed",
+      "foreshadows"
+    ],
+    "carnation": [
+      "carnations"
+    ],
+    "mope": [
+      "moped",
+      "moping"
+    ],
+    "helper": [
+      "helpers"
+    ],
+    "canter": [
+      "cantered"
+    ],
+    "roughen": [
+      "roughened"
+    ],
+    "pensioner": [
+      "pensioners"
+    ],
+    "enshrine": [
+      "enshrined",
+      "enshrines"
+    ],
+    "outsource": [
+      "outsources"
+    ],
+    "naturalise": [
+      "naturalised"
+    ],
+    "autograph": [
+      "autographed",
+      "autographs"
+    ],
+    "watermark": [
+      "watermarks"
+    ],
+    "scavenge": [
+      "scavenged"
+    ],
+    "exult": [
+      "exulted"
+    ],
+    "daffodil": [
+      "daffodils"
+    ],
+    "ewe": [
+      "ewes"
+    ],
+    "offender": [
+      "offenders"
+    ],
+    "passerby": [
+      "passersby"
+    ],
+    "lacquer": [
+      "lacquered"
+    ],
+    "miniskirt": [
+      "miniskirts"
+    ],
+    "extol": [
+      "extolled",
+      "extols"
+    ],
+    "lurch": [
+      "lurched"
+    ],
+    "swimmer": [
+      "swimmers"
+    ],
+    "floppy": [
+      "floppies"
+    ],
+    "poach": [
+      "poached",
+      "poaching"
+    ],
+    "hunch": [
+      "hunched"
+    ],
+    "quail": [
+      "quailed"
+    ],
+    "transpire": [
+      "transpired"
+    ],
+    "critique": [
+      "critiqued"
+    ],
+    "dope": [
+      "doped",
+      "dopes",
+      "doping"
+    ],
+    "insurgent": [
+      "insurgents"
+    ],
+    "dawdle": [
+      "dawdled",
+      "dawdling"
+    ],
+    "cleave": [
+      "cleaved"
+    ],
+    "goody": [
+      "goodies"
+    ],
+    "flout": [
+      "flouted",
+      "flouting"
+    ],
+    "rove": [
+      "roved"
+    ],
+    "activist": [
+      "activists"
+    ],
+    "agitate": [
+      "agitated"
+    ],
+    "fluke": [
+      "fluked"
+    ],
+    "hearten": [
+      "heartened"
+    ],
+    "hamstring": [
+      "hamstrings",
+      "hamstrung"
+    ],
+    "snivel": [
+      "sniveled",
+      "sniveling"
+    ],
+    "badger": [
+      "badgered",
+      "badgers"
+    ],
+    "hype": [
+      "hyped"
+    ],
+    "milligram": [
+      "milligrams"
+    ],
+    "outgrow": [
+      "outgrew",
+      "outgrown"
+    ],
+    "impurity": [
+      "impurities"
+    ],
+    "sitting-room": [
+      "sitting room"
+    ],
+    "remit": [
+      "remits",
+      "remitted"
+    ],
+    "bereave": [
+      "bereaved"
+    ],
+    "louse": [
+      "lice"
+    ],
+    "enthral": [
+      "enthralled"
+    ],
+    "wobble": [
+      "wobbled",
+      "wobbles"
+    ],
+    "ice-skate": [
+      "ice-skated"
+    ],
+    "lotus": [
+      "lotuses"
+    ],
+    "clutter": [
+      "cluttered"
+    ],
+    "titan": [
+      "titans"
+    ],
+    "take a trip": [
+      "taking a trip",
+      "took a trip"
+    ],
+    "delve": [
+      "delved"
+    ],
+    "patronise": [
+      "patronised",
+      "patronising"
+    ],
+    "intricacy": [
+      "intricacies"
+    ],
+    "predestine": [
+      "predestined"
+    ],
+    "economise": [
+      "economised"
+    ],
+    "dehydrate": [
+      "dehydrated"
+    ],
+    "adjunct": [
+      "adjuncts"
+    ],
+    "humor": [
+      "humored"
+    ],
+    "beddings": [
+      "bedding"
+    ],
+    "shopper": [
+      "shoppers"
+    ],
+    "goggle": [
+      "goggled",
+      "goggles"
+    ],
+    "deaden": [
+      "deadened"
+    ],
+    "ordinal": [
+      "ordinals"
+    ],
+    "stratum": [
+      "strata"
+    ],
+    "whisk": [
+      "whisked"
+    ],
+    "whistleblower": [
+      "whistleblowers"
+    ],
+    "rambler": [
+      "ramblers"
+    ],
+    "mandarin": [
+      "mandarins"
+    ],
+    "abhor": [
+      "abhorred",
+      "abhors"
+    ],
+    "supporter": [
+      "supporters"
+    ],
+    "cynic": [
+      "cynics"
+    ],
+    "conflate": [
+      "conflated",
+      "conflates"
+    ],
+    "take notice of": [
+      "take no notice of",
+      "took no notice of",
+      "took notice of"
+    ],
+    "russet": [
+      "russets"
+    ],
+    "consecrate": [
+      "consecrated"
+    ],
+    "singe": [
+      "singed"
+    ],
+    "sentinel": [
+      "sentinels"
+    ],
+    "manicure": [
+      "manicured"
+    ],
+    "exorcise": [
+      "exorcised"
+    ],
+    "firecracker": [
+      "firecrackers"
+    ],
+    "leave out": [
+      "leave it out",
+      "leave the milk out",
+      "left out",
+      "left the milk out",
+      "left your name out"
+    ],
+    "pseudo": [
+      "pseudoscientific"
+    ],
+    "induct": [
+      "inducted",
+      "inducting"
+    ],
+    "churn": [
+      "churned",
+      "churning",
+      "churns"
+    ],
+    "bayonet": [
+      "bayoneted",
+      "bayonets"
+    ],
+    "vibe": [
+      "vibed",
+      "vibes",
+      "vibing"
+    ],
+    "reshuffle": [
+      "reshuffled"
+    ],
+    "helm": [
+      "helmed"
+    ],
+    "blemish": [
+      "blemished"
+    ],
+    "snorkel": [
+      "snorkeled"
+    ],
+    "huff": [
+      "huffed",
+      "huffing"
+    ],
+    "dominion": [
+      "dominions"
+    ],
+    "requisition": [
+      "requisitioned"
+    ],
+    "festivity": [
+      "festivities"
+    ],
+    "horseshoe": [
+      "horseshoes"
+    ],
+    "workday": [
+      "workdays"
+    ],
+    "horseracing": [
+      "horse racing"
+    ],
+    "collate": [
+      "collated"
+    ],
+    "sighting": [
+      "sightings"
+    ],
+    "disconcert": [
+      "disconcerted"
+    ],
+    "householder": [
+      "householders"
+    ],
+    "sideline": [
+      "sidelined",
+      "sidelines"
+    ],
+    "lunge": [
+      "lunged",
+      "lunges"
+    ],
+    "byproduct": [
+      "byproducts"
+    ],
+    "thatch": [
+      "thatched"
+    ],
+    "snigger": [
+      "sniggered",
+      "sniggering"
+    ],
+    "seminate": [
+      "seminated"
+    ],
+    "adjourn": [
+      "adjourned"
+    ],
+    "eventuality": [
+      "eventualities"
+    ],
+    "coop": [
+      "cooped"
+    ],
+    "pimp": [
+      "pimped",
+      "pimping"
+    ],
+    "replicate": [
+      "replicated",
+      "replicates"
+    ],
+    "unnerve": [
+      "unnerved"
+    ],
+    "falsity": [
+      "falsities"
+    ],
+    "ethic": [
+      "ethics"
+    ],
+    "schoolmate": [
+      "schoolmates"
+    ],
+    "liven": [
+      "livened"
+    ],
+    "trundle": [
+      "trundled"
+    ],
+    "interjection": [
+      "interjections"
+    ],
+    "forebode": [
+      "foreboded",
+      "forebodes"
+    ],
+    "reminisce": [
+      "reminisced"
+    ],
+    "misbehave": [
+      "misbehaved",
+      "misbehaving"
+    ],
+    "pitfall": [
+      "pitfalls"
+    ],
+    "b.c.": [
+      "bc"
+    ],
+    "go up": [
+      "goes up",
+      "going up",
+      "went up"
+    ],
+    "flay": [
+      "flayed"
+    ],
+    "reprisal": [
+      "reprisals"
+    ],
+    "make fun of": [
+      "made fun of"
+    ],
+    "accentuate": [
+      "accentuated",
+      "accentuates"
+    ],
+    "highbrow": [
+      "highbrows"
+    ],
+    "keel": [
+      "keeled"
+    ],
+    "mesmerise": [
+      "mesmerised"
+    ],
+    "expunge": [
+      "expunged"
+    ],
+    "condom": [
+      "condoms"
+    ],
+    "impale": [
+      "impaled"
+    ],
+    "pick something up": [
+      "pick me up",
+      "pick the kids up",
+      "pick up",
+      "picked his glasses up",
+      "picked up"
+    ],
+    "frogman": [
+      "frogmen"
+    ],
+    "tripper": [
+      "trippers"
+    ],
+    "tidbit": [
+      "tidbits"
+    ],
+    "outstretch": [
+      "outstretched"
+    ],
+    "fag": [
+      "fags"
+    ],
+    "cocoon": [
+      "cocooned"
+    ],
+    "binding": [
+      "bindings"
+    ],
+    "scuffle": [
+      "scuffled"
+    ],
+    "cozy": [
+      "cozied"
+    ],
+    "abate": [
+      "abated",
+      "abates"
+    ],
+    "squabble": [
+      "squabbled"
+    ],
+    "elector": [
+      "electors"
+    ],
+    "classified": [
+      "classifieds"
+    ],
+    "typify": [
+      "typifies"
+    ],
+    "sociologist": [
+      "sociologists"
+    ],
+    "transcribe": [
+      "transcribed",
+      "transcribes"
+    ],
+    "node": [
+      "nodes"
+    ],
+    "drab": [
+      "drabs"
+    ],
+    "uplift": [
+      "uplifted"
+    ],
+    "raindrop": [
+      "raindrops"
+    ],
+    "revoke": [
+      "revoked"
+    ],
+    "flounder": [
+      "floundered",
+      "floundering"
+    ],
+    "saboteur": [
+      "saboteurs"
+    ],
+    "falsify": [
+      "falsified",
+      "falsifying"
+    ],
+    "hoot": [
+      "hooted",
+      "hoots"
+    ],
+    "meteor": [
+      "meteors"
+    ],
+    "condescend": [
+      "condescended",
+      "condescending"
+    ],
+    "by-product": [
+      "by-products"
+    ],
+    "dupe": [
+      "duped"
+    ],
+    "pang": [
+      "pangs"
+    ],
+    "tantalise": [
+      "tantalised"
+    ],
+    "sinner": [
+      "sinners"
+    ],
+    "languish": [
+      "languished"
+    ],
+    "stoic": [
+      "stoics"
+    ],
+    "dune": [
+      "dunes"
+    ],
+    "reservist": [
+      "reservists"
+    ],
+    "waterway": [
+      "waterways"
+    ],
+    "popularise": [
+      "popularised"
+    ],
+    "dote": [
+      "dotes"
+    ],
+    "tuft": [
+      "tufts"
+    ],
+    "tingle": [
+      "tingled"
+    ],
+    "usurp": [
+      "usurping"
+    ],
+    "make friends": [
+      "made friends"
+    ],
+    "poplar": [
+      "poplars"
+    ],
+    "disavow": [
+      "disavowed"
+    ],
+    "stand up": [
+      "stand a mattress up",
+      "stand someone up",
+      "stood her up",
+      "stood the mattress up",
+      "stood up"
+    ],
+    "amble": [
+      "ambled"
+    ],
+    "handcuff": [
+      "handcuffed",
+      "handcuffs"
+    ],
+    "interlock": [
+      "interlocked",
+      "interlocking"
+    ],
+    "embellish": [
+      "embellished",
+      "embellishes"
+    ],
+    "harpoon": [
+      "harpooned"
+    ],
+    "dislodge": [
+      "dislodged"
+    ],
+    "eat breakfast": [
+      "ate breakfast"
+    ],
+    "henchman": [
+      "henchmen"
+    ],
+    "capitalize": [
+      "capitalized"
+    ],
+    "jab": [
+      "jabbed"
+    ],
+    "water bottle": [
+      "water bottles"
+    ],
+    "protend": [
+      "protended",
+      "protends"
+    ],
+    "retaliate": [
+      "retaliated"
+    ],
+    "reorient": [
+      "reoriented"
+    ],
+    "confection": [
+      "confections"
+    ],
+    "encase": [
+      "encased"
+    ],
+    "transmute": [
+      "transmuted"
+    ],
+    "suburbanite": [
+      "suburbanites"
+    ],
+    "freewheel": [
+      "freewheeled"
+    ],
+    "magpie": [
+      "magpies"
+    ],
+    "irradiate": [
+      "irradiated",
+      "irradiates"
+    ],
+    "bunny": [
+      "bunnies"
+    ],
+    "go on a picnic": [
+      "went on a picnic"
+    ],
+    "freckle": [
+      "freckles"
+    ],
+    "eschew": [
+      "eschewed",
+      "eschews"
+    ],
+    "boo": [
+      "booed",
+      "boos"
+    ],
+    "underling": [
+      "underlings"
+    ],
+    "foreleg": [
+      "forelegs"
+    ],
+    "polarize": [
+      "polarized",
+      "polarizes"
+    ],
+    "statistician": [
+      "statisticians"
+    ],
+    "elf": [
+      "elves"
+    ],
+    "shirk": [
+      "shirked"
+    ],
+    "chuck": [
+      "chucked"
+    ],
+    "rationalize": [
+      "rationalized"
+    ],
+    "stub": [
+      "stubbed"
+    ],
+    "sidle": [
+      "sidled"
+    ],
+    "decelerate": [
+      "decelerated",
+      "decelerates"
+    ],
+    "extrapolate": [
+      "extrapolated",
+      "extrapolating"
+    ],
+    "tussle": [
+      "tussled",
+      "tussling"
+    ],
+    "intruder": [
+      "intruders"
+    ],
+    "jostle": [
+      "jostled",
+      "jostling"
+    ],
+    "heartstring": [
+      "heartstrings"
+    ],
+    "pick apples": [
+      "picked apples"
+    ],
+    "juror": [
+      "jurors"
+    ],
+    "hone": [
+      "honed"
+    ],
+    "savour": [
+      "savoured"
+    ],
+    "centralise": [
+      "centralised"
+    ],
+    "embroil": [
+      "embroiled"
+    ],
+    "racketeer": [
+      "racketeers"
+    ],
+    "hoodwink": [
+      "hoodwinked"
+    ],
+    "yahoo": [
+      "yahoos"
+    ],
+    "beguile": [
+      "beguiled"
+    ],
+    "interns": [
+      "intern"
+    ],
+    "wallow": [
+      "wallowed",
+      "wallowing"
+    ],
+    "interpose": [
+      "interposed"
+    ],
+    "undercharge": [
+      "undercharged",
+      "undercharging"
+    ],
+    "nestle": [
+      "nestled",
+      "nestles"
+    ],
+    "attache": [
+      "attaché"
+    ],
+    "hostility": [
+      "hostilities"
+    ],
+    "reviewer": [
+      "reviewers"
+    ],
+    "duff": [
+      "duffed"
+    ],
+    "come on": [
+      "came on",
+      "comes on",
+      "coming on"
+    ],
+    "twitch": [
+      "twitched",
+      "twitches"
+    ],
+    "deface": [
+      "defaced"
+    ],
+    "downgrade": [
+      "downgraded"
+    ],
+    "croak": [
+      "croaked",
+      "croaks"
+    ],
+    "burglary": [
+      "burglaries"
+    ],
+    "granule": [
+      "granules"
+    ],
+    "humidify": [
+      "humidifies"
+    ],
+    "holster": [
+      "holstered"
+    ],
+    "bog": [
+      "bogged"
+    ],
+    "stilt": [
+      "stilts"
+    ],
+    "extradite": [
+      "extradited"
+    ],
+    "liken": [
+      "likened"
+    ],
+    "synch": [
+      "synchs"
+    ],
+    "behead": [
+      "beheaded"
+    ],
+    "validate": [
+      "validated"
+    ],
+    "give birth": [
+      "gave birth"
+    ],
+    "caress": [
+      "caressed"
+    ],
+    "rut": [
+      "ruts"
+    ],
+    "hobble": [
+      "hobbled"
+    ],
+    "succour": [
+      "succoured"
+    ],
+    "assail": [
+      "assailed"
+    ],
+    "intoxicate": [
+      "intoxicated"
+    ],
+    "dice": [
+      "dicing"
+    ],
+    "mermaid": [
+      "mermaids"
+    ],
+    "mobilise": [
+      "mobilised"
+    ],
+    "bigot": [
+      "bigots"
+    ],
+    "furl": [
+      "furled"
+    ],
+    "snare": [
+      "snared",
+      "snares"
+    ],
+    "waive": [
+      "waived"
+    ],
+    "refurbish": [
+      "refurbished"
+    ],
+    "whiff": [
+      "whiffed"
+    ],
+    "orgasm": [
+      "orgasms"
+    ],
+    "fastener": [
+      "fasteners"
+    ],
+    "g": [
+      "gs"
+    ],
+    "drool": [
+      "drooling",
+      "drools"
+    ],
+    "impound": [
+      "impounded"
+    ],
+    "repulse": [
+      "repulsed"
+    ],
+    "flinch": [
+      "flinched"
+    ],
+    "luxuriate": [
+      "luxuriated"
+    ],
+    "adulterate": [
+      "adulterated"
+    ],
+    "brazilian": [
+      "brazilians"
+    ],
+    "electrify": [
+      "electrified"
+    ],
+    "embezzle": [
+      "embezzled"
+    ],
+    "trudge": [
+      "trudged"
+    ],
+    "homosexual": [
+      "homosexuals"
+    ],
+    "strut": [
+      "struts",
+      "strutted"
+    ],
+    "relent": [
+      "relented",
+      "relents"
+    ],
+    "sanctify": [
+      "sanctified"
+    ],
+    "overeat": [
+      "overate"
+    ],
+    "convoy": [
+      "convoyed"
+    ],
+    "binge": [
+      "binged"
+    ],
+    "perpetrate": [
+      "perpetrated"
+    ],
+    "look up": [
+      "look me up",
+      "looked up",
+      "looking up"
+    ],
+    "scavenger": [
+      "scavengers"
+    ],
+    "benchmark": [
+      "benchmarked"
+    ],
+    "raider": [
+      "raiders"
+    ],
+    "forearm": [
+      "forearms"
+    ],
+    "obscenity": [
+      "obscenities"
+    ],
+    "declaim": [
+      "declaimed"
+    ],
+    "enslave": [
+      "enslaved"
+    ],
+    "dripping": [
+      "drippings"
+    ],
+    "itemise": [
+      "itemised"
+    ],
+    "ax": [
+      "axed"
+    ],
+    "fulfill": [
+      "fulfilled",
+      "fulfills"
+    ],
+    "read books": [
+      "reads books"
+    ],
+    "ventricle": [
+      "ventricles"
+    ],
+    "fall over": [
+      "falling over",
+      "fell over"
+    ],
+    "miscalculate": [
+      "miscalculated"
+    ],
+    "douse": [
+      "doused"
+    ],
+    "projection": [
+      "projections"
+    ],
+    "swoop": [
+      "swooped"
+    ],
+    "fizz": [
+      "fizzed",
+      "fizzing"
+    ],
+    "presuppose": [
+      "presupposes"
+    ],
+    "loot": [
+      "looted"
+    ],
+    "stigmatize": [
+      "stigmatized"
+    ],
+    "dismantle": [
+      "dismantled"
+    ],
+    "squawk": [
+      "squawked",
+      "squawks"
+    ],
+    "stampede": [
+      "stampeded"
+    ],
+    "laurel": [
+      "laurels"
+    ],
+    "help yourself": [
+      "help yourselves",
+      "helped himself"
+    ],
+    "reassemble": [
+      "reassembled"
+    ],
+    "chromosome": [
+      "chromosomes"
+    ],
+    "patter": [
+      "pattered"
+    ],
+    "retailer": [
+      "retailers"
+    ],
+    "take a dancing class": [
+      "takes a dancing class",
+      "took a dancing class"
+    ],
+    "fingertip": [
+      "fingertips"
+    ],
+    "quadrant": [
+      "quadrants"
+    ],
+    "bemoan": [
+      "bemoaned"
+    ],
+    "covet": [
+      "coveted"
+    ],
+    "disintegrate": [
+      "disintegrated",
+      "disintegrates"
+    ],
+    "nib": [
+      "nibs"
+    ],
+    "pay attention": [
+      "pay close attention"
+    ],
+    "understudy": [
+      "understudied"
+    ],
+    "victimize": [
+      "victimized"
+    ],
+    "gladiator": [
+      "gladiators"
+    ],
+    "hurdle": [
+      "hurdled",
+      "hurdles"
+    ],
+    "javelin": [
+      "javelins"
+    ],
+    "arab": [
+      "arabs"
+    ],
+    "fondle": [
+      "fondled"
+    ],
+    "seals": [
+      "seal",
+      "sealed"
+    ],
+    "speckle": [
+      "speckled",
+      "speckles"
+    ],
+    "scamper": [
+      "scampered"
+    ],
+    "throw something away": [
+      "threw away",
+      "throw away",
+      "throw it away"
+    ],
+    "sled": [
+      "sledded",
+      "sledding"
+    ],
+    "accusation": [
+      "accusations"
+    ],
+    "buttock": [
+      "buttocks"
+    ],
+    "interventionist": [
+      "interventionists"
+    ],
+    "browser": [
+      "browsers"
+    ],
+    "backfire": [
+      "backfired",
+      "backfires"
+    ],
+    "labour": [
+      "laboured"
+    ],
+    "blast": [
+      "blasted",
+      "blasting"
+    ],
+    "natural habitat": [
+      "natural habitats"
+    ],
+    "minority": [
+      "minorities"
+    ],
+    "look for": [
+      "looked for",
+      "looking for"
+    ],
+    "echo": [
+      "echoed",
+      "echoes"
+    ],
+    "vcd": [
+      "vcds"
+    ],
+    "prick": [
+      "pricked"
+    ],
+    "seagull": [
+      "seagulls"
+    ],
+    "browse": [
+      "browsed"
+    ],
+    "forsake": [
+      "forsaken",
+      "forsook"
+    ],
+    "muddy": [
+      "muddied"
+    ],
+    "conclude": [
+      "concluded"
+    ],
+    "bewilder": [
+      "bewildered"
+    ],
+    "parallel": [
+      "parallels"
+    ],
+    "appliance": [
+      "appliances"
+    ],
+    "single room": [
+      "single rooms"
+    ],
+    "detect": [
+      "detected"
+    ],
+    "well": [
+      "welled"
+    ],
+    "book a table": [
+      "booked a table"
+    ],
+    "clone": [
+      "cloned",
+      "clones"
+    ],
+    "calculate": [
+      "calculated"
+    ],
+    "mexican": [
+      "mexicans"
+    ],
+    "ground floor": [
+      "ground-floor"
+    ],
+    "allege": [
+      "alleged",
+      "alleges"
+    ],
+    "stair": [
+      "stairs"
+    ],
+    "settle": [
+      "settled",
+      "settling"
+    ],
+    "be": [
+      "are",
+      "been",
+      "is",
+      "was",
+      "were"
+    ],
+    "stateroom": [
+      "staterooms"
+    ],
+    "feel sick": [
+      "felt sick"
+    ],
+    "purify": [
+      "purifies"
+    ],
+    "possession": [
+      "possessions"
+    ],
+    "unplug": [
+      "unplugged"
+    ],
+    "shortcoming": [
+      "shortcomings"
+    ],
+    "take notes": [
+      "took notes"
+    ],
+    "thank": [
+      "thanked",
+      "thanks"
+    ]
+  }
+}
