@@ -13,9 +13,9 @@
   Cache-Control: no-cache
 /sw.js
   Cache-Control: no-cache
-/EchoType.html
-  Content-Disposition: attachment; filename="EchoType.html"
-/EchoType
-  Content-Disposition: attachment; filename="EchoType.html"
+/VocaTape.html
+  Content-Disposition: attachment; filename="VocaTape.html"
+/VocaTape
+  Content-Disposition: attachment; filename="VocaTape.html"
 /clips/*
   Cache-Control: public, max-age=31536000, immutable

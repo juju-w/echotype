@@ -1,4 +1,4 @@
-# EchoType
+# VocaTape
 
 **[在线练习](https://echotype-practice.847459455.workers.dev/) · [数据来源、署名与许可](SOURCES.md) · [逐条录音署名](src/recordings.json) · [GitHub 构建](https://github.com/juju-w/echotype/actions)**
 
@@ -68,9 +68,17 @@ npx wrangler d1 execute echotype-progress --local --file=backend/schema.sql
 CHOKIDAR_USEPOLLING=1 CHOKIDAR_INTERVAL=5000 npm run preview -- --ip 127.0.0.1 --port 8787
 ```
 
-`npm run dev` 适合仅开发前端。构建生成网页目录 `dist/` 和离线文件 `offline/EchoType.html`，两者复用同一套程序。修改源码后重新构建即可刷新本机预览。
+`npm run dev` 适合仅开发前端。构建生成网页目录 `dist/` 和离线文件 `offline/VocaTape.html`，两者复用同一套程序。修改源码后重新构建即可刷新本机预览。
 
 ## 构建与发布
+
+### 自定义域名与进度
+
+VocaTape 沿用原来的 Worker、D1 数据库和同步码。域名在同一 Cloudflare 账户启用后，打开 `echotype-practice` 的 Settings → Domains & Routes → Add → Custom Domain，填入要使用的完整域名。Cloudflare 会创建 DNS 记录并签发证书。配置前检查该主机名是否正在使用，保留原有的 `workers.dev` 入口。[Cloudflare 自定义域名说明](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
+
+浏览器会为每个域名分别存储进度。首次切换前，在原站「练习设置」导出进度，在新站用「合并备份」导入。已开启同步的用户可以在新站使用原同步码。已下载的离线版也可通过进度备份迁移。本机重新构建时，如果已有 `offline/EchoType.html`，会一并更新这个文件，方便沿用原来的书签。
+
+### 自动发布
 
 [GitHub Actions](.github/workflows/ci.yml) 在推送 main 或发起 PR 时安装锁定的依赖、运行测试、构建、检查导出词表与 Worker 打包。main 构建提供保留 1 天的独立 HTML 构件，推送 v 开头的版本标签自动发布 GitHub Release。私有仓库的构件和发布文件需要仓库权限。
 

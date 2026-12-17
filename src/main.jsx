@@ -13,6 +13,7 @@ import {presenters,Scope,Sound,Feedback} from './Exercises.jsx'
 import {Clock,Modal,Account,Library,Settings,Notebook} from './Panels.jsx'
 import {Home} from './Home.jsx'
 import {homeProgress} from './home.js'
+import {productName} from '../package.json'
 import './style.css'
 
 const catalog=parseBooks(raw)
@@ -286,7 +287,7 @@ function Study({progress}){
       if(input.current===document.activeElement&&e.target.closest('.hints button,.sound button,.feedback button'))e.preventDefault()
     }}>
     <header>
-      <button className="brand" onClick={()=>switchPage('home')}><img src={window.ECHO_LOGO||'./wave.svg'} alt=""/>EchoType</button>
+      <button className="brand" onClick={()=>switchPage('home')}><img src={window.ECHO_LOGO||'./wave.svg'} alt=""/>{productName}</button>
       <nav>
         <button className={home?'active':''} onClick={()=>switchPage('home')}>首页</button>
         <button className={practising?'active':''} onClick={()=>practising?open('练习菜单'):choose()}>练习<ChevronDown/></button>

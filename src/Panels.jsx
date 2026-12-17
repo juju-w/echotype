@@ -9,7 +9,7 @@ import {decode,download,csv,sessionKey} from './core.js'
 import {tasks,advanceDelay} from './tasks.js'
 import {pad,seriesFor} from './catalog.js'
 import recordings from './recordings.json' with {type:'json'}
-import {version} from '../package.json'
+import {productName,version} from '../package.json'
 
 const duration=t=>pad(Math.floor(t/60))+':'+pad(t%60)
 const isFile=location.protocol==='file:'
@@ -134,7 +134,7 @@ export function Settings({prefs,update,progress,catalog,cached,after}){
     setPercent(0);tell('')
     try{
       const file=await offlineFile(setPercent,controller.signal)
-      download('EchoType.html',file,'text/html;charset=utf-8')
+      download(productName+'.html',file,'text/html;charset=utf-8')
       tell('离线文件已生成。请保存到本机，用浏览器打开。')
     }catch{
       if(!controller.signal.aborted)tell('下载中断或版本已更新。请联网刷新页面后重试。')
@@ -158,11 +158,11 @@ export function Settings({prefs,update,progress,catalog,cached,after}){
     <label className="row">键盘与提示音<input aria-label="键盘与提示音" type="range" min="0" max="1" step="0.1" value={prefs.volume} onChange={e=>update({volume:+e.target.value})}/></label>
     <p>词组用空格分词，Enter 提交或继续。按 Tab 重听，答后重听会在播放结束后重新计时。点击倒计时可暂停。</p>
     <h3>离线与备份</h3>
-    <p>EchoType v{version} · {isFile?'独立离线版':'网页版'}{!isFile&&import.meta.env.PROD&&<> · <a className="link" href="./latest">打开最新版</a></>}</p>
+    <p>{productName} v{version} · {isFile?'独立离线版':'网页版'}{!isFile&&import.meta.env.PROD&&<> · <a className="link" href="./latest">打开最新版</a></>}</p>
     <p>{isFile?'已内置全部词库与发音，可导出进度与网页版合并。':cached?'基础词库已缓存。扩展词库的发音按需缓存，完整离线练习请下载独立文件。':'联网可下载内置所有词库与发音的独立文件。'}</p>
     {!isFile&&import.meta.env.PROD&&<button className="link" disabled={percent!==null} onClick={prepareFile}><Download/>{percent===null?'下载完整离线版'+(size?'（约 '+size+' MiB）':''):'正在准备离线版 '+percent+'%'}</button>}
     <div className="actions">
-      <button onClick={()=>download('EchoType-进度.json',JSON.stringify({v:2,events:progress.events}),'application/json')}><Download/>导出进度</button>
+      <button onClick={()=>download(productName+'-进度.json',JSON.stringify({v:2,events:progress.events}),'application/json')}><Download/>导出进度</button>
       <button onClick={()=>input.current.click()}><Upload/>合并备份</button>
     </div>
     <input ref={input} type="file" hidden accept=".json" onChange={e=>restore(e.target.files[0])}/><p role="status">{notice}</p>
@@ -201,7 +201,7 @@ export function Notebook({marks,entries,play,review,toggle,back,mode,fromPractic
   const list=Array.from(marks.values()).filter(m=>m.active&&m.mode===mode).sort((a,b)=>b.at-a.at)
   return <main className="listPage">
     <div className="between"><h1>错词本 <small>{list.length}</small></h1><button className="link" onClick={back}>{fromPractice?'返回练习':'返回首页'}</button></div>
-    {!!list.length&&<div className="actions"><button onClick={()=>download('EchoType-错词.csv',csv(list,entries),'text/csv;charset=utf-8')}><Download/>导出</button>
+    {!!list.length&&<div className="actions"><button onClick={()=>download(productName+'-错词.csv',csv(list,entries),'text/csv;charset=utf-8')}><Download/>导出</button>
       <button className="primary" onClick={()=>review(list.map(m=>m.word),mode)}>练习错词</button></div>}
     {list.length===0&&<div className="empty"><Bookmark/><h2>还没有收录错词</h2><p>练习时答错的内容会自动出现在这里。</p><button className="primary" onClick={back}>{fromPractice?'继续练习':'去选词库'}</button></div>}
     {list.map(e=>{

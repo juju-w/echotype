@@ -1,5 +1,6 @@
 import {packSeparator} from '../src/offline.js'
 import fs from 'node:fs'
+import pkg from '../package.json' with {type:'json'}
 import {createHash} from 'node:crypto'
 import {parseBooks} from '../src/catalog.js'
 import recordings from '../src/recordings.json' with {type:'json'}
@@ -25,7 +26,7 @@ const end=');</script><script>'+script.replace(/<\/script/gi,'<\\/script')+'</sc
 fs.writeFileSync(root+'offline-start.txt',start)
 fs.writeFileSync(root+'offline-end.txt',end)
 fs.mkdirSync('offline',{recursive:true})
-const dest='offline/EchoType.html'
+const dest='offline/'+pkg.productName+'.html'
 fs.writeFileSync(dest,start)
 const parts=[]
 fs.mkdirSync(root+'clips',{recursive:true})
@@ -50,6 +51,10 @@ for(const [i,file] of packs.entries()){
   parts.push(digest)
 }
 fs.appendFileSync(dest,end)
+// A file URL can have its own storage. Keep existing local bookmarks usable
+// without producing a duplicate artifact on a clean CI checkout.
+const legacy='offline/EchoType.html'
+if(dest!==legacy&&fs.existsSync(legacy))fs.copyFileSync(dest,legacy,fs.constants.COPYFILE_FICLONE)
 const size=fs.statSync(dest).size
 fs.writeFileSync(root+'offline.json',JSON.stringify({start:sha(start),end:sha(end),parts,size}))
 const core=['index.html','manifest.webmanifest','wave.svg','cassette.webp','offline.json',...fs.readdirSync(root+'assets').map(x=>'assets/'+x)]
