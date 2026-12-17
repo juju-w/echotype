@@ -1,7 +1,6 @@
 import lexicon from './lexicon.json' with {type:'json'}
 import glosses from '../data/listening-glosses.json' with {type:'json'}
-import {trackSources,hasRecording} from './voices.js'
-import humanPublished from './human-published.json' with {type:'json'}
+import {trackSources} from './voices.js'
 import published from './published.json' with {type:'json'}
 
 export const pad = n => String(n).padStart(2,'0')
@@ -54,7 +53,20 @@ export function mixedOrder(book,entries,prior=published[book.id]||[]){
 }
 
 export function seriesFor(book,kind){
-  return kind==='human'?book.human:kind==='topic'?book.topics:book.mix
+  return kind==='topic'&&book.topics.length?book.topics:book.mix
+}
+
+// Derive the navigation from the actual titles. Group IDs and order stay intact.
+function topicIndex(book){
+  if(!book.topics.length)return null
+  const label=book.id==='listening'?'场景专项':book.id==='cet4'?'专项练习':'主题专项'
+  const sections=new Map()
+  for(const group of book.topics){
+    const name=group.name.replace(/ \d+$/,'')
+    if(!sections.has(name))sections.set(name,[])
+    sections.get(name).push(group)
+  }
+  return {label,sections:sections.size<book.topics.length?[...sections]:[]}
 }
 
 export function parseBooks(raw) {
@@ -107,12 +119,7 @@ export function parseBooks(raw) {
   }
   for(const b of books){
     b.ids=[...new Set(b.ids)]
-    const recorded=b.ids.filter(id=>hasRecording(entries[id]))
-    const prior=humanPublished[b.id]||[]
-    b.human=mixedOrder({id:b.id+'-human',ids:recorded},entries,prior).map((ids,i)=>{
-      const id=b.id+'/human/v1/'+i
-      return groups[id]={id,ids,name:'真人 '+pad(i+1)+' 组',n:i+1,book:b.id,kind:'human'}
-    })
+    b.topicIndex=topicIndex(b)
     b.mix=mixedOrder(b,entries).map((ids,i)=>{
       const id=b.id+'/mix/v1/'+i
       return groups[id]={id,ids,name:'第 '+pad(i+1)+' 组',n:i+1,book:b.id,kind:'mix'}

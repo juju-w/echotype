@@ -14,17 +14,15 @@ export function trackSources(en){
 export const isRecording=(word,accent)=>word.voice[accent]==='Wikimedia Commons'
 export const hasRecording=word=>isRecording(word,'gb')||isRecording(word,'us')
 
-// Fixed accents never cross over in regular practice. A recording-only group
-// can change accent, but cannot select any synthetic track, even on a retry.
+// Audio selection is independent of the book, group and exercise.
 const priority=['Word Atlas','Wikimedia Commons','Kokoro']
-export function voiceCandidates(word,preference='auto',humanOnly=false){
+export function voiceCandidates(word,preference='auto'){
   const accent=normalizeAccent(preference)
-  const both=accent==='us'?['us','gb']:['gb','us']
-  const options=humanOnly||accent==='auto'?both:[accent]
+  const options=accent==='auto'?['gb','us']:[accent]
   return options.map(accent=>({accent,human:isRecording(word,accent),source:word.voice[accent]}))
-    .filter(v=>priority.includes(v.source)&&(!humanOnly||v.human))
+    .filter(v=>priority.includes(v.source))
     .sort((a,b)=>priority.indexOf(a.source)-priority.indexOf(b.source))
 }
-export function pronunciation(word,preference,humanOnly=false){
-  return voiceCandidates(word,preference,humanOnly)[0]
+export function pronunciation(word,preference){
+  return voiceCandidates(word,preference)[0]
 }

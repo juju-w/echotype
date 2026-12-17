@@ -14,14 +14,13 @@ import {Clock,Modal,Account,Library,Settings,Notebook} from './Panels.jsx'
 import {Home} from './Home.jsx'
 import {homeProgress} from './home.js'
 import {productName} from '../package.json'
+import wordmark from './vocatape-wordmark.svg?inline'
 import './style.css'
 import './theme.css'
 
 const catalog=parseBooks(raw)
 const {groups,books,entries}=catalog
 const file=location.protocol==='file:'
-const normalPlan=makePlan(catalog,groups[catalog.first],'spell')
-const initial={plan:normalPlan,done:new Map()}
 const route=()=>location.hash==='#practice'?'practice':location.hash==='#notebook'?'notebook':'home'
 
 function ThemePicker({theme='system',update}){
@@ -79,6 +78,7 @@ function useViewport(){
 function Study({progress}){
   const {events,append,account,localError}=progress
   const view=useMemo(()=>project(events,catalog),[events])
+  const initial=useMemo(()=>({plan:makePlan(catalog,groups[view.first],'spell'),done:new Map()}),[view.first])
   const [selected,setSelected]=useState(view.current)
   const [pinned,pin]=useState(null)
   const autoAdvance=useRef(-Infinity)
@@ -113,8 +113,7 @@ function Study({progress}){
   const book=books.find(b=>b.id===group.book)
   const id=answer?.word||pinned?.id||order.find(k=>!done.has(k))
   const word=entries[id],index=order.indexOf(id)
-  const humanOnly=practising&&(review?review.humanOnly:group.kind==='human')
-  const currentVoice=word&&(player.actual?.word===word?player.actual.voice:pronunciation(word,prefs.accent,humanOnly))
+  const currentVoice=word&&(player.actual?.word===word?player.actual.voice:pronunciation(word,prefs.accent))
   const marked=!!view.marks.get(markKey(mode,id))?.active
   const wrong=order.filter(k=>done.has(k)&&!done.get(k).ok)
   const score=done.size-wrong.length
@@ -133,7 +132,7 @@ function Study({progress}){
       if(advancing||(!pinned&&!answer))pinPrompt(w.id)
       focus();start(true)
     }
-    player.play(w,voiceCandidates(w,p.accent,humanOnly),p.speed)
+    player.play(w,voiceCandidates(w,p.accent),p.speed)
   }
   function clear(){
     pin(null);setTyped('');setAnswer(null);setReplaying(false);lock.current=false;player.clear()
@@ -179,7 +178,7 @@ function Study({progress}){
     const g={id:'review',ids}
     const plan=makePlan(catalog,g,kind,crypto.randomUUID())
     loadPlan(plan)
-    setReview({plan,done:new Map(),humanOnly})
+    setReview({plan,done:new Map()})
   }
   function toggle(subject,skill){
     const previous=view.marks.get(markKey(skill,subject))
@@ -270,7 +269,7 @@ function Study({progress}){
     prepare(word,currentVoice.accent)
     const queue=order.slice(index+1,index+5).map(k=>entries[k])
     const upcoming=queue.shift()
-    if(upcoming)prepare(upcoming,pronunciation(upcoming,prefs.accent,humanOnly).accent)
+    if(upcoming)prepare(upcoming,pronunciation(upcoming,prefs.accent).accent)
     if(!file&&!navigator.connection?.saveData)for(const item of queue)fetchPair(item,'low')
   },[id,plan,panel,practising,prefs.accent])
   useEffect(()=>{
@@ -302,7 +301,10 @@ function Study({progress}){
       if(input.current===document.activeElement&&e.target.closest('.hints button,.sound button,.feedback button'))e.preventDefault()
     }}>
     <header>
-      <button className="brand" onClick={()=>switchPage('home')}><img src={window.ECHO_LOGO||'./wave.svg'} alt=""/>{productName}</button>
+      <button className="brand" aria-label={productName} onClick={()=>switchPage('home')}>
+        <img className="mark" src={window.ECHO_LOGO||'./wave.svg'} alt=""/>
+        <img className="wordmark" src={wordmark} alt=""/>
+      </button>
       <nav>
         <button className={home?'active':''} onClick={()=>switchPage('home')}>首页</button>
         <button className={practising?'active':''} onClick={()=>practising?open('练习菜单'):choose()}>练习<ChevronDown/></button>
@@ -316,7 +318,7 @@ function Study({progress}){
     </header>
     {localError&&<div role="alert" className="warning">{localError}</div>}
     {view.incompatible.length>0&&<div className="warning">部分记录来自其他版本，暂未显示，原记录已保留。</div>}
-    {home?<Home progress={overview} {...{prefs,update,choose}} start={g=>go(g,overview.mode)}/>:
+    {home?<Home key={overview.book.id} progress={overview} {...{prefs,update,choose}} start={g=>go(g,overview.mode)}/>:
       notebook?<Notebook marks={view.marks} entries={entries} play={play} review={reviewWords} toggle={toggle} mode={mode}
         fromPractice={history.state?.from==='practice'} back={()=>switchPage(history.state?.from==='practice'?'practice':'home')}/>:
       !word?<main className="summary listPage">
@@ -341,7 +343,7 @@ function Study({progress}){
       </main>:<>
         <main className="stage">
           <Scope {...{group,book,index,open,review}} total={order.length}/>
-          <Sound {...{word,prefs,humanOnly,currentVoice,status:player.status}} play={()=>play()} change={p=>{update(p);play(word,{...prefs,...p})}}/>
+          <Sound {...{prefs,currentVoice,status:player.status}} play={()=>play()} change={p=>{update(p);play(word,{...prefs,...p})}}/>
           <Presenter {...{word,typed,answer,input,keydown}} change={type}/>
           <Feedback {...{answer,word,marked,next}} prefs={{...prefs,accent:currentVoice.accent}} play={()=>play()} toggle={()=>toggle(id,mode)}
             hold={!!(hidden||panel||(playing&&replaying))} submit={(_,kind)=>finish(typed,kind)}/>

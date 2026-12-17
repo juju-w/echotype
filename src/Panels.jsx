@@ -81,7 +81,7 @@ function Account({progress,close,after}){
 
 export function Library({book,catalog,mode,view,group,go,startBook,initialKind}){
   const [id,select]=useState(startBook?book.id:null)
-  const [kind,filter]=useState(initialKind||(startBook?group.kind:'mix'))
+  const [selectedKind,filter]=useState(initialKind||(startBook?group.kind:'mix'))
   const [query,setQuery]=useState('')
   const [shelf,showShelf]=useState(()=>categoryFor(book))
   const chosen=catalog.books.find(b=>b.id===id)
@@ -89,28 +89,35 @@ export function Library({book,catalog,mode,view,group,go,startBook,initialKind})
     <Shelves books={catalog.books} active={shelf} select={showShelf}>{b=><button className="row" key={b.id} onClick={()=>{select(b.id);filter('mix')}}>
       <BookOpen/><div className="col"><strong>{b.name}</strong><small>{b.mix.length} 组 · {b.ids.length} 词条</small></div><ChevronRight/></button>}</Shelves>
   </div>
-  const tabs=[['mix','分层随机']]
-  if(chosen.topics.length)tabs.push(['topic',chosen.id==='cet4'?'核心专项':'场景专项'])
-  if(chosen.human.length)tabs.push(['human','真人专练'])
+  const topics=chosen.topicIndex
+  const kind=selectedKind==='topic'&&topics?'topic':'mix'
+  const sections=kind==='topic'?topics.sections:[]
   const series=seriesFor(chosen,kind)
   const search=query.trim().toLowerCase()
   const matching=!search?series:series.filter(g=>{
     if(/^\d+$/.test(search))return Number(search)===g.n
     return g.name.includes(search)||g.ids.some(key=>catalog.entries[key].en.toLowerCase().includes(search))
   })
+  function row(g){
+    const s=view.sessions.get(sessionKey(mode,g.id))
+    const n=s?.done.size||0,total=s?.plan.order.length||g.ids.length
+    return <button className={'row '+(group.id===g.id?'chosen':'')} key={g.id} onClick={()=>go(g,mode,n===total)}>
+      <strong className="col">{g.name}</strong><small>{n===total?'已完成 · 重练':n+' / '+total}</small><ChevronRight/></button>
+  }
   return <>
     <button className="link" onClick={()=>{setQuery('');select(null)}}><ArrowLeft/>{chosen.name}</button>
-    {tabs.length>1&&<div className="switch full">{tabs.map(([id,name])=>
+    {topics&&<div className="switch full">{[['mix','分层随机'],['topic',topics.label]].map(([id,name])=>
       <button key={id} aria-pressed={kind===id} onClick={()=>{setQuery('');filter(id)}}>{name}</button>)}</div>}
-    <p>{tasks[mode].name} · {kind==='mix'?'按难度均衡分配，固定每组词条':kind==='human'?`只听真人录音，英美混合，共 ${series.flatMap(g=>g.ids).length} 个词条`:'按主题强化，进度单独记录'}</p>
-    {series.length>30&&<input className="filter-words" type="search" aria-label="查找分组" placeholder="输入组号、单词或场景" value={query} onChange={e=>setQuery(e.target.value)}/>}
+    <p>{kind==='mix'?`${chosen.ids.length} 词条 · ${series.length} 组，按难度均衡分配`:
+      (sections.length?sections.length+' 个主题 · ':'')+series.length+' 组，专项进度单独记录'}</p>
+    {series.length>30&&<input className="filter-words" type="search" aria-label="查找分组"
+      placeholder={kind==='mix'?'输入组号或单词':sections.length?'输入主题或单词':'输入场景或单词'} value={query} onChange={e=>setQuery(e.target.value)}/>}
     {matching.length===0&&<p role="status">没有匹配的分组</p>}
-    <div className="rows">{matching.map(g=>{
-      const s=view.sessions.get(sessionKey(mode,g.id))
-      const n=s?.done.size||0,total=s?.plan.order.length||g.ids.length
-      return <button className={'row '+(group.id===g.id?'chosen':'')} key={g.id} onClick={()=>go(g,mode,n===total)}>
-        <strong className="col">{g.name}</strong><small>{n===total?'已完成 · 重练':n+' / '+total}</small><ChevronRight/></button>
-    })}</div>
+    <div className="rows">{!search&&sections.length?sections.map(([name,items])=>
+      <details key={name} className="topic-section" open={items.some(g=>g.id===group.id)}>
+        <summary className="row"><strong className="col">{name}</strong><small>{items.length} 组</small><ChevronRight/></summary>
+        {items.map(row)}
+      </details>):matching.map(row)}</div>
   </>
 }
 

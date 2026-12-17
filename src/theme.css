@@ -10,6 +10,7 @@
 }
 @media(max-width:408px){
   .app.home header .brand{font-size:0}
+  .app.home header .brand .mark{width:33px}
 }
 @media(max-width:345px){
   .app header nav{gap:1.2vw}
@@ -37,6 +38,7 @@
 [data-theme=dark] .actions button.primary{background:var(--ink);border-color:transparent;color:#261e18}
 [data-theme=dark] :is(.home-actions .start,.email-login .actions .primary,.summary .actions .primary){background:var(--accent);color:#28180f}
 [data-theme=dark] .cassette{filter:brightness(.82)}
+[data-theme=dark] .brand .wordmark{filter:invert(1) brightness(1.09)}
 [data-theme=dark] kbd{border-color:#625f5b}
 [data-theme=dark] .cell:not(.wrong,.right,.missing,.current,.space){border-color:#77746f}
 [data-theme=dark] .cell:is(.wrong,.missing){background:#472b27;animation-name:dark-error}

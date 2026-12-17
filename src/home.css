@@ -71,8 +71,9 @@
  .app header{grid-template-columns:auto 1fr auto}
  .app header nav{justify-content:center}
  .app header .brand{font-size:0}
- .app header .brand img{width:33px;height:33px}
+ .app header .brand .mark{width:33px}
  .app.home header .brand{font-size:clamp(14px,4vw,17px)}
+ .app.home header .brand .mark{width:max(1.4em,25px)}
 }
 @media(max-width:360px){
  .app.home header .brand{font-size:0}

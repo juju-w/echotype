@@ -6,7 +6,7 @@ import {markKey,sessionKey} from './core.js'
 export function homeProgress(catalog,view){
   const last=view.sessions.get(view.current)
   const mode=last?.plan.mode||'spell'
-  const current=catalog.groups[last?.plan.group||catalog.first]
+  const current=catalog.groups[last?.plan.group||view.first||catalog.first]
   const book=catalog.books.find(b=>b.id===current.book)
   const series=seriesFor(book,current.kind)
   const state=g=>{

@@ -53,15 +53,26 @@ export function decode(raw,catalog){
 
 export function project(events,catalog){
   const sessions=new Map(),marks=new Map(),skill=new Map(),incompatible=[]
-  const activeBooks=new Set(catalog.books.map(b=>b.id))
+  const activeBooks=new Map(catalog.books.map(b=>[b.id,b]))
+  const recent=new Map()
   const sorted=[...events].sort((a,b)=>a.at-b.at||a.id.localeCompare(b.id))
-  let current
+  let current,first=catalog.first
   for(const e of sorted){
     if(!Object.hasOwn(tasks,e.mode)||e.version>tasks[e.mode].version){incompatible.push(e);continue}
     if(e.type==='start'){
-      if(!Object.hasOwn(catalog.groups,e.group)||!e.order.every(id=>Object.hasOwn(catalog.entries,id))){incompatible.push(e);continue}
+      const group=Object.hasOwn(catalog.groups,e.group)?catalog.groups[e.group]:null
+      // Older clients saved the full order with each recording-only session.
+      // Keep its attempts and marks, but only resume content-based groups.
+      const archived=!group&&/^([^/]+)\/human\/v1\/\d+$/.exec(e.group)
+      const bookId=group?.book||archived?.[1]
+      if((!group&&!catalog.allBooks.some(b=>b.id===bookId))||!e.order.every(id=>Object.hasOwn(catalog.entries,id))){incompatible.push(e);continue}
       const key=sessionKey(e.mode,e.group)
-      if(activeBooks.has(catalog.groups[e.group].book))current=key
+      const book=activeBooks.get(bookId)
+      if(book){
+        if(group)recent.set(bookId,key)
+        current=recent.get(bookId)
+        first=book.mix[0].id
+      }
       sessions.set(key,{plan:e,done:new Map()})
     }
   }
@@ -75,7 +86,7 @@ export function project(events,catalog){
     skill.set(key,{tried:history.tried+1,correct:history.correct+Number(e.ok),last:e})
     if(!e.ok&&!e.legacy)marks.set(key,{...e,active:true})
   }
-  return {sessions,current,marks,skill,incompatible}
+  return {sessions,current,first,marks,skill,incompatible}
 }
 
 export function csv(events,entries){

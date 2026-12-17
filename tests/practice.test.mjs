@@ -1,12 +1,13 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {parseBooks,stratify,mixedOrder} from '../src/catalog.js'
+import {parseBooks,stratify,mixedOrder,seriesFor} from '../src/catalog.js'
 import {createHash} from 'node:crypto'
 import recordings from '../src/recordings.json' with {type:'json'}
 import atlas from '../src/voices.json' with {type:'json'}
 import {accents,normalizeAccent,pronunciation,hasRecording,voiceCandidates} from '../src/voices.js'
 import published from '../src/published.json' with {type:'json'}
+import archived from '../src/human-published.json' with {type:'json'}
 import {makePlan,tasks,difference,feedbackSeconds} from '../src/tasks.js'
 import {project,decode,event,union,markKey,csv} from '../src/core.js'
 
@@ -56,7 +57,7 @@ test('every entry has two local recordings, a sense and both transcriptions',()=
   const bySpelling=new Map(Object.values(c.entries).map(w=>[w.en,w]))
   for(const word of Object.keys(recordings)){
     const item=bySpelling.get(word)
-    assert.ok(pronunciation(item,'auto',true).human)
+    assert.ok(hasRecording(item))
   }
 })
 test('accent options keep fixed accents and migrate old source choices to the default',()=>{
@@ -67,45 +68,65 @@ test('accent options keep fixed accents and migrate old source choices to the de
     assert.equal(pronunciation(c.entries.department,value).source,'Word Atlas')
   }
 })
-test('only play real takes in recording groups without mislabelling the accent',()=>{
+test('play recordings in ordinary practice when available for the chosen accent',()=>{
   const d=c.entries.department
-  assert.deepEqual(pronunciation(d,'auto',true),{accent:'us',human:true,source:'Wikimedia Commons'})
+  assert.deepEqual(pronunciation(d,'us'),{accent:'us',human:true,source:'Wikimedia Commons'})
   assert.equal(pronunciation(d,'auto').source,'Word Atlas')
   assert.equal(pronunciation(c.entries.wednesday,'auto').accent,'gb')
   const example={voice:{gb:'Kokoro',us:'Wikimedia Commons'}}
   assert.equal(pronunciation(example,'gb').human,false)
-  assert.equal(pronunciation(example,'gb',true).accent,'us')
+  assert.equal(pronunciation(example,'auto').accent,'us')
   assert.equal(pronunciation({voice:{us:'Kokoro',gb:'Kokoro'}},'auto').accent,'gb')
-  for(const phrase of ['credit-card','carbon-dioxide','post-office'])assert.ok(pronunciation(c.entries[phrase],'auto',true).human)
+  for(const phrase of ['credit-card','carbon-dioxide','post-office'])assert.ok(hasRecording(c.entries[phrase]))
 })
 test('default to Atlas, then real recordings, then local synthesis',()=>{
   const mock={voice:{gb:'Kokoro',us:'Word Atlas'}}
   assert.deepEqual(voiceCandidates(mock,'auto').map(v=>v.source),['Word Atlas','Kokoro'])
-  assert.deepEqual(voiceCandidates(mock,'auto',true),[])
   assert.deepEqual(voiceCandidates(mock,'gb').map(v=>v.source),['Kokoro'])
   for(const w of Object.values(c.entries)){
     const picks=voiceCandidates(w,'auto')
     assert.equal(picks.length,2)
     if(Object.values(w.voice).includes('Word Atlas'))assert.equal(picks[0].source,'Word Atlas')
-    assert.equal(!!pronunciation(w,'auto',true),hasRecording(w))
+    assert.equal(picks.some(v=>v.human),hasRecording(w))
     if(picks[0].source==='Kokoro')assert.ok(picks.every(p=>p.source==='Kokoro'))
-    assert.ok(voiceCandidates(w,'auto',true).every(x=>x.human))
   }
 })
-test('recorded groups use the original subjects and resume separately',()=>{
+test('offer only content-based series, with named sections where the book provides them',()=>{
+  assert.deepEqual(c.books.filter(b=>b.topicIndex).map(b=>[b.id,b.topicIndex.label,b.topics.length]),[
+    ['listening','场景专项',100],['cet4','专项练习',4],['atlas','主题专项',376]
+  ])
   for(const b of c.books){
-    const recordings=b.ids.filter(id=>hasRecording(c.entries[id]))
-    assert.deepEqual(b.human.flatMap(g=>g.ids).sort(),recordings.sort())
-    for(const g of b.human){
-      assert.ok(g.ids.length<=20)
-      for(const id of g.ids)for(const a of ['auto','gb','us'])assert.ok(pronunciation(c.entries[id],a,true).human)
-    }
+    assert.equal(seriesFor(b,'human'),b.mix)
+    assert.equal(seriesFor(b,'topic'),b.topics.length?b.topics:b.mix)
+    assert.equal(b.human,undefined)
   }
-  const group=c.books[0].human[0]
-  const plan=makePlan(c,group,'spell')
-  const v=project([event('start',plan)],c)
-  assert.equal(homeProgress(c,v).group.id,group.id)
-  assert.equal(v.sessions.size,1)
+  const atlas=c.books.find(b=>b.id==='atlas')
+  assert.equal(atlas.topicIndex.sections.length,19)
+  assert.deepEqual(atlas.topicIndex.sections.flatMap(([,groups])=>groups),atlas.topics)
+  assert.equal(c.books.find(b=>b.id==='pet').mix.length,128)
+  assert.ok(Object.values(c.groups).every(group=>group.kind==='mix'||group.kind==='topic'))
+})
+test('old recording-only backups retain attempts and mistakes without hijacking real groups',()=>{
+  const pet=c.books.find(b=>b.id==='pet')
+  const old={id:'pet/human/v1/0',ids:archived.pet[0]}
+  const plan=makePlan(c,old,'spell','old')
+  const word=plan.order[0]
+  const start={...event('start',plan),at:3}
+  const answer={...event('answer',{group:old.id,mode:'spell',run:plan.run,word,ok:false,response:'z',kind:'submitted'}),at:4}
+  const events=decode({v:2,events:[answer,start]},c)
+  const view=project(events,c)
+  assert.equal(view.incompatible.length,0)
+  assert.equal(view.skill.get(markKey('spell',word)).tried,1)
+  assert.equal(view.marks.get(markKey('spell',word)).active,true)
+  const progress=homeProgress(c,view)
+  assert.equal(progress.group.id,pet.mix[0].id)
+  assert.equal(progress.books.find(b=>b.id==='pet').practised,1)
+  assert.equal(progress.count,0)
+  const prev={...event('start',makePlan(c,pet.mix[4],'spell','normal')),at:1}
+  const other={...event('start',makePlan(c,g,'spell','other')),at:2}
+  assert.equal(homeProgress(c,project([...events,prev,other],c)).group.id,pet.mix[4].id)
+  assert.equal(homeProgress(c,project([...events,prev,{...other,at:5}],c)).group.id,g.id)
+  assert.equal(project([{...start,group:'unknown/human/v1/0'}],c).incompatible.length,1)
 })
 test('reproducible mixed groups without replacement or reliance on input order',()=>{
   for(const b of c.books){
@@ -149,8 +170,8 @@ test('listening expansion preserves published sessions and adds reviewed senses'
   const book=c.books[0]
   const hash=items=>createHash('sha256').update(JSON.stringify(items.map(g=>g.ids))).digest('hex')
   assert.equal(hash(book.mix.slice(0,30)),'b37885e8e401156d7dfbda4611dd2fc21283d06695c44e872c86e09a57b0c7d5')
-  assert.equal(hash(book.human.slice(0,11)),'e992f75dd4914008c4a05661c26e5115dd946f4f90406fdcc2798c66c023f105')
-  assert.equal(book.human.flatMap(g=>g.ids).length,854)
+  assert.equal(hash(archived.listening.slice(0,11).map(ids=>({ids}))),'e992f75dd4914008c4a05661c26e5115dd946f4f90406fdcc2798c66c023f105')
+  assert.equal(book.ids.filter(id=>hasRecording(c.entries[id])).length,854)
   const added=book.topics.slice(30).flatMap(g=>g.ids)
   assert.equal(new Set(added).size,1400)
   assert.deepEqual(added.sort(),book.mix.slice(30).flatMap(g=>g.ids).sort())
@@ -191,9 +212,8 @@ test('all books keep stable ids, support typing and have specific source records
   const read=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'))
   const source=Object.values(read('data/lexical-sources.json')).flat().sort()
   assert.deepEqual(source,Object.values(c.entries).map(w=>w.en.toLowerCase()).sort())
-  const real=read('src/human-published.json')
   for(const b of c.books){
-    assert.deepEqual(b.human.map(g=>g.ids),real[b.id])
+    assert.ok(archived[b.id].flat().every(id=>c.entries[id]))
     for(const g of b.mix){
       const first=event('start',makePlan(c,g,'spell'))
       assert.deepEqual(decode({v:2,events:[first]},c),[first])
