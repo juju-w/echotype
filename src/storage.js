@@ -139,13 +139,13 @@ export function useProgress(catalog){
     if(active.current)await auth('logout',{})
     change(null,await load(guest,catalog))
   }
-  async function sync(){
+  async function sync({poll=false}={}){
     const current=client.current
     if(!current||busy.current||expired)return
     if(navigator.onLine===false){setStatus('等待同步');return}
     busy.current=true;setStatus('同步中')
     try{
-      await current.flush()
+      await current.flush({poll})
       if(client.current!==current)return
       setStatus(current.dirty?'等待同步':'已同步')
       if(current.dirty)setTimeout(()=>{if(client.current===current&&current.dirty)sync()},600)
@@ -169,7 +169,7 @@ export function useProgress(catalog){
     if(!account||!ready||expired)return
     const visible=()=>{if(!document.hidden)sync()}
     const timer=setTimeout(visible,0)
-    const interval=setInterval(visible,30000)
+    const interval=setInterval(()=>{if(!document.hidden)sync({poll:true})},30000)
     window.addEventListener('online',visible)
     document.addEventListener('visibilitychange',visible)
     return ()=>{

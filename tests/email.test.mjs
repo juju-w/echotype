@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {DatabaseSync} from 'node:sqlite'
 import app from '../backend/worker.js'
+import {emailSession} from '../backend/email.js'
 import {createSync} from '../src/sync.js'
 
 const base='https://study.example'
@@ -50,7 +51,7 @@ function setup(t){
     const res=await verify(await send())
     assert.equal(res.status,200)
     const cookie=res.headers.get('set-cookie')
-    assert.match(cookie,/Max-Age=2592000;/)
+    assert.match(cookie,/Max-Age=7776000;/)
     assert.match(cookie,/^__Host-echo_session=.+HttpOnly; SameSite=Strict; Secure$/)
     const data=await res.json()
     assert.equal(data.access_token,undefined)
@@ -82,7 +83,7 @@ test('a verified second device recovers the same vault, with independent revocab
   const {request,env,send,verify,login,age}=setup(t)
   const a=await login()
   const remaining=env.DB.db.prepare('SELECT expires-unixepoch() AS seconds FROM email_sessions').get()
-  assert.ok(remaining.seconds<=2592000&&remaining.seconds>=2591995)
+  assert.ok(remaining.seconds<=7776000&&remaining.seconds>=7775995)
   age(61)
   const b=await login()
   assert.deepEqual(a.data,b.data)
@@ -107,6 +108,75 @@ test('a verified second device recovers the same vault, with independent revocab
   assert.equal((await request('changes',b.headers)).status,401)
   env.EMAIL_VAULT_SECRET='cc'.repeat(32)
   assert.equal((await verify(await send())).status,503)
+})
+
+test('an existing 30-day session rolls forward 90 days on each active sync, never after expiry',async t=>{
+  const {env,request,login,outbox}=setup(t)
+  const day=86400
+  let stamp=1800000000
+  t.mock.method(Date,'now',()=>stamp*1000)
+  const {headers}=await login()
+  const db=env.DB.db
+  const expires=()=>db.prepare('SELECT expires FROM email_sessions').get().expires
+  assert.equal(expires(),stamp+90*day)
+  db.prepare('UPDATE email_sessions SET expires=?').run(stamp+30*day)
+  function renewed(res){
+    assert.equal(res.status,200)
+    const cookie=res.headers.get('set-cookie')
+    assert.equal(cookie.split(';')[0],headers.Cookie)
+    assert.match(cookie,/; Path=\/; Max-Age=7776000; HttpOnly; SameSite=Strict; Secure$/)
+    assert.equal(expires(),stamp+90*day)
+  }
+  stamp+=29*day
+  renewed(await request('changes?v=2&after=0',headers))
+  stamp+=89*day
+  renewed(await request('changes?v=2&after=0',headers,[{id:'1'.repeat(64),payload:'A'.repeat(80)}],'PUT'))
+  stamp+=89*day
+  renewed(await request('changes?v=2&after=1',headers))
+  assert.equal(outbox.length,1)
+  stamp+=90*day
+  const stale=await request('changes?v=2&after=1',headers)
+  assert.equal(stale.status,401)
+  assert.equal(stale.headers.has('set-cookie'),false)
+  assert.equal(expires(),stamp)
+})
+
+test('renewal is device-bound and cannot outlive a logout or an expiry during a request',async t=>{
+  const {env,request,login,age}=setup(t)
+  let stamp=1800000000
+  t.mock.method(Date,'now',()=>stamp*1000)
+  const a=await login()
+  age(61)
+  const b=await login()
+  const sessions=()=>env.DB.db.prepare('SELECT expires FROM email_sessions ORDER BY expires').all().map(r=>r.expires)
+  const old=stamp+7776000
+  stamp+=86400
+  for(const res of [
+    await request('changes?after=-1',a.headers),
+    await request('changes',a.headers,[],'PUT'),
+    await request('changes',{...a.headers,Authorization:'Session '+'f'.repeat(64)}),
+    await request('changes',{...a.headers,Origin:'https://other.example'})
+  ]){
+    assert.equal(res.ok,false)
+    assert.equal(res.headers.has('set-cookie'),false)
+  }
+  assert.deepEqual(sessions(),[old,old])
+  const session=user=>{
+    const url=new URL(base+'/api/changes')
+    return emailSession(new Request(url,{headers:user.headers}),env,url,user.data.account)
+  }
+  const delayed=await session(a)
+  assert.equal((await request('progress',a.headers)).status,200)
+  assert.deepEqual(sessions(),[old,stamp+7776000])
+  const logout=await request('auth/logout',a.headers,{})
+  assert.match(logout.headers.get('set-cookie'),/Max-Age=0;/)
+  stamp++
+  assert.equal((await delayed.renew(Response.json({}))).headers.has('set-cookie'),false)
+  assert.deepEqual(sessions(),[old])
+  const late=await session(b)
+  stamp=old
+  assert.equal((await late.renew(Response.json({}))).headers.has('set-cookie'),false)
+  assert.deepEqual(sessions(),[old])
 })
 
 test('D1 rate limits resends, expires stale codes and atomically consumes a matching code',async t=>{
@@ -179,6 +249,23 @@ async function syncFixture(t){
   }
   return {db:env.DB.db,device,calls,first,second,useSecond:()=>{cookie=second.headers.Cookie}}
 }
+
+test('idle checks do not slide the session but an active refresh does, with no extra network call',async t=>{
+  let stamp=1800000000
+  t.mock.method(Date,'now',()=>stamp*1000)
+  const {db,device,calls}=await syncFixture(t)
+  const expires=()=>db.prepare('SELECT max(expires) AS latest FROM email_sessions').get().latest
+  const client=device().resume()
+  const initial=expires()
+  stamp+=30
+  await client.flush({poll:true})
+  assert.equal(expires(),initial)
+  assert.match(calls[0].path,/poll=1/)
+  stamp+=30
+  await client.flush()
+  assert.equal(expires(),initial+60)
+  assert.equal(calls.length,2)
+})
 
 test('encrypted checkpoints bootstrap a second device and reload requests only its delta',async t=>{
   const {device,calls,db,useSecond,first}=await syncFixture(t)

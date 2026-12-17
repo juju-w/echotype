@@ -92,10 +92,10 @@ export function createSync({code,account},{cursor=0,confirmed=[],snapshotCount=0
     snapshotCount=remote.size
     await commit([],{cursor,count:remote.size,snapshotCount})
   }
-  async function exchange(body){
+  async function exchange(body,poll=false){
     let allowSnapshot=!cursor&&!body&&!!globalThis.DecompressionStream
     for(;;){
-      const page=await request('changes?v=2&after='+cursor+(allowSnapshot?'&snapshot=1':''),body)
+      const page=await request('changes?v=2&after='+cursor+(allowSnapshot?'&snapshot=1':'')+(poll?'&poll=1':''),body)
       body=undefined
       if(allowSnapshot&&page.snapshot){
         allowSnapshot=false
@@ -122,8 +122,8 @@ export function createSync({code,account},{cursor=0,confirmed=[],snapshotCount=0
       if(!(page.more??(results.length===50)))return
     }
   }
-  async function flush(){
-    if(!cursor||!pending.size)await exchange()
+  async function flush({poll=false}={}){
+    if(!cursor||!pending.size)await exchange(undefined,poll)
     // Keep edits made while this batch is in flight for the next flush.
     const outgoing=[...pending.values()]
     for(let i=0;i<outgoing.length;){

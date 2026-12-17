@@ -1,4 +1,4 @@
-import {emailAuth,sessionOwner} from './email.js'
+import {emailAuth,emailSession} from './email.js'
 const headers={
   'Cache-Control':'private, no-store',
   'X-Content-Type-Options':'nosniff',
@@ -60,14 +60,17 @@ export default {
     if(!['/api/changes','/api/progress','/api/snapshot'].includes(url.pathname))return env.ASSETS.fetch(req)
     const token=req.headers.get('Authorization')||''
     if(!/^Session [0-9a-f]{64}$/.test(token))return reply(401)
-    const owner=await sessionOwner(req,env,url,token.slice(8))
-    if(!owner)return reply(401)
+    const session=await emailSession(req,env,url,token.slice(8))
+    if(!session)return reply(401)
     // Installed versions through 1.2.2 expect an empty email vault before
     // reading the same event log. They cannot decode compressed snapshots.
-    if(url.pathname==='/api/progress')return req.method==='GET'?reply(200,{payload:'',revision:1}):reply(405)
+    if(url.pathname==='/api/progress')return req.method==='GET'?session.renew(reply(200,{payload:'',revision:1})):reply(405)
     const after=Number(url.searchParams.get('after')||0)
     if(!Number.isSafeInteger(after)||after<0)return reply(400)
-    if(url.pathname==='/api/snapshot')return snapshot(req,env.DB,owner,after)
-    return changes(req,url,env.DB,owner,after)
+    if(url.pathname==='/api/snapshot')return snapshot(req,env.DB,session.owner,after)
+    const result=await changes(req,url,env.DB,session.owner,after)
+    // A page left open polls every 30 seconds, even when nobody is practising.
+    if(req.method==='GET'&&url.searchParams.get('poll')==='1')return result
+    return session.renew(result)
   }
 }

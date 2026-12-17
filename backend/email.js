@@ -2,7 +2,7 @@
 const encode=new TextEncoder()
 const hex=buf=>Array.from(new Uint8Array(buf),x=>x.toString(16).padStart(2,'0')).join('')
 const sha=async s=>hex(await crypto.subtle.digest('SHA-256',encode.encode(s)))
-const lifetime=30*24*3600
+const lifetime=90*24*3600
 const now=()=>Math.floor(Date.now()/1000)
 const configured=env=>!!(env.RESEND_API_KEY&&mailbox(env.EMAIL_FROM)&&
   /^[a-f0-9]{64}$/i.test(env.EMAIL_VAULT_SECRET||'')&&env.AUTH_LIMIT&&env.MAIL_LIMIT)
@@ -25,14 +25,30 @@ const response=(status,json={},cookie)=>Response.json(json,{status,headers:{
   ...(cookie?{'Set-Cookie':cookie}:{})
 }})
 
-export async function sessionOwner(req,env,url,account){
+export async function emailSession(req,env,url,account){
   if(!configured(env)||!sameSite(req,url))return null
   const id=sessionId(req,url)
   if(!id)return null
   // A different tab may have signed into another account since this page loaded.
-  const row=await env.DB.prepare('SELECT owner FROM email_sessions WHERE sid=? AND owner=? AND expires>?')
-    .bind(await sha(id),'email:'+account,now()).first()
-  return row?.owner
+  const sid=await sha(id)
+  const row=await env.DB.prepare('SELECT owner,expires FROM email_sessions WHERE sid=? AND owner=? AND expires>?')
+    .bind(sid,'email:'+account,now()).first()
+  if(!row)return null
+  return {
+    owner:row.owner,
+    async renew(res){
+      const stamp=now(),expires=stamp+lifetime
+      if(!res.ok||row.expires>=expires)return res
+      // Recheck after the sync. An in-flight request must never recreate a
+      // logged-out session, revive an expired one or shorten a later renewal.
+      const updated=await env.DB.prepare(`
+        UPDATE email_sessions SET expires=?
+        WHERE sid=? AND owner=? AND expires>? AND expires<? RETURNING expires`)
+        .bind(expires,sid,row.owner,stamp,expires).first()
+      if(updated)res.headers.set('Set-Cookie',sessionCookie(url,id))
+      return res
+    }
+  }
 }
 
 async function issueSession(req,env,url,email){
