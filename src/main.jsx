@@ -132,7 +132,7 @@ function Study({progress}){
       if(advancing||(!pinned&&!answer))pinPrompt(w.id)
       focus();start(true)
     }
-    player.play(w,voiceCandidates(w,p.accent),p.speed)
+    player.play(w,voiceCandidates(w,p.accent),p.speed,advancing)
   }
   function clear(){
     pin(null);setTyped('');setAnswer(null);setReplaying(false);lock.current=false;player.clear()

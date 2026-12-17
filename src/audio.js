@@ -37,20 +37,27 @@ export function fetchPair(word,priority='auto'){
   return pairs.get(key)
 }
 let ctx
-export function unlock(){
-  output.activate()
+function unlockContext(){
   try{
     if(!ctx||ctx.state==='closed')ctx=new AudioContext()
     if(ctx.state!=='running')ctx.resume().catch(()=>{})
   }catch{}
 }
+export function unlock(){
+  // Keep the iPhone word player independent of the Web Audio effects mixer.
+  // Create the mixer only when there is an actual sound effect to play.
+  if(output.mobile)output.activate()
+  else unlockContext()
+}
 export function releaseAudio(){
-  if(output.mobile&&ctx?.state==='running')ctx.suspend().catch(()=>{})
-  output.release()
+  if(!output.mobile||!ctx)return
+  const old=ctx
+  ctx=null
+  if(old.state!=='closed')old.close().catch(()=>{})
 }
 export function cue(kind,level,quiet){
   if(!level)return
-  unlock()
+  unlockContext()
   if(!ctx||ctx.state!=='running')return
   const [hz,end,length,gain]={
     key:[870,360,.025,.042],bad:[190,120,.082,.08],delete:[600,290,.028,.032],
@@ -96,7 +103,7 @@ export function usePlayer(){
   const state=useRef({sequence:0})
   const reward=(volume,streak)=>{
     if(!volume)return
-    unlock()
+    unlockContext()
     if(!ctx||ctx.state!=='running')return
     const quiet=status==='playing'||status==='loading'
     state.current.fadeReward=playReward(ctx,volume*(quiet?.4:1),streak)
@@ -112,8 +119,20 @@ export function usePlayer(){
       s.media.pause()
     }
   }
-  useEffect(()=>stop,[])
-  const play=async(word,candidates,speed)=>{
+  useEffect(()=>{
+    if(!output.mobile)return stop
+    // Never restore "auto" on backgrounding, or auto-play on return.
+    const visible=()=>{if(!document.hidden)output.reconnect()}
+    const restored=e=>{if(e.persisted)visible()}
+    document.addEventListener('visibilitychange',visible)
+    window.addEventListener('pageshow',restored)
+    return ()=>{
+      document.removeEventListener('visibilitychange',visible)
+      window.removeEventListener('pageshow',restored)
+      stop()
+    }
+  },[])
+  const play=async(word,candidates,speed,advancing=false)=>{
     stop()
     const s=state.current,seq=s.sequence
     const change=v=>{if(seq===s.sequence)setStatus(v)}
@@ -122,7 +141,8 @@ export function usePlayer(){
     // Play recordings directly through iOS's media channel even at 1x.
     // An interrupted Web Audio context must not block word playback.
     if(output.mobile||speed!==1||!ctx||ctx.state!=='running'){
-      const pair=await fetchPair(word)
+      const route=advancing?output.ready():output.reconnect()
+      const [pair]=await Promise.all([fetchPair(word),route])
       if(seq!==s.sequence)return
       const voice=candidates.find(v=>pair?.[v.accent])
       if(!voice){change('error');return}
@@ -142,6 +162,7 @@ export function usePlayer(){
         if(seq!==s.sequence)return
         media.onplaying=media.onended=media.onerror=null
         media.pause()
+        if(output.mobile&&speed===1)unlockContext()
         if(speed!==1||ctx?.state!=='running'){
           change(err.name==='NotAllowedError'?'blocked':'error')
           return
