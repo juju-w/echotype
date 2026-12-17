@@ -15,8 +15,9 @@ export async function auth(action,data){
   try{
     res=await fetch('/api/auth/'+action,{...options,cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(12000)})
   }catch{throw Error('无法连接登录服务，请联网后重试。')}
-  if(res.status===429)throw Error('请求较频繁，请稍后再试。')
-  if(res.status===401)throw Error('验证码有误或已过期，请重新输入。')
+  if(res.status===400&&action==='send')throw Error('请检查邮箱地址格式。')
+  if(res.status===429)throw Error(action==='send'?'发送受限，请稍后再试。同一邮箱每分钟可发送一次。':'请求较频繁，请稍后再试。')
+  if(res.status===401)throw Error('验证码有误或已失效。请检查最新邮件，输错 5 次后需重新获取。')
   if(!res.ok||!res.headers.get('content-type')?.includes('json'))throw Error('邮箱登录暂不可用，进度仍在本机。')
   return res.json()
 }

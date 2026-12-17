@@ -74,7 +74,7 @@ export function useProgress(catalog){
   function change(user,rows){
     active.current=user;latest.current=rows
     setAccount(user);setEvents(rows)
-    if(!save('echo:account',user))warn('登录状态无法保存，请妥善备份同步码。')
+    if(!save('echo:account',user))warn('登录状态无法保存，请在设置中导出备份。')
   }
   async function connect(input,create,email){
     if(busy.current)throw Error('正在同步，请稍后再试。')
@@ -86,10 +86,20 @@ export function useProgress(catalog){
       const code=identity?.code||(create?newCode():input.toLowerCase().replace(/[\s-]/g,''))
       const key=await storageKey(code)
       const local=union(await load(key,catalog),latest.current)
-      const merged=await synchronize(code,local,catalog,create,identity?.account)
+      let merged,status
+      try{
+        merged=await synchronize(code,local,catalog,create,identity?.account)
+        status='已同步'
+      }catch(e){
+        // A verified one-time code has already been consumed. Keep the account
+        // and retry the encrypted transfer when connectivity returns.
+        if(!identity)throw e
+        merged=local
+        status=e.message==='请重新验证邮箱'?e.message:'等待同步'
+      }
       await persist(key,merged)
       change({...identity,code,key},union(merged,latest.current))
-      setStatus('已同步')
+      setStatus(status)
     }finally{busy.current=false}
   }
   async function disconnect(){
@@ -100,7 +110,7 @@ export function useProgress(catalog){
   }
   async function sync(){
     const user=active.current
-    if(!user||busy.current||!enabled)return
+    if(!user||busy.current||!enabled||status==='请重新验证邮箱')return
     if(navigator.onLine===false){setStatus('等待同步');return}
     busy.current=true;setStatus('同步中')
     try{
@@ -124,7 +134,7 @@ export function useProgress(catalog){
     return ()=>{live=false;channel.current?.close()}
   },[])
   useEffect(()=>{
-    if(!account||events===null)return
+    if(!account||events===null||status==='请重新验证邮箱')return
     const timer=setTimeout(sync,600)
     const visible=()=>{if(!document.hidden)sync()}
     const interval=setInterval(visible,30000)
@@ -135,6 +145,6 @@ export function useProgress(catalog){
       window.removeEventListener('online',visible)
       document.removeEventListener('visibilitychange',visible)
     }
-  },[events,account])
+  },[events,account,status==='请重新验证邮箱'])
   return {events,append,account,connect,disconnect,sync,status,localError}
 }

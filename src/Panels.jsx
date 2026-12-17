@@ -71,11 +71,11 @@ function Account({progress,close,after}){
   return <>
     {email?<button onClick={()=>useLegacy(false)} className="link"><ArrowLeft/>邮箱登录</button>:
       <p>听写和错词本都可以免费使用。进度自动保存在本机，需要跨设备时可使用同步码。</p>}
-    <p>在其他设备上输入同一同步码，即可合并两边的学习记录。登录时会一并保存当前访客进度。</p>
+    <p>首次使用可创建同步码，保存当前访客进度。换设备时粘贴同一个码，就能合并学习记录。</p>
     <label className="label">同步码<input type="password" autoComplete="off" value={text} placeholder="粘贴已保存的同步码" onChange={e=>set(e.target.value)}/></label>
     <div className="actions"><button className="primary" disabled={pending||!text} onClick={()=>login(false)}>登录并同步</button>
       <button disabled={pending} onClick={()=>login(true)}>创建同步码</button></div>
-    <p role="status">{pending?'正在连接…':message||'学习记录在本机加密后上传。无需邮箱，登录状态保存在此浏览器。'}</p>
+    <p role="status">{pending?'正在连接…':message||'同步码账号和邮箱账号相互独立。持码人可访问进度，遗失无法找回。'}</p>
   </>
 }
 

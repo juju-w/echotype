@@ -23,3 +23,14 @@ CREATE TABLE IF NOT EXISTS email_sessions (
   expires INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS session_expiry ON email_sessions(expires);
+
+-- At most one live code per mailbox. Neither the address nor code is stored.
+CREATE TABLE IF NOT EXISTS email_challenges (
+  recipient TEXT PRIMARY KEY,
+  nonce TEXT NOT NULL,
+  proof TEXT NOT NULL,
+  issued INTEGER NOT NULL,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  used INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS challenge_age ON email_challenges(issued);

@@ -1,6 +1,6 @@
 import React,{useState,useEffect,useLayoutEffect,useMemo,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
-import {Volume2,Settings as Gear,UserRound,CircleCheck,CircleX,RotateCw,Cloud,ChevronDown,ArrowRight} from 'lucide-react'
+import {Volume2,Settings as Gear,UserRound,CircleCheck,CircleX,RotateCw,Cloud,ChevronDown,ArrowRight,Sun,Moon} from 'lucide-react'
 import raw from './books.txt?raw'
 import {normalizeAccent,pronunciation,voiceCandidates} from './voices.js'
 import {parseBooks,seriesFor} from './catalog.js'
@@ -15,6 +15,7 @@ import {Home} from './Home.jsx'
 import {homeProgress} from './home.js'
 import {productName} from '../package.json'
 import './style.css'
+import './theme.css'
 
 const catalog=parseBooks(raw)
 const {groups,books,entries}=catalog
@@ -22,6 +23,20 @@ const file=location.protocol==='file:'
 const normalPlan=makePlan(catalog,groups[catalog.first],'spell')
 const initial={plan:normalPlan,done:new Map()}
 const route=()=>location.hash==='#practice'?'practice':location.hash==='#notebook'?'notebook':'home'
+
+function ThemePicker({theme='system',update}){
+  const names={system:'跟随系统',light:'浅色',dark:'深色'}
+  return <label className="theme-picker" title={'外观 · '+names[theme]}>
+    <Sun aria-hidden="true"/><Moon aria-hidden="true"/>
+    <select aria-label="外观模式" value={theme} onChange={e=>{
+      const theme=e.target.value
+      update({theme})
+      window.dispatchEvent(new CustomEvent('vocatape-theme',{detail:theme}))
+    }}>
+      {Object.entries(names).map(([value,name])=><option key={value} value={value}>{name}</option>)}
+    </select>
+  </label>
+}
 
 function usePageKey(handler){
   const latest=useRef(handler)
@@ -294,6 +309,7 @@ function Study({progress}){
         <button className={notebook?'active':''} onClick={()=>switchPage('notebook')}>错词本</button>
       </nav>
       <div className="tools">
+        <ThemePicker theme={prefs.theme} update={update}/>
         <button aria-label="练习设置" onClick={()=>open('练习设置')}><Gear/></button><i className="divider"/>
         <button className="account-link" aria-label="登录同步" title={account?progress.status:'登录同步'} onClick={()=>open('登录同步')}>{account?<Cloud/>:<UserRound/>}{home&&!file&&<span>{account?'账号':'登录'}</span>}</button>
       </div>
