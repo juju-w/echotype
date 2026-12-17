@@ -33,6 +33,8 @@
 | 暂停自动切题 | 点倒计时，或在「练习设置」里关闭自动继续 |
 | 换口音和语速 | 在听写页选自动、英音或美音，语速可设为 0.8×、1.0× 或 1.2× |
 
+iPhone 上的单词发音走媒体播放通道，音量请用手机的媒体音量键调节。网页内的「键盘与提示音」音量只控制操作反馈。
+
 手机键盘展开时，左上角的练习菜单可以切换词库、分组或返回首页。桌面端按 `Esc` 退出输入框后，按 `Tab` 可在控件间移动。练习设置还可以调节键盘与提示音、减少动效。
 
 ## 词库与发音
@@ -74,14 +76,14 @@
 
 | 方式 | 适用场景 | 保存进度 |
 | --- | --- | --- |
-| [网页版](https://vocatape.com/) | 手机或电脑直接练习，发音随使用缓存 | 自动保存到当前浏览器，可通过邮箱或同步码跨设备合并 |
+| [网页版](https://vocatape.com/) | 手机或电脑直接练习，发音随使用缓存 | 自动保存到当前浏览器，可通过邮箱登录跨设备合并 |
 | [独立 HTML](https://github.com/juju-w/echotype/releases/latest/download/VocaTape.html) | 约 309 MiB，包含全部词库与音频。下载后用桌面浏览器打开 | 保存在本机，可导入导出备份 |
 
 要把 VocaTape **添加到 iPhone 主屏幕**，用 Safari 打开 [VocaTape 最新版](https://vocatape.com/latest)，点「分享 → 添加到主屏幕」。如果菜单里没看到该选项，先展开「查看更多」。更换图标时，请先从旧图标进入「练习设置 → 导出进度」，确认新入口能看到学习记录后再移除旧图标。
 
 **邮箱登录**在网页右上角点「登录」，输入邮箱，填写收到的 6 位验证码。首次验证自动注册并合并当前访客进度和错词。换设备时用同一邮箱重新获取验证码。验证码 10 分钟内有效，每次只能用一次。邮件由 Resend 发送，详见[登录和数据说明](backend/邮箱登录.md)。
 
-**同步码**适合希望免邮箱同步的用户。在「登录 → 使用同步码登录」里创建并私下保存同步码，换设备时粘贴同一个码。持码人能访问进度，遗失无法找回。同步码与邮箱是两个独立账号，从同步码转到邮箱时，先导出原账号进度，退出后登录邮箱，再点「合并备份」。
+**跨设备同步**会合并作答、分组和错词记录。断网时可以继续练习，联网后重新打开页面，或点「账号 → 立即同步」。口音、音量和主题保存在各设备上。首次登录新设备会恢复历史，之后只传输新增的记录。退出账号前请确认页面显示「已同步」。
 
 **从旧网址或离线版迁移**时，先在原页面点「练习设置 → 导出进度」，再到新页面点「合并备份」选择 JSON 文件。重复记录会自动去重。浏览器会为不同域名、不同本地路径分别存储记录，移动离线文件或清理浏览器数据前建议先备份。
 
@@ -114,7 +116,7 @@ npm run preview -- --ip 127.0.0.1 --port 8787
 
 1. 在自己的 Cloudflare 账户下创建 Worker 和 D1 数据库，在 [wrangler.jsonc](wrangler.jsonc) 中替换 Worker 名称、数据库名称与 ID，并核对限流配置。
 2. 用自己的数据库名执行 `npx wrangler d1 execute 你的数据库名 --remote --file=backend/schema.sql` 初始化数据库。先运行 `npm run build`，再运行 `npm run deploy`。
-3. 域名在 Cloudflare 激活后，可按[自定义域名说明](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)绑定 Worker。同步码功能使用同域 API。邮箱登录为可选模块，详见[配置说明](backend/邮箱登录.md)。
+3. 域名在 Cloudflare 激活后，可按[自定义域名说明](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)绑定 Worker。邮箱登录和进度同步使用同域 API，未配置时仍可在本机练习，详见[配置说明](backend/邮箱登录.md)。
 
 [GitHub Actions](.github/workflows/ci.yml) 运行测试、构建、词表一致性检查与 Worker 打包检查。仅原仓库 `main` 的推送会部署到线上站点，版本标签触发[离线版发布](https://github.com/juju-w/echotype/releases)。如需在自己的仓库自动部署，请同步调整工作流的仓库和 Worker 名称，并配置自己的账户变量与部署密钥。
 
@@ -125,7 +127,7 @@ npm run preview -- --ip 127.0.0.1 --port 8787
 | 词条与分组 | `src/catalog.js` 读取 `books.txt`、`lexicon.json` 和音频索引。已发布的组序保存在 `published.json`，词表无需场景。修改已有词条编号时应保留迁移映射。 |
 | 题型 | `src/tasks.js` 提供出题、判分和错词描述，`src/Exercises.jsx` 提供对应作答方式。新增题型时注册题型编号、版本、判分与视图，检查主流程中对应的快捷键和提示。 |
 | 会话与记录 | `src/main.jsx` 管理输入、回放、倒计时和切题。`src/core.js` 从作答记录计算进度、错词和题型表现，已开始的轮次保留题序。 |
-| 本机与同步 | `src/storage.js` 先暂存，再写入 IndexedDB。`src/sync.js` 加密并合并学习记录。`backend/worker.js` 按账号与事件去重，无需理解具体题型。旧账号的内容可从原先的 vaults 读取，新增记录在 changes 表。 |
+| 本机与同步 | `src/storage.js` 先暂存，再写入 IndexedDB。`src/sync.js` 加密并合并学习记录。`backend/worker.js` 按账号与事件去重，无需理解具体题型。changes 表保存完整的加密记录，vaults 表缓存最近的加密压缩快照。 |
 | 语音和离线 | `src/voices.js` 按词条与口音选择来源，`src/audio.js` 管理音轨、重听、语速及键音，`scripts/prepare.mjs` 校验音频并打包缓存和独立文件。 |
 
 当前版本按标准化英文拼写生成词条编号。同形词如需按多个义项独立教学，应先扩展义项编号与旧记录的映射。
@@ -148,4 +150,4 @@ npm run preview -- --ip 127.0.0.1 --port 8787
 
 ## 反馈问题
 
-欢迎通过 [GitHub Issues](https://github.com/juju-w/echotype/issues) 提交反馈。遇到发音或释义问题，请附上词库、组号、英文词条和所选口音。遇到界面问题，请注明设备和浏览器。请勿上传同步码、邮箱验证码、进度备份或部署密钥。
+欢迎通过 [GitHub Issues](https://github.com/juju-w/echotype/issues) 提交反馈。遇到发音或释义问题，请附上词库、组号、英文词条和所选口音。遇到界面问题，请注明设备和浏览器。请勿上传邮箱验证码、进度备份或部署密钥。

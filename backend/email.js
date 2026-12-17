@@ -1,4 +1,4 @@
-// Email login is optional. Existing sync-code vaults don't depend on the mail service.
+// Verification issues a device session and a stable key for this mailbox.
 const encode=new TextEncoder()
 const hex=buf=>Array.from(new Uint8Array(buf),x=>x.toString(16).padStart(2,'0')).join('')
 const sha=async s=>hex(await crypto.subtle.digest('SHA-256',encode.encode(s)))

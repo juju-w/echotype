@@ -2,7 +2,7 @@ import React,{useEffect,useRef,useState} from 'react'
 import {ArrowRight,Mail,RefreshCw} from 'lucide-react'
 import {auth} from './sync.js'
 
-export function EmailLogin({progress,after,close,legacy}){
+export function EmailLogin({progress,after,close}){
   const {account,connect,disconnect,status,sync}=progress
   const [email,address]=useState(account?.email||'')
   const [otp,setOtp]=useState('')
@@ -36,7 +36,7 @@ export function EmailLogin({progress,after,close,legacy}){
     setSent(true);setOtp('');tick(Date.now());setLastSend({recipient,retryAt:Date.now()+60000})
   })
   const verify=()=>run(async()=>{
-    await connect(otp,false,recipient)
+    await connect(otp,recipient)
     after();close()
   })
   const logout=()=>run(async()=>{
@@ -68,9 +68,7 @@ export function EmailLogin({progress,after,close,legacy}){
     </div>
     {message&&<p role="alert">{message}</p>}
     {!sent&&<small>验证码由 Resend 发送。请使用自己的邮箱。</small>}
-    {account?<button className="link" type="button" disabled={pending} onClick={logout}>退出登录</button>:
-      <button className="link" type="button" disabled={pending} onClick={sent?()=>{setSent(false);notify('')}:legacy}>
-        {sent?'更换邮箱':'使用同步码登录'}
-      </button>}
+    {account&&<button className="link" type="button" disabled={pending} onClick={logout}>退出登录</button>}
+    {!account&&sent&&<button className="link" type="button" disabled={pending} onClick={()=>{setSent(false);notify('')}}>更换邮箱</button>}
   </form>
 }

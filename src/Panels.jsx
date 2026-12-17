@@ -2,8 +2,8 @@ import {Shelves,categoryFor} from './Shelves.jsx'
 const notices=import.meta.glob('../licenses/*.txt',{query:'?raw',import:'default',eager:true})
 import {offlineFile} from './offline.js'
 import React,{useState,useEffect,useLayoutEffect,useRef} from 'react'
-import {Timer,Copy,RefreshCw,Upload,Download,X,ChevronRight,ArrowLeft,BookOpen,Check,Bookmark} from 'lucide-react'
-import {formatCode,enabled,auth} from './sync.js'
+import {Timer,Upload,Download,X,ChevronRight,ArrowLeft,BookOpen,Check,Bookmark} from 'lucide-react'
+import {enabled,auth} from './sync.js'
 import {EmailLogin} from './EmailLogin.jsx'
 import {decode,download,csv,sessionKey} from './core.js'
 import {tasks,advanceDelay} from './tasks.js'
@@ -32,51 +32,18 @@ function Modal({title,close,children}){
   </dialog>
 }
 function Account({progress,close,after}){
-  const {account,connect,disconnect,status,sync}=progress
-  const [text,set]=useState('')
-  const [pending,wait]=useState(false)
-  const [message,say]=useState('')
-  const [reveal,show]=useState(false)
-  const [email,available]=useState(null)
-  const [legacy,useLegacy]=useState(false)
+  const [available,setAvailable]=useState(null)
   useEffect(()=>{
-    if(!enabled||account)return
+    if(!enabled||progress.account)return
     let live=true
-    auth('status').then(config=>{if(live)available(!!config.enabled)})
-      .catch(()=>{if(live)available(false)})
+    auth('status').then(config=>{if(live)setAvailable(!!config.enabled)})
+      .catch(()=>{if(live)setAvailable(false)})
     return ()=>{live=false}
-  },[account])
-  async function login(create){
-    wait(true);say('')
-    try{await connect(text,create);show(create);after()}
-    catch(e){say(e.name==='Error'?e.message:'连接失败，进度仍在本机，请联网后重试。')}
-    finally{wait(false)}
-  }
-  async function copy(){
-    show(true)
-    try{await navigator.clipboard.writeText(formatCode(account.code));say('已复制，请保存在自己的密码管理器中。')}
-    catch{say('请选择上方的同步码手动复制。')}
-  }
-  if(account?.account||(!account&&email&&!legacy))return <EmailLogin {...{progress,after,close}} legacy={()=>useLegacy(true)}/>
-  if(account)return <>
-    <p>账号尾号 {account.code.slice(-5)} · {status}</p>
-    <p>在其他设备上，用同一同步码登录。请妥善保管，持码人可读写进度。遗失后无法找回。</p>
-    {reveal?<code className="code">{formatCode(account.code)}</code>:<button className="link" onClick={()=>show(true)}>显示我的同步码</button>}
-    <div className="actions"><button className="primary" onClick={copy}><Copy/>复制同步码</button><button onClick={sync}><RefreshCw/>立即同步</button></div>
-    <p role="status">{message}</p>
-    <button className="link" onClick={async()=>{if(confirm('退出后本机将切回访客模式，请确认已保存同步码。')){await disconnect();after();close()}}}>退出登录</button>
-  </>
+  },[progress.account])
   if(!enabled)return <p>当前版本仅在本机记录进度。可在设置中导出备份。</p>
-  if(email===null)return <p role="status">正在检查登录方式…</p>
-  return <>
-    {email?<button onClick={()=>useLegacy(false)} className="link"><ArrowLeft/>邮箱登录</button>:
-      <p>听写和错词本都可以免费使用。进度自动保存在本机，需要跨设备时可使用同步码。</p>}
-    <p>首次使用可创建同步码，保存当前访客进度。换设备时粘贴同一个码，就能合并学习记录。</p>
-    <label className="label">同步码<input type="password" autoComplete="off" value={text} placeholder="粘贴已保存的同步码" onChange={e=>set(e.target.value)}/></label>
-    <div className="actions"><button className="primary" disabled={pending||!text} onClick={()=>login(false)}>登录并同步</button>
-      <button disabled={pending} onClick={()=>login(true)}>创建同步码</button></div>
-    <p role="status">{pending?'正在连接…':message||'同步码账号和邮箱账号相互独立。持码人可访问进度，遗失无法找回。'}</p>
-  </>
+  if(progress.account||available)return <EmailLogin {...{progress,after,close}}/>
+  if(available===null)return <p role="status">正在连接邮箱登录服务…</p>
+  return <p role="status">邮箱登录暂不可用。你可以继续练习，进度会保存在本机。</p>
 }
 
 export function Library({book,catalog,mode,view,group,go,startBook,initialKind}){

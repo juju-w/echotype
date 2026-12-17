@@ -1,5 +1,7 @@
 import {useEffect,useRef,useState} from 'react'
 import {playReward} from './reward.js'
+import {mediaOutput} from './playback.js'
+const output=mediaOutput(navigator)
 const packs=new Map()
 export function fetchPack(id){
   if(window.ECHO_AUDIO)return Promise.resolve(window.ECHO_AUDIO[id])
@@ -36,10 +38,15 @@ export function fetchPair(word,priority='auto'){
 }
 let ctx
 export function unlock(){
+  output.activate()
   try{
-    if(!ctx)ctx=new AudioContext()
+    if(!ctx||ctx.state==='closed')ctx=new AudioContext()
     if(ctx.state!=='running')ctx.resume().catch(()=>{})
   }catch{}
+}
+export function releaseAudio(){
+  if(output.mobile&&ctx?.state==='running')ctx.suspend().catch(()=>{})
+  output.release()
 }
 export function cue(kind,level,quiet){
   if(!level)return
@@ -73,14 +80,14 @@ async function decode(word,accent){
       while(from<to&&Math.abs(channel[from])<.004)from++
       while(to>from&&Math.abs(channel[to])<.004)to--
       const start=Math.max(0,from/sr-.04)
-      return {buffer,start,value,length:Math.min(buffer.duration,to/sr+.08)-start}
+      return {buffer,start,length:Math.min(buffer.duration,to/sr+.08)-start}
     }).catch(()=>{buffers.delete(key);return null}))
   }
   return buffers.get(key)
 }
 export function prepare(word,accent){
   if(!word)return
-  if(ctx)decode(word,accent)
+  if(ctx&&!output.mobile)decode(word,accent)
   else fetchPair(word)
 }
 export function usePlayer(){
@@ -112,31 +119,45 @@ export function usePlayer(){
     const change=v=>{if(seq===s.sequence)setStatus(v)}
     unlock();change('loading')
     setActual(null)
-    let item,accent
+    // Play recordings directly through iOS's media channel even at 1x.
+    // An interrupted Web Audio context must not block word playback.
+    if(output.mobile||speed!==1||!ctx||ctx.state!=='running'){
+      const pair=await fetchPair(word)
+      if(seq!==s.sequence)return
+      const voice=candidates.find(v=>pair?.[v.accent])
+      if(!voice){change('error');return}
+      const trim=!output.mobile&&ctx?.state==='running'?await decode(word,voice.accent):null
+      if(seq!==s.sequence)return
+      setActual({word,voice})
+      const media=s.media=output.element()
+      media.src='data:audio/mpeg;base64,'+pair[voice.accent]
+      media.preservesPitch=true
+      media.playbackRate=speed
+      if(trim?.start)media.currentTime=trim.start
+      media.onplaying=()=>change('playing')
+      media.onended=()=>change('idle')
+      media.onerror=()=>change('error')
+      try{await media.play();return}
+      catch(err){
+        if(seq!==s.sequence)return
+        media.onplaying=media.onended=media.onerror=null
+        media.pause()
+        if(speed!==1||ctx?.state!=='running'){
+          change(err.name==='NotAllowedError'?'blocked':'error')
+          return
+        }
+      }
+    }
+    let item
     for(const voice of candidates){
       item=await decode(word,voice.accent)
       if(seq!==s.sequence)return
       if(!item)continue
-      accent=voice.accent
       setActual({word,voice})
       break
     }
     if(ctx&&ctx.state!=='running'){change('blocked');return}
     if(!item){change('error');return}
-    // Media elements can keep pitch stable during speed changes. A raw
-    // buffer playback-rate change would transpose the pronunciation.
-    if(speed!==1){
-      const media=s.media??=new Audio()
-      media.src='data:audio/mpeg;base64,'+item.value
-      media.preservesPitch=true
-      media.playbackRate=speed
-      media.currentTime=item.start
-      media.onplaying=()=>change('playing')
-      media.onended=()=>change('idle')
-      media.onerror=()=>change('error')
-      try{await media.play()}catch{change('blocked')}
-      return
-    }
     const source=s.source=ctx.createBufferSource()
     source.buffer=item.buffer
     source.connect(ctx.destination)

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {DatabaseSync} from 'node:sqlite'
 import app from '../backend/worker.js'
+import {createSync} from '../src/sync.js'
 
 const base='https://study.example'
 const schema=readFileSync(new URL('../backend/schema.sql',import.meta.url),'utf8')
@@ -49,6 +50,7 @@ function setup(t){
     const res=await verify(await send())
     assert.equal(res.status,200)
     const cookie=res.headers.get('set-cookie')
+    assert.match(cookie,/Max-Age=2592000;/)
     assert.match(cookie,/^__Host-echo_session=.+HttpOnly; SameSite=Strict; Secure$/)
     const data=await res.json()
     assert.equal(data.access_token,undefined)
@@ -79,6 +81,8 @@ test('email setup, validation and rate limits fail closed without exposing provi
 test('a verified second device recovers the same vault, with independent revocable sessions',async t=>{
   const {request,env,send,verify,login,age}=setup(t)
   const a=await login()
+  const remaining=env.DB.db.prepare('SELECT expires-unixepoch() AS seconds FROM email_sessions').get()
+  assert.ok(remaining.seconds<=2592000&&remaining.seconds>=2591995)
   age(61)
   const b=await login()
   assert.deepEqual(a.data,b.data)
@@ -89,7 +93,13 @@ test('a verified second device recovers the same vault, with independent revocab
   assert.equal(result.results[0].payload,entry.payload)
   assert.equal((await request('progress',{Authorization:a.headers.Authorization})).status,401)
   assert.equal((await request('progress',{...a.headers,Authorization:'Session '+'1'.repeat(64)})).status,401)
-  assert.equal((await request('progress',{Authorization:'Bearer '+a.data.account})).status,404)
+  for(const path of ['progress','changes','snapshot']){
+    const bearer={Authorization:'Bearer '+a.data.account,'If-Match':'0'}
+    assert.equal((await request(path,bearer)).status,401)
+    assert.equal((await request(path,bearer,'A'.repeat(80),'PUT')).status,401)
+  }
+  assert.equal((await request('progress',a.headers,'A'.repeat(80),'PUT')).status,405)
+  assert.equal(env.DB.db.prepare('SELECT count(*) AS n FROM vaults').get().n,1)
   assert.equal((await request('auth/logout',a.headers,{})).status,200)
   assert.equal((await request('changes',a.headers)).status,401)
   assert.equal((await request('changes',b.headers)).status,200)
@@ -139,4 +149,105 @@ test('mail failures never return provider details or leave an active code',async
     assert.deepEqual(await res.json(),{})
     assert.equal(env.DB.db.prepare('SELECT count(*) AS n FROM email_challenges').get().n,0)
   }
+})
+
+const mark=n=>({type:'mark',id:'mark-'+n,mode:'spell',at:1000+n,word:'private-word-'+n,response:'attempt',active:true})
+async function syncFixture(t){
+  const {login,env,age}=setup(t)
+  const first=await login()
+  age(61)
+  const second=await login()
+  const calls=[]
+  let cookie=first.headers.Cookie
+  globalThis.fetch.mock.mockImplementation(async(path,options)=>{
+    const req=new Request(base+path,{...options,headers:{...options.headers,Cookie:cookie,Origin:base}})
+    const res=await app.fetch(req,env)
+    const result=await res.clone().json()
+    calls.push({method:req.method,path,count:result.results?.length,snapshot:!!result.snapshot})
+    return res
+  })
+  function device(initial=[]){
+    const local=new Map(initial.map(e=>[e.id,e]))
+    const received=new Map()
+    let metadata={}
+    const resume=()=>createSync(first.data,{...metadata,events:[...local.values()],confirmed:[...received.values()]},
+      async(rows,state)=>{
+        for(const row of rows){local.set(row.id,row);received.set(row.id,row)}
+        metadata=state
+      })
+    return {local,resume}
+  }
+  return {db:env.DB.db,device,calls,first,second,useSecond:()=>{cookie=second.headers.Cookie}}
+}
+
+test('encrypted checkpoints bootstrap a second device and reload requests only its delta',async t=>{
+  const {device,calls,db,useSecond,first}=await syncFixture(t)
+  const history=Array.from({length:520},(_,i)=>mark(i))
+  const a=device(history)
+  const client=a.resume()
+  await client.flush()
+  assert.equal(client.dirty,false)
+  const snapshot=db.prepare('SELECT * FROM vaults').get()
+  assert.equal(snapshot.revision,520)
+  assert.ok(snapshot.payload.startsWith('gz1:'))
+  assert.ok(!snapshot.payload.includes('private-word'))
+  const old=await fetch('/api/progress',{headers:first.headers})
+  assert.deepEqual(await old.json(),{payload:'',revision:1})
+  client.queue([mark(520)])
+  await client.flush()
+  useSecond()
+  calls.length=0
+  const b=device()
+  await b.resume().flush()
+  assert.deepEqual(calls.map(c=>c.snapshot?'snapshot':c.count),['snapshot',1])
+  assert.equal(b.local.size,521)
+  assert.deepEqual(b.local.get('mark-111'),mark(111))
+  calls.length=0
+  await b.resume().flush()
+  assert.deepEqual(calls,[{method:'GET',path:'/api/changes?v=2&after=521',count:0,snapshot:false}])
+  const c=b.resume()
+  c.queue([mark(521)])
+  calls.length=0
+  await c.flush()
+  assert.equal(calls.length,1)
+  assert.equal(calls[0].method,'PUT')
+  assert.equal(calls[0].count,1)
+  assert.equal(db.prepare('SELECT count(*) AS n FROM changes').get().n,522)
+  db.exec("UPDATE vaults SET payload='gz1:broken'")
+  const d=device()
+  calls.length=0
+  await d.resume().flush()
+  assert.equal(d.local.size,522)
+  assert.deepEqual(calls.filter(c=>c.count).map(c=>c.count),[200,200,122])
+})
+
+test('parallel answers, offline edits and retry after a failed commit never skip or duplicate events',async t=>{
+  const {device,db,calls,first}=await syncFixture(t)
+  const a=device([mark(1)])
+  await a.resume().flush()
+  const b=device()
+  await b.resume().flush()
+  b.local.set('mark-2',mark(2))
+  const reader=b.resume()
+  const writer=a.resume()
+  writer.queue([mark(3)])
+  await writer.flush()
+  await reader.flush()
+  assert.deepEqual([...b.local.keys()].sort(),['mark-1','mark-2','mark-3'])
+  const offline=device([mark(2),mark(4)])
+  await offline.resume().flush()
+  await a.resume().flush()
+  assert.equal(a.local.size,4)
+  assert.equal(db.prepare('SELECT count(*) AS n FROM changes').get().n,4)
+  let fail=true
+  const interrupted=createSync(first.data,{},async rows=>{
+    if(fail){fail=false;throw Error('quota')}
+    assert.equal(rows.length,4)
+  })
+  calls.length=0
+  await assert.rejects(interrupted.flush(),/quota/)
+  await interrupted.flush()
+  assert.equal(calls[0].path,calls[1].path)
+  db.exec('DELETE FROM email_sessions')
+  await assert.rejects(reader.flush(),/重新验证邮箱/)
 })

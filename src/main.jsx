@@ -7,7 +7,7 @@ import {parseBooks,seriesFor} from './catalog.js'
 import {project,event,markKey,sessionKey} from './core.js'
 import {tasks,makePlan} from './tasks.js'
 import {useProgress,read,save} from './storage.js'
-import {usePlayer,prepare,unlock,cue,fetchPair} from './audio.js'
+import {usePlayer,prepare,unlock,releaseAudio,cue,fetchPair} from './audio.js'
 import {correctStreak} from './reward.js'
 import {presenters,Scope,Sound,Feedback} from './Exercises.jsx'
 import {Clock,Modal,Account,Library,Settings,Notebook} from './Panels.jsx'
@@ -274,7 +274,8 @@ function Study({progress}){
   },[id,plan,panel,practising,prefs.accent])
   useEffect(()=>{
     if(hidden)player.clear()
-  },[hidden])
+    if(hidden||home)releaseAudio()
+  },[hidden,home])
   useEffect(()=>{
     if(!file&&'serviceWorker' in navigator&&import.meta.env.PROD){
       navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>ready(true)).catch(()=>ready(false))

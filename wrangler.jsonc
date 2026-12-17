@@ -5,7 +5,6 @@
   "workers_dev": true,
   "vars": { "EMAIL_FROM": "login@auth.vocatape.com" },
   "ratelimits": [
-    { "name": "CREATE_LIMIT", "namespace_id": "8715901", "simple": { "limit": 10, "period": 60 } },
     { "name": "AUTH_LIMIT", "namespace_id": "8715902", "simple": { "limit": 10, "period": 60 } },
     { "name": "MAIL_LIMIT", "namespace_id": "8715903", "simple": { "limit": 1, "period": 60 } }
   ],
