@@ -1,6 +1,6 @@
 import React,{useState,useEffect,useLayoutEffect,useMemo,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
-import {Volume2,Settings as Gear,UserRound,CircleCheck,CircleX,RotateCw,Cloud,ChevronDown,ArrowRight,Sun,Moon} from 'lucide-react'
+import {Volume2,Settings as Gear,UserRound,CircleCheck,CircleX,RotateCw,Cloud,ChevronDown,ArrowRight,Sun,Moon,Github} from 'lucide-react'
 import raw from './books.txt?raw'
 import {normalizeAccent,pronunciation,voiceCandidates} from './voices.js'
 import {parseBooks,seriesFor} from './catalog.js'
@@ -12,7 +12,9 @@ import {correctStreak} from './reward.js'
 import {presenters,Scope,Sound,Feedback} from './Exercises.jsx'
 import {Clock,Modal,Account,Library,Settings,Notebook} from './Panels.jsx'
 import {Home} from './Home.jsx'
-import {Dictionary,ImportBook} from './WordTools.jsx'
+import {ImportBook} from './WordTools.jsx'
+import {Dictionary} from './Dictionary.jsx'
+import {savedEntry,withSavedEntries} from './dictionary.js'
 import {collectionParts,withCollections} from './collections.js'
 import {homeProgress} from './home.js'
 import {productName} from '../package.json'
@@ -22,7 +24,15 @@ import './theme.css'
 
 const baseCatalog=parseBooks(raw)
 const file=location.protocol==='file:'
-const route=()=>location.hash==='#practice'?'practice':location.hash==='#notebook'?'notebook':'home'
+function route(){
+  const [name,encoded]=location.hash.slice(1).split('/')
+  const page=['practice','notebook','dictionary'].includes(name)?name:'home'
+  let term=''
+  if(page==='dictionary'&&encoded){
+    try{term=decodeURIComponent(encoded).slice(0,200)}catch{ /* Ignore incomplete shared links. */ }
+  }
+  return {page,term,entry:history.state?.entry,from:history.state?.from}
+}
 
 function ThemePicker({theme='system',update}){
   const names={system:'跟随系统',light:'浅色',dark:'深色'}
@@ -78,7 +88,7 @@ function useViewport(){
 
 function Study({progress}){
   const {events,append,account,localError}=progress
-  const catalog=useMemo(()=>withCollections(baseCatalog,events),[events])
+  const catalog=useMemo(()=>withSavedEntries(withCollections(baseCatalog,events),events),[events])
   const {groups,books,entries}=catalog
   const view=useMemo(()=>project(events,catalog),[events])
   const initial=useMemo(()=>({plan:makePlan(catalog,groups[view.first],'spell'),done:new Map()}),[view.first])
@@ -90,11 +100,11 @@ function Study({progress}){
     return {speed:1,volume:.5,auto:true,...saved,accent:normalizeAccent(saved.accent)}
   })
   const [panel,setPanel]=useState('')
-  const [lookup,setLookup]=useState(null)
-  const [page,setPage]=useState(route)
+  const [{page,term,entry,from},setRoute]=useState(route)
+  const reading=page==='dictionary'
   const home=page==='home',notebook=page==='notebook',practising=page==='practice'
   const [picker,setPicker]=useState(null)
-  const overview=useMemo(()=>home?homeProgress(catalog,view):null,[home,view])
+  const homeState=useMemo(()=>home?homeProgress(catalog,view):null,[home,catalog,view])
   const [review,setReview]=useState(null)
   const [typed,setTyped]=useState('')
   const [answer,setAnswer]=useState(null)
@@ -103,7 +113,7 @@ function Study({progress}){
   const [epoch,resetTime]=useState(0)
   const [cached,ready]=useState(file)
   const input=useRef(),lock=useRef(false),pending=useRef(null)
-  const navigating=useRef(false)
+  const navigating=useRef(false),refocus=useRef(false)
   const player=usePlayer()
   const hidden=useViewport()
   const session=view.sessions.get(selected||view.current)||initial
@@ -117,6 +127,9 @@ function Study({progress}){
   const book=books.find(b=>b.id===group.book)
   const id=answer?.word||pinned?.id||order.find(k=>!done.has(k))
   const word=entries[id],index=order.indexOf(id)
+  const suspended=!!(word&&(started||pinned||review))
+  const overview=home&&suspended?{...homeState,book,group,mode,count:done.size,total:order.length,
+    complete:false,advanced:false,resume:true,review:!!review}:homeState
   const currentVoice=word&&(player.actual?.word===word?player.actual.voice:pronunciation(word,prefs.accent))
   const marked=!!view.marks.get(markKey(mode,id))?.active
   const wrong=order.filter(k=>done.has(k)&&!done.get(k).ok)
@@ -148,10 +161,16 @@ function Study({progress}){
     player.clear();setPanel(name)
   }
   function close(){
-    if(panel==='词典')player.clear()
-    setPanel('');setPicker(null);setLookup(null)
+    setPanel('');setPicker(null)
   }
-  function dictionary(item=null){setLookup(item);open('词典')}
+  function dictionary(item){
+    const path='dictionary'+(item?'/'+encodeURIComponent(item.en):'')
+    if(reading){
+      if(!item){document.querySelector('.dictionary input[type=search]')?.focus();return}
+      history.replaceState({...history.state,entry:item.id},'','#'+path)
+      setRoute(route());window.scrollTo(0,0)
+    }else switchPage(path,item?.id)
+  }
   function importBook(name,rows){
     const batch=collectionParts(name,rows).map(part=>event('collection',part))
     const book=withCollections(baseCatalog,batch).books.at(-1)
@@ -162,17 +181,26 @@ function Study({progress}){
     setPicker(target?{book:target,kind}:null)
     open(target?'选择分组':'选择词库')
   }
-  function navigate(to){
-    if(route()!==to)history.pushState({from:page},'','#'+to)
-    setPage(to)
+  function navigate(to,entry){
+    if(location.hash!=='#'+to){
+      history.replaceState({...history.state,scroll:window.scrollY},'')
+      history.pushState({from:page,entry},'','#'+to)
+    }
+    setRoute(route())
     window.scrollTo(0,0)
   }
-  function switchPage(to){
+  // Navigation pauses a prompt. Only starting a new plan discards its draft.
+  function switchPage(to,entry){
     pending.current=null
-    reset();close();setReview(null);setSelected(null);navigate(to)
+    player.clear();close();navigate(to,entry)
   }
   useEffect(()=>{
-    const back=()=>switchPage(route())
+    const back=()=>{
+      pending.current=null
+      player.clear();close();setRoute(route())
+      const y=history.state?.scroll||0
+      requestAnimationFrame(()=>window.scrollTo(0,y))
+    }
     window.addEventListener('popstate',back)
     return ()=>window.removeEventListener('popstate',back)
   },[])
@@ -194,9 +222,9 @@ function Study({progress}){
     loadPlan(plan)
     setReview({plan,done:new Map()})
   }
-  function toggle(subject,skill){
+  function toggle(subject,skill,item=entries[subject]){
     const previous=view.marks.get(markKey(skill,subject))
-    append([event('mark',{word:subject,mode:skill,response:previous?.response||'',active:!previous?.active})])
+    append([event('mark',{word:subject,mode:skill,...savedEntry(item),response:previous?.response||'',active:!previous?.active})])
   }
   function finish(value,kind='submitted'){
     if(lock.current||!word||answer||!practising||panel)return
@@ -280,7 +308,8 @@ function Study({progress}){
     if(panel||!practising||!word)return
     if(pending.current&&pending.current.run===plan.run){
       pending.current=null;focus();play()
-    }else if(window.matchMedia('(pointer:fine)').matches)focus()
+    }else if(refocus.current||window.matchMedia('(pointer:fine)').matches)focus()
+    refocus.current=false
     prepare(word,currentVoice.accent)
     const queue=order.slice(index+1,index+5).map(k=>entries[k])
     const upcoming=queue.shift()
@@ -299,17 +328,30 @@ function Study({progress}){
   const after=()=>{reset();setReview(null);setSelected(null)}
   const restart=()=>review?reviewWords(order,mode):go(group,mode,true)
   const subsequent=seriesFor(book,group.kind)[group.n]
+  function resume(){
+    if(suspended){
+      unlock();switchPage('practice')
+      if(!typed&&!answer)pending.current=plan
+      else refocus.current=true
+    }else{
+      const next=homeState||homeProgress(catalog,view)
+      if(next.complete)choose(next.book,next.group.kind)
+      else go(next.group,next.mode)
+    }
+  }
   function answerRow(k){
     const result=done.get(k),subject=entries[k]
     const typo=result&&!result.ok&&task.describe(result,entries)
-    return <button key={k} className="row" onClick={()=>play(subject)} aria-label={'重听 '+subject.en}>
-      <Volume2 className="answer-play"/>
-      <b className={result?.ok?'right':''}>{subject.en}</b>
-      {typo&&<span className="typo">{typo}</span>}
-      <span className="meaning">{subject.zh}</span>
-    </button>
+    return <div key={k} className="row">
+      <button aria-label={'重听 '+subject.en} onClick={()=>play(subject)}><Volume2 className="answer-play"/></button>
+      <button className="answer-entry" onClick={()=>dictionary(subject)}>
+        <b className={result?.ok?'right':''}>{subject.en}</b>
+        {typo&&<span className="typo">{typo}</span>}
+        <span className="meaning">{subject.zh}</span>
+      </button>
+    </div>
   }
-  return <div className={'app '+(home?'home':notebook||!word?'listing':'practice')+' '+mode+(prefs.reduceMotion?' reduce-motion':'')}
+  return <div className={'app '+(home?'home':reading?'reading':notebook||!word?'listing':'practice')+' '+mode+(prefs.reduceMotion?' reduce-motion':'')}
     onPointerDown={e=>{
       navigating.current=false
       if(practising)unlock()
@@ -325,13 +367,14 @@ function Study({progress}){
         <img className="mark" src={window.ECHO_LOGO||'./wave.svg'} alt=""/>
         <img className="wordmark" src={wordmark} alt=""/>
       </button>
-      <nav>
-        <button className={home?'active':''} onClick={()=>switchPage('home')}>首页</button>
-        <button className={practising?'active':''} onClick={()=>practising?open('练习菜单'):choose()}>练习<ChevronDown/></button>
-        <button className={notebook?'active':''} onClick={()=>switchPage('notebook')}>错词本</button>
-        <button onClick={()=>dictionary()}>词典</button>
+      <nav aria-label="主导航">
+        <button aria-current={home?'page':undefined} className={home?'active':''} onClick={()=>switchPage('home')}>首页</button>
+        <button aria-current={practising?'page':undefined} className={practising?'active':''} onClick={()=>practising?open('练习菜单'):resume()}>练习{practising&&<ChevronDown/>}</button>
+        <button aria-current={notebook?'page':undefined} className={notebook?'active':''} onClick={()=>switchPage('notebook')}>错词本</button>
+        <button aria-current={reading?'page':undefined} className={reading?'active':''} onClick={()=>dictionary()}>词典</button>
       </nav>
       <div className="tools">
+        <a className="github-link" href="https://github.com/juju-w/echotype" title="VocaTape 源码" aria-label="VocaTape GitHub 仓库" target="_blank" rel="noopener noreferrer"><Github/></a>
         <ThemePicker theme={prefs.theme} update={update}/>
         <button aria-label="练习设置" onClick={()=>open('练习设置')}><Gear/></button><i className="divider"/>
         <button className="account-link" aria-label="登录同步" title={account?progress.status:'登录同步'} onClick={()=>open('登录同步')}>{account?<Cloud/>:<UserRound/>}{home&&!file&&<span>{account?'账号':'登录'}</span>}</button>
@@ -339,9 +382,11 @@ function Study({progress}){
     </header>
     {localError&&<div role="alert" className="warning">{localError}</div>}
     {view.incompatible.length>0&&<div className="warning">部分记录来自其他版本，暂未显示，原记录已保留。</div>}
-    {home?<Home key={overview.book.id} progress={overview} {...{prefs,update,choose}} start={g=>go(g,overview.mode)} onImport={()=>open('导入词库')}/>:
+    {home?<Home key={overview.book.id} progress={overview} {...{prefs,update,choose}} start={resume} onNotebook={()=>switchPage('notebook')} markedCount={[...view.marks.values()].filter(m=>m.active&&m.mode===mode).length} onImport={()=>open('导入词库')}/>:
+      reading?<Dictionary {...{term,entry,from,catalog,player,prefs,append}} marks={view.marks}
+        select={dictionary} toggle={w=>toggle(w.id,'spell',w)}/>:
       notebook?<Notebook marks={view.marks} entries={entries} play={play} dictionary={dictionary} review={reviewWords} toggle={toggle} mode={mode}
-        fromPractice={history.state?.from==='practice'} back={()=>switchPage(history.state?.from==='practice'?'practice':'home')}/>:
+        choose={()=>choose()} fromPractice={from==='practice'} back={()=>from==='practice'?history.back():switchPage('home')}/>:
       !word?<main className="summary listPage">
         <CircleCheck/>
         <p className="context-line">{review?'错词本':book.name+' · '+group.name}</p>
@@ -353,7 +398,7 @@ function Study({progress}){
         <div className="actions">
           {!!wrong.length&&<button onClick={()=>reviewWords(wrong,mode)}>只练错词 · {wrong.length}</button>}
           <button onClick={restart}>重新练习</button>
-          {review?<button className="primary" onClick={()=>switchPage('practice')}>返回练习</button>:
+          {review?<button className="primary" onClick={after}>返回练习</button>:
             subsequent?<button className="primary" onClick={()=>go(subsequent,mode)}>下一组<ArrowRight/></button>:
               <button className="primary" onClick={()=>open('选择词库')}>选择词库</button>}
         </div>
@@ -361,26 +406,26 @@ function Study({progress}){
           <h2>本轮错词</h2>{wrong.map(answerRow)}
         </section>}
         {score>0&&<details className="answers"><summary>{wrong.length?'查看答对的词':'查看本组答案'}</summary>{order.filter(k=>done.get(k)?.ok).map(answerRow)}</details>}
-      </main>:<>
+      </main>:null}
+    {word&&(practising||suspended)&&<div className="practice-content" hidden={!practising}>
         <main className="stage">
           <Scope {...{group,book,index,open,review}} total={order.length}/>
           <Sound {...{prefs,currentVoice,status:player.status}} play={()=>play()} change={p=>{update(p);play(word,{...prefs,...p})}}/>
           <Presenter {...{word,typed,answer,input,keydown}} change={type}/>
           <Feedback {...{answer,word,marked,next}} prefs={{...prefs,accent:currentVoice.accent}} play={()=>play()} toggle={()=>toggle(id,mode)}
-            hold={!!(hidden||panel||(playing&&replaying))} submit={(_,kind)=>finish(typed,kind)}/>
+            lookup={()=>dictionary(word)} hold={!!(!practising||hidden||panel||(playing&&replaying))} submit={(_,kind)=>finish(typed,kind)}/>
         </main>
         <footer><span className="right"><CircleCheck/>正确 {score}</span><span className="wrong"><CircleX/>错误 {wrong.length}</span>
-          <Clock running={started} count={!panel&&!hidden} reset={epoch}/>
+          <Clock running={started} count={practising&&!panel&&!hidden} reset={epoch}/>
           <button onClick={()=>open('重新练习')}><RotateCw/>重新练习</button>
         </footer>
-      </>}
+      </div>}
     {panel&&<Modal title={panel} close={close}>
       {panel==='练习菜单'&&<>
         {['首页','选择词库','选择分组','错词本','词典','练习设置','登录同步','重新练习'].map(name=>
-          <button key={name} className="row" onClick={()=>name==='首页'?switchPage('home'):name==='错词本'?switchPage('notebook'):open(name)}>{name}<ArrowRight/></button>)}
+          <button key={name} className="row" onClick={()=>name==='首页'?switchPage('home'):name==='错词本'?switchPage('notebook'):name==='词典'?dictionary():open(name)}>{name}<ArrowRight/></button>)}
       </>}
       {panel==='登录同步'&&<Account {...{progress,close,after}}/>}
-      {panel==='词典'&&<Dictionary initial={lookup} {...{catalog,player,prefs}} marks={view.marks} toggle={id=>toggle(id,'spell')}/>}
       {panel==='导入词库'&&<ImportBook catalog={catalog} account={account} submit={importBook}/>}
       {panel==='重新练习'&&<>
         <p>本组将开始新一轮练习，历史记录和错词本都会保留。</p>

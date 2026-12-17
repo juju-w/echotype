@@ -1,0 +1,124 @@
+.dictionary{
+  --muted:var(--secondary,#69655f);--soft:#ec67251a;--orange:#cf4f15;
+  --rule:color-mix(in srgb,var(--line) 84%,transparent);
+  display:grid;grid-template-columns:28% minmax(0,1fr);gap:3.2%;
+  width:min(1120px,100%);margin:clamp(24px,4vh,46px) auto 54px;
+  line-height:1.5;font-size:16px;overflow-wrap:anywhere
+}
+[data-theme=dark] .dictionary{--orange:var(--accent);--soft:#ff95551c}
+.dictionary :is(h1,h2){letter-spacing:-.012em}
+.dictionary h2{font-size:20px;line-height:1.4;font-weight:650}
+.dictionary aside{padding-right:clamp(16px,1.7vw,24px);border-right:1px solid var(--rule);min-width:0}
+.dictionary .lookup-back{margin:0 0 10px;gap:.38em}
+.dictionary .lookup-back svg{width:17px}
+.lookup-bar,.search-line,.match,.entry-actions,.collocation,.sense{display:flex;align-items:center}
+.lookup-bar{gap:14px;margin-top:8px}
+.search-line{gap:10px;flex:1;min-width:0;border:1px solid color-mix(in srgb,var(--quiet) 60%,transparent);border-radius:14px;padding:0 13px}
+.search-line:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
+.search-line input{flex:1;min-width:0;background:none;padding:0;outline:none;border:0;height:46px;color:inherit;font-size:16px}
+.search-line input::placeholder{color:var(--quiet)}
+.search-line kbd{border:0;box-shadow:none;color:var(--muted);background:#8881;width:22px;min-width:0;border-radius:5px;line-height:23px;font:15px/23px system-ui;text-align:center;padding:0}
+.cancel-search,.search-playback{display:none}
+.lookup-results h2{margin:28px 0 12px}
+.match{border-radius:13px;padding:0 3px 0 14px;gap:3px;margin:3px 0}
+.match.selected{background:var(--soft)}
+.match.focused{outline:1.5px solid var(--accent)}
+.match-word{flex:1;display:grid;min-width:0;gap:2px;justify-content:stretch;justify-items:start;padding:10px 0;white-space:normal;text-align:left}
+.match-word strong,.entry-sound h1,.collocation strong{font:600 20px/1.28 Nunito,system-ui,sans-serif;letter-spacing:0}
+.match-word strong{-webkit-text-stroke:.28px}
+.match-word small{max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:var(--muted);font-size:15px}
+.match button:last-child{width:42px;height:46px;color:var(--quiet);flex:none}
+.match.selected button:last-child,.entry-sound svg{color:var(--accent)}
+.dictionary article{min-width:0}
+.entry-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:17px 4%;align-items:center;padding-bottom:24px}
+.entry-hero.with-art{grid-template-columns:minmax(0,1fr) 33%}
+.entry-hero img,.art-space{display:block;grid-area:1/2/3/3;width:100%;height:auto;aspect-ratio:1;max-width:242px;justify-self:end;border-radius:9%}
+.entry-sound{container-type:inline-size;align-self:end}
+.entry-sound h1{font-size:clamp(29px,calc(151cqw / var(--chars)),68px);line-height:1.13;letter-spacing:-.008em;-webkit-text-stroke:.018em;margin:0 0 12px}
+.entry-sound button{display:flex;justify-content:flex-start;gap:.65em;font-size:18px;line-height:1.4;min-height:37px;white-space:normal;text-align:left}
+.entry-sound b{font-weight:550;flex:none;font-size:.92em}
+.entry-sound span{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+.entry-actions{grid-column:1;gap:13px;align-self:start;flex-wrap:wrap}
+.entry-actions button{font-size:15px;border:1px solid color-mix(in srgb,var(--quiet) 56%,transparent);min-height:43px;padding:0 17px;font-weight:550;border-radius:10px}
+.entry-actions .start{background:#e5591b;color:white;border-color:transparent}
+.entry-actions .start svg{stroke-width:2}
+.entry-actions button[aria-pressed=true]{color:var(--orange);border-color:currentColor}
+[data-theme=dark] .entry-actions .start{color:#28180f;background:var(--accent)}
+.dictionary article>section,.entry-credit{padding:18px 0 21px;border-top:1px solid var(--rule)}
+.dictionary article>section h2{margin-bottom:12px}
+.dictionary article>section p{margin:2px 0 0;line-height:1.5;color:var(--muted);font-size:16px}
+.sense{align-items:baseline;gap:12px;font-size:18px}
+.sense i{flex:none;color:var(--orange);font:italic 17px/1.5 Georgia,serif;min-width:23px;font-synthesis:style}
+.sense+.sense,.sentence+.sentence{margin-top:13px}
+.sentence [lang=en]{font-size:18px;line-height:1.5}
+.sentence mark{background:transparent;color:var(--orange);font-weight:600}
+.collocation{align-items:baseline;gap:1.3em;color:var(--muted)}
+.collocation strong{font-size:18px;color:var(--ink,#242321);-webkit-text-stroke:.22px}
+.collocation+.collocation{margin-top:9px}
+.entry-credit,.dictionary .device-note{font-size:13px;line-height:1.8;color:var(--muted)}
+.entry-credit a{text-underline-offset:3px;display:inline;white-space:normal}
+.dictionary .device-note{margin:0 0 12px}
+.word-check{text-align:center;overflow-wrap:anywhere}
+.word-check .check-field{position:relative;height:clamp(78px,15vh,132px)}
+.word-check .check-field .typing{top:50%;font-size:min(var(--scale),44px)}
+.word-check .actions{justify-content:center;margin-bottom:0}
+/* Hide the spelling even in browsers without dialog backdrop filters. */
+.dictionary:has(dialog[open]) :is(aside,article>div,article>section,article>p,article>button){visibility:hidden}
+dialog:has(.word-check)::backdrop{background:#231c143b}
+@media(hover:hover){
+  .match:hover:not(.selected){background:#8881}
+  .match button:last-child:hover{color:var(--orange)}
+  .entry-actions button.start:hover{color:white;background:#ca480f}
+}
+@media(min-width:760px) and (max-width:1020px){
+  .dictionary{grid-template-columns:30% minmax(0,1fr)}
+  .search-line{gap:6px;padding-inline:9px}
+  .search-line kbd{display:none}
+  .entry-actions button{padding:0 10px;font-size:14px}
+  .entry-hero.with-art{grid-template-columns:minmax(0,1fr) 30%}
+  .entry-actions{gap:6px}
+  .match-word strong{font-size:17px}
+  .match{padding-left:7px}
+  .match button:last-child{width:31px}
+}
+@media(max-width:759px){
+  .dictionary{display:block;width:min(100%,560px);margin:16px auto 24px}
+  .dictionary aside{border:none;padding:0}
+  .lookup-bar{margin:0}
+  .search-line{border-radius:12px}
+  .search-line input{height:42px}
+  .dictionary .lookup-back{margin:-6px 0 8px}
+  .dictionary.searching .lookup-back{display:none}
+  .dictionary :is(.lookup-results,kbd),.dictionary.searching article{display:none}
+  .dictionary.searching .lookup-results{display:block}
+  .search-playback{display:block}
+  .cancel-search{display:inline-flex;min-height:44px}
+  .lookup-results h2{margin:18px 0 8px}
+  .dictionary h2{font-size:18px}
+  .match-word{padding:8px 0}
+  .match-word strong{font-size:18px}
+  .entry-hero{padding:22px 0 20px;gap:16px 3%}
+  .entry-hero.with-art{grid-template-columns:minmax(0,1fr) min(32%,138px)}
+  .entry-hero img,.art-space{grid-row:1}
+  .entry-sound{align-self:center}
+  .entry-sound h1{font-size:clamp(21px,calc(158cqw / var(--chars)),43px);margin:0 0 6px}
+  .entry-sound button{font-size:clamp(14px,4.1vw,17px);min-height:33px;gap:.5em}
+  .entry-actions{grid-column:1/-1;gap:10px;flex-wrap:nowrap}
+  .entry-actions button{padding:0 6px;flex:1;min-height:43px;gap:.45em}
+  .sense{font-size:17px;gap:7px}
+  .sentence [lang=en],.collocation strong{font-size:17px}
+  .dictionary article>section,.entry-credit{padding:16px 0 18px}
+  .dictionary article>section h2{margin:0 0 10px}
+  .dictionary article>section p,.collocation{font-size:15px}
+  .collocation{justify-content:space-between;text-align:right;gap:12px}
+  .collocation strong{text-align:left}
+  dialog:has(.word-check){max-height:calc(var(--view) - 14px)}
+  dialog:has(.word-check) section{padding:12px 16px}
+  dialog:has(.word-check) .between{margin:0}
+  .word-check .check-field{height:clamp(60px,24dvh,92px)}
+  .word-check .actions{margin-top:12px}
+}
+@media(max-width:370px){
+  .entry-hero.with-art{grid-template-columns:minmax(0,1fr) 29%}
+  .entry-actions button{font-size:14px}
+}

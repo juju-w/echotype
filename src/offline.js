@@ -1,3 +1,5 @@
+import {validDictionaryPart} from './dictionary.js'
+
 // Reassemble the same standalone HTML as the local build. Validate each part
 // so an interrupted download or a release change never produces a mixed file.
 export const packSeparator=');</script><script>window.ECHO_AUDIO.push('
@@ -10,7 +12,7 @@ export async function offlineFile(report,signal){
   const items=[['offline-start.txt',start],...parts.map((sha,i)=>['audio-'+i+'.json',sha]),['offline-end.txt',end]]
   const letters=Object.keys(dictionary)
   for(const letter of letters){
-    if(!/^[a-z]$/.test(letter))throw Error()
+    if(!validDictionaryPart(letter))throw Error()
     items.push(['dictionary/'+letter+'.json',dictionary[letter]])
   }
   const chunks=[]

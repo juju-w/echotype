@@ -11,6 +11,7 @@
 <p align="center">
   <strong><a href="https://vocatape.com/">打开 vocatape.com</a></strong> ·
   <a href="https://github.com/juju-w/echotype/releases/latest/download/VocaTape.html">下载完整离线版</a> ·
+  <a href="#鸣谢">鸣谢</a> ·
   <a href="SOURCES.md">数据来源与许可</a> ·
   <a href="https://github.com/juju-w/echotype/issues">反馈问题</a>
 </p>
@@ -22,7 +23,7 @@
 3. 答题后查看音标、中文释义和拼写差异。错词自动记入错词本，也可以点书签手动收藏。
 4. 完成一组后点「只练错词」立即复习，或到「错词本」跨组复习、导出 CSV。
 
-右上角的太阳或月亮图标可以切换「跟随系统」「浅色」「深色」。默认跟随设备，系统切换日夜时页面会一起变化。手动选择保存在当前浏览器，独立离线版也能用。
+右上角的 GitHub 图标直达本仓库。太阳或月亮图标可以切换「跟随系统」「浅色」「深色」。默认跟随设备，系统切换日夜时页面会一起变化。手动选择保存在当前浏览器，独立离线版也能用。
 
 | 想做什么 | 操作 |
 | --- | --- |
@@ -76,20 +77,22 @@ iPhone 上的单词发音使用媒体音量。如果从主屏幕切回应用后�
 
 ## 查词和导入自己的词库
 
-导航栏的「词典」支持查英文单词和短语，也能在练习词库中按中文释义搜索。在「错词本」点单词可看音标、释义，点喇叭直接重听。内置练习词有英美两套音标和合成发音。扩展词典含 764,899 个 ECDICT 词头，有音标的条目会显示参考音标。
+在[词典](https://vocatape.com/latest#dictionary/library)查英文单词和短语，也可以按中文释义搜索练习词库。按 `/` 聚焦搜索框，用上下键选词，按回车打开词条。点英音或美音对比发音，点「听写这个词」单独试练。试练不会替换正在练习的分组。扩展词典含 764,899 个 ECDICT 词头，有音标的条目会显示参考音标。支持拼写的扩展词也能加入错词本。
+
+在听写结果、分组总结和错词本中点词条可以查词。同一页面内暂时离开听写，计时会暂停。通过「继续练习」或「返回练习」可接着输入。刷新页面仅恢复已提交的进度。
 
 1. 点首页「我的词库」旁的「导入词库」。可以粘贴每行一个英文词或词组，也可以上传 UTF-8 的 CSV、TSV 或 TXT 文件。一次最多 2,000 项。
 2. 需要指定释义时，可用 [CSV 模板](https://vocatape.com/vocatape-template.csv)，也可复制 [AI 制表提示词](https://vocatape.com/vocatape-prompt.txt)，把学习材料附在末尾。模板列依次为英文、中文释义、词性、英音音标、美音音标。建议核对生成的释义和音标。
 3. 预览时自动查找遗漏的释义、去重，并提示需要设备语音的词。未查到的词可补上中文释义。确认后每组最多 20 项，可在「自建」中找到。已登录时，词库随学习记录加密同步，也包含在进度备份中。
 
-网页版按英文首字母加载扩展词典，完整离线版内置全部索引。查询在本地完成。自建词库命中内置词条时复用原音频，其他词条使用设备已安装的本地英语语音。设备缺少所选口音时可能无法朗读。
+网页版按英文首字母加载扩展词典，按需加载插图、例句和搭配。完整离线版内置全部词典索引和图文。查询在本地完成。自建词库命中内置词条时复用原音频，其他词条使用设备已安装的本地英语语音。设备缺少所选口音时可能无法朗读。
 
 ## 离线练习与进度
 
 | 方式 | 适用场景 | 保存进度 |
 | --- | --- | --- |
 | [网页版](https://vocatape.com/) | 手机或电脑直接练习，发音随使用缓存 | 自动保存到当前浏览器，可通过邮箱登录跨设备合并 |
-| [独立 HTML](https://github.com/juju-w/echotype/releases/latest/download/VocaTape.html) | 约 345 MiB，包含内置词库、扩展词典与全部预制音频。下载后用桌面浏览器打开 | 保存在本机，可导入导出备份 |
+| [独立 HTML](https://github.com/juju-w/echotype/releases/latest/download/VocaTape.html) | 约 444 MiB，包含内置词库、图文词典、扩展词典与全部预制音频。下载后用桌面浏览器打开 | 保存在本机，可导入导出备份 |
 
 要把 VocaTape **添加到 iPhone 主屏幕**，用 Safari 打开 [VocaTape 最新版](https://vocatape.com/latest)，点「分享 → 添加到主屏幕」。如果菜单里没看到该选项，先展开「查看更多」。更换图标时，请先从旧图标进入「练习设置 → 导出进度」，确认新入口能看到学习记录后再移除旧图标。
 
@@ -152,9 +155,15 @@ npm run preview -- --ip 127.0.0.1 --port 8787
 
 </details>
 
+## 鸣谢
+
+特别感谢 [词光 · Word Atlas](https://github.com/designfuchen/word-atlas) 的贡献者开放学习素材。VocaTape 的雅思综合词库基于词光的 7,298 个词条整理，沿用部分释义、音标、分级与主题分类。7,297 个词条使用词光的英美合成发音，7,296 个词条收录词光的插图、双语释义、例句与译文、常用搭配和学习提示。可以打开 [library](https://vocatape.com/latest#dictionary/library) 查看示例。
+
+**[Word Atlas contributors](https://github.com/designfuchen/word-atlas/blob/c54bb96e427c369169a9c92c592d170c97951506/CONTENT_LICENSE.md) — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**。本项目对词条做了筛选、校订、重排和分包，插图沿用原 WebP 缩略图。上游内容由 AI 生成，未经逐条人工审校。详见[授权副本](licenses/Word-Atlas.md)与[图文词典处理说明](SOURCES.md#词光图文词典)。
+
 ## 来源与许可
 
-- [Word Atlas contributors — CC BY 4.0](licenses/Word-Atlas.md) 提供综合词库、部分释义、分级、音标和成品合成录音。
+- [词光 · Word Atlas](licenses/Word-Atlas.md) 的内容署名和使用范围见上方[鸣谢](#鸣谢)。
 - [ECDICT — MIT](licenses/ECDICT.txt) 提供词库标签和部分释义。[mikigo/english-chinese-words — Apache 2.0](licenses/english-chinese-words.txt) 用于小学与专四专八词头分类。
 - 旧版真人录音的[作者及许可](src/recordings.json)保留供查阅。词表经过整理和改编，PET 为对照练习集，牛津常用词按 ECDICT 标签筛选。各版本和使用范围见 [SOURCES.md](SOURCES.md)。
 

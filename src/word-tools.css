@@ -6,27 +6,7 @@
 .book-row .book-text strong{overflow-wrap:anywhere;white-space:normal}
 .context .book-name,.home-selection button:first-child{white-space:normal;overflow-wrap:anywhere;line-height:1.25;max-height:2.5em}
 .home-selection button:last-child{flex:none}
-.search-line{display:flex;align-items:center;gap:9px;background:#8881;border:1px solid var(--line);border-radius:12px;padding:0 13px}
-.search-line:focus-within{border-color:var(--accent)}
-.search-line svg,.lookup-results svg{color:var(--quiet);width:19px}
-.search-line input{background:none;border:none;outline:none;font-size:16px;flex:1;min-width:0;height:48px}
-.dictionary .row{text-align:left;white-space:normal;overflow-wrap:anywhere}
-.lookup-results{padding-top:10px}
-.lookup-results .row:first-child{border-top:none}
-.lookup-results .row strong,.word-detail h3,.importer .row strong{font:600 19px/1.25 Nunito,system-ui,sans-serif}
-.lookup-results .row small{line-height:1.4}
-.word-detail{padding-top:12px}
-.word-detail .between{margin:8px 0}
-.word-detail h3{font-size:clamp(27px,7vw,34px);margin:0;overflow-wrap:anywhere}
-.word-detail .icon{color:var(--quiet)}
-.pronunciations,.examples{display:flex;flex-wrap:wrap;gap:0 17px}
-.pronunciations button{gap:.25em;min-height:40px;font-size:16px;white-space:normal;overflow-wrap:anywhere;text-align:left}
-.pronunciations svg{color:var(--accent);width:19px}
-.word-detail p{overflow-wrap:anywhere}
-.word-detail .main-meaning{font-size:18px;color:inherit;line-height:1.55;font-weight:550}
-.senses{border-top:1px solid var(--line);padding-top:6px}
-.senses p{line-height:1.55;margin:10px 0}
-.senses small,.voice-note{display:block;font-size:13px;margin-top:8px}
+.importer .row strong{font:600 19px/1.25 Nunito,system-ui,sans-serif}
 .importer .between{margin:10px 0}
 .importer .row{overflow-wrap:anywhere}
 .importer .row small{max-width:60%}
@@ -39,7 +19,7 @@
 .importer summary{margin-bottom:8px;font-size:15px;color:inherit}
 .importer [role=alert]{color:var(--red)}
 @media(max-width:759px){
-  .app header nav{gap:clamp(5px,1.8vw,12px)}
+  .app header nav{justify-content:center;gap:clamp(5px,1.8vw,12px)}
   .app header, .app.home header{grid-template-columns:auto 1fr auto}
   .app header nav button{padding-inline:1px}
   .app header .brand{font-size:0}
@@ -50,4 +30,35 @@
 @media (max-width:365px){
   .app header nav button{font-size:13px}
   .app header .tools :is(button,.theme-picker){min-width:28px}
+}
+
+.practice-content:not([hidden]){display:contents}
+.github-link{min-height:40px;min-width:1.4em}
+.tools .github-link svg{width:1.3em;height:1.3em;stroke-width:1.8}
+.shelf-actions{display:flex;align-items:center;gap:18px}
+.app .tools .github-link{border-radius:8px}
+.notebook-arrow{color:var(--quiet);width:.88em;vertical-align:middle}
+.summary .answer-entry{flex:1;gap:14px;justify-content:flex-start;text-align:left;white-space:normal;min-width:0}
+.summary .answer-entry .meaning{margin-left:auto;overflow-wrap:anywhere}
+.definition .lookup-definition{white-space:normal;gap:.4em;overflow-wrap:anywhere}
+.definition .lookup-definition svg{width:.95em;color:var(--quiet)}
+@media(max-width:759px){
+  .app header .tools .github-link{min-width:30px}
+  .app header .tools .github-link svg{width:20px;height:20px}
+  .app.home header .brand{font-size:0}
+  .app.home header .brand .mark{width:30px}
+  .app.home header .tools{gap:1vw}
+  .shelf-actions{gap:14px}
+  .shelf-actions button.link{font-size:14px}
+}
+@media(max-width:389px){
+  .app header nav{gap:1.2vw}
+  .app header .tools,.app.home header .tools{gap:0}
+  .app header .tools :is(.theme-picker,button,.github-link){min-width:28px}
+  .app header .brand .mark,.app.home header .brand .mark{width:25px}
+}
+@media(max-width:355px){
+  .app header,.app.home header{padding-inline:2vw}
+  .app header nav button{font-size:12px}
+  .app header .tools :is(.theme-picker,button,.github-link){min-width:26px}
 }

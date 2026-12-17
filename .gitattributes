@@ -1,4 +1,5 @@
 * text=auto
 *.csv text eol=crlf
 public/audio-*.json -diff -text
+public/dictionary/atlas-*.json -diff -text
 *.webp binary

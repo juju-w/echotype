@@ -126,7 +126,7 @@ function Success({streak}){
   </div>
 }
 
-function Result({answer,word,accent,marked,toggle}){
+function Result({answer,word,accent,marked,toggle,lookup}){
   const errors=answer.ok?[]:difference(word.en,answer.response).expected
   const result=answer.kind==='skip'?'已跳过':answer.kind==='reveal'?'已看答案':'拼写错误'
   return <div className="feedback" role="status">
@@ -141,7 +141,7 @@ function Result({answer,word,accent,marked,toggle}){
     </div>
     <div className="definition">
       {word[accent]&&<><span className="ipa">{word[accent]}</span><i className="divider"/></>}
-      <strong>{word.pos} {word.zh}</strong>
+      <button className="lookup-definition" aria-label={'查看词典 '+word.en} onClick={lookup}><strong>{word.pos} {word.zh}</strong><BookOpen/></button>
       <button aria-label={marked?'移出错词本':'加入错词本'} onClick={toggle} className={marked?'saved':''}>
         <Bookmark fill={marked?'currentColor':'none'}/>{marked&&<span>已加入错词本</span>}
       </button>
@@ -167,9 +167,9 @@ function Countdown({next,hold,seconds}){
     {paused?'继续计时':hold?'计时暂停':<span>{remaining} 秒后<span className="desktop">自动</span>继续</span>}
   </button>
 }
-export function Feedback({answer,word,prefs,marked,toggle,play,submit,next,hold}){
+export function Feedback({answer,word,prefs,marked,toggle,play,submit,next,hold,lookup}){
   return <div className="below">
-    {answer&&<Result {...{answer,word,marked,toggle}} accent={prefs.accent}/>}
+    {answer&&<Result {...{answer,word,marked,toggle,lookup}} accent={prefs.accent}/>}
     <div className="hints">
       <button onClick={play}><kbd>Tab</kbd><RotateCw/>重听</button>
       {answer?<>{prefs.auto&&<><i className="divider"/><Countdown key={answer.id} next={next} hold={hold} seconds={feedbackSeconds(answer)}/><i className="divider"/></>}

@@ -1,5 +1,6 @@
+import {AtlasCredit} from './Credits.jsx'
 import {Shelves,categoryFor} from './Shelves.jsx'
-const notices=import.meta.glob('../licenses/*.txt',{query:'?raw',import:'default',eager:true})
+const notices=import.meta.glob(['../licenses/*.txt','../licenses/Word-Atlas.md'],{query:'?raw',import:'default',eager:true})
 import {offlineFile} from './offline.js'
 import React,{useState,useEffect,useLayoutEffect,useRef} from 'react'
 import {Timer,Upload,Download,X,ChevronRight,ArrowLeft,BookOpen,Check,Bookmark,Volume2} from 'lucide-react'
@@ -132,7 +133,7 @@ export function Settings({prefs,update,progress,catalog,cached,after}){
     <p>词组会自动补空格，直接连着输入即可。按 Enter 提交或继续，按 Tab 重听。答后重听会在播放结束后重新计时。点击倒计时可暂停。</p>
     <h3>离线与备份</h3>
     <p>{productName} v{version} · {isFile?'独立离线版':'网页版'}{!isFile&&import.meta.env.PROD&&<> · <a className="link" href="./latest">打开最新版</a></>}</p>
-    <p>{isFile?'已内置全部词库与发音，可导出进度与网页版合并。':cached?'基础词库已缓存。扩展词库的发音按需缓存，完整离线练习请下载独立文件。':'联网可下载内置所有词库与发音的独立文件。'}</p>
+    <p>{isFile?'已内置词库、图文词典和预制发音，可导出进度与网页版合并。':cached?'基础词库已缓存。词典图文和扩展词库的发音按需缓存，完整离线练习请下载独立文件。':'联网可下载内置词库、图文词典和预制发音的独立文件。'}</p>
     {!isFile&&import.meta.env.PROD&&<button className="link" disabled={percent!==null} onClick={prepareFile}><Download/>{percent===null?'下载完整离线版'+(size?'（约 '+size+' MiB）':''):'正在准备离线版 '+percent+'%'}</button>}
     <div className="actions">
       <button onClick={()=>download(productName+'-进度.json',JSON.stringify({v:2,events:progress.events}),'application/json')}><Download/>导出进度</button>
@@ -144,28 +145,29 @@ export function Settings({prefs,update,progress,catalog,cached,after}){
 }
 
 function Credits(){
-  return <details><summary>词库与录音来源</summary>
+  return <details><summary>鸣谢与数据来源</summary>
+    <p><AtlasCredit full/></p>
     <p>初中、高中、四六级和雅思考试词汇按 <a href="https://github.com/skywind3000/ECDICT/tree/39cfb9672c0906b63569e0453c2e6abfb9ab182a" target="_blank" rel="noreferrer">ECDICT</a>（MIT）标签整理，部分释义经过精简。牛津常用词取自其 oxford 字段，未按 Oxford 3000 或 5000 编排。</p>
     <p>小学三至六年级、专四和专八采用 <a href="https://github.com/mikigo/english-chinese-words/tree/1dc3ea383c11f8d2862233a745ba48018c65f573" target="_blank" rel="noreferrer">mikigo 的开源词表</a>（Apache 2.0）做分类，合并并校正词头。PET 对照 <a href="https://www.cambridgeenglish.org/Images/506887-b1-preliminary-vocabulary-list.pdf" target="_blank" rel="noreferrer">剑桥 B1 词表</a>筛选已有词条。均为备考练习，未覆盖全部官方考纲。扩展词条的音标由工具生成，难度仅用于分组。</p>
-    <p>雅思综合词汇用于备考练习，未经考试主办方认证。综合词表、部分释义、音标、分级与合成音来自 <a href="https://github.com/designfuchen/word-atlas/blob/c54bb96e427c369169a9c92c592d170c97951506/CONTENT_LICENSE.md" target="_blank" rel="noreferrer">Word Atlas contributors</a>，经筛选、重排与补充，采用 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>。其余合成音来自 <a href="https://huggingface.co/hexgrad/Kokoro-82M" target="_blank" rel="noreferrer">Kokoro</a>，短语按整组朗读。</p>
+    <p>雅思综合词汇用于备考练习，未经考试主办方认证。其他预制合成音来自 <a href="https://huggingface.co/hexgrad/Kokoro-82M" target="_blank" rel="noreferrer">Kokoro</a>，短语按整组朗读。</p>
     <details><summary>第三方许可原文</summary>
-      {Object.entries(notices).map(([name,value])=><details key={name}><summary>{name.split('/').pop().slice(0,-4)}</summary><pre className="legal-copy">{value}</pre></details>)}
+      {Object.entries(notices).map(([name,value])=><details key={name}><summary>{name.split('/').pop().replace(/\.[^.]+$/,'')}</summary><pre className="legal-copy">{value}</pre></details>)}
     </details>
   </details>
 }
 
-export function Notebook({marks,entries,play,dictionary,review,toggle,back,mode,fromPractice}){
+export function Notebook({marks,entries,play,dictionary,review,toggle,back,mode,fromPractice,choose}){
   const list=Array.from(marks.values()).filter(m=>m.active&&m.mode===mode).sort((a,b)=>b.at-a.at)
   return <main className="listPage">
     <div className="between"><h1>错词本 <small>{list.length}</small></h1><button className="link" onClick={back}>{fromPractice?'返回练习':'返回首页'}</button></div>
     {!!list.length&&<div className="actions"><button onClick={()=>download(productName+'-错词.csv',csv(list,entries),'text/csv;charset=utf-8')}><Download/>导出</button>
       <button className="primary" onClick={()=>review(list.map(m=>m.word),mode)}>练习错词</button></div>}
-    {list.length===0&&<div className="empty"><Bookmark/><h2>还没有收录错词</h2><p>练习时答错的内容会自动出现在这里。</p><button className="primary" onClick={back}>{fromPractice?'继续练习':'去选词库'}</button></div>}
+    {list.length===0&&<div className="empty"><Bookmark/><h2>还没有收录错词</h2><p>练习时答错的内容会自动出现在这里。</p><button className="primary" onClick={fromPractice?back:choose}>{fromPractice?'继续练习':'去选词库'}</button></div>}
     {list.map(e=>{
       const w=entries[e.word],value=tasks[mode].describe(e,entries)
       return <div key={e.word} className="row">
         <button className="link" aria-label={'重听 '+w.en} onClick={()=>play(w)}><Volume2/></button>
-        <button className="col" onClick={()=>dictionary(w)}><strong>{w.en}</strong><small>{w.zh}</small></button>
+        <button className="col" onClick={()=>dictionary(w)}><strong>{w.en} <ChevronRight className="notebook-arrow"/></strong><small>{w.zh}</small></button>
         {value&&<span className="typo">{value}</span>}
         <button className="link" onClick={()=>toggle(e.word,mode)}>移出</button>
       </div>

@@ -2,7 +2,7 @@
 
 [返回首页](README.md) · [按词库查词](data/听写词库.csv) · [按音轨查来源和 SHA-256](data/音轨清单.csv) · [真人逐条署名](src/recordings.json) · [上游文件指纹](data/source-files.json) · [许可原文](licenses/)
 
-本仓库包含多种授权的内容。再分发时请随相关内容保留原作者、来源链接、许可和改动说明。上游代码许可和内容许可可能不同。网页与离线版都可在「练习设置 → 词库与录音来源」查阅署名。下列练习集由本项目整理，考试机构、教材出版社和录音者未为本产品背书。
+本仓库包含多种授权的内容。再分发时请随相关内容保留原作者、来源链接、许可和改动说明。上游代码许可和内容许可可能不同。网页与离线版都可在「练习设置 → 鸣谢与数据来源」查阅署名。下列练习集由本项目整理，考试机构、教材出版社和录音者未为本产品背书。
 
 ## 词库从哪里来
 
@@ -26,6 +26,14 @@
 - **mikigo / english-chinese-words**。[Apache License 2.0 原文](licenses/english-chinese-words.txt) · [上游 LICENSE](https://github.com/mikigo/english-chinese-words/blob/1dc3ea383c11f8d2862233a745ba48018c65f573/LICENSE)。仅参考具体文件的英文词头归类，修改如上。第三方教材、试卷或出版物不因开源仓库收录而获得额外授权。
 - **Cambridge University Press & Assessment**。上述 PET PDF 保留原版权，不作为开源素材分发。仅对照其中部分词头。对照文件 SHA-256 为 `df5e3c31bb26205c2cfc2e7a94a0171d4f4769d5c1e42a3615fe6aa1b5fdab29`。
 - 扩展词条的音标由发音工具生成并格式化，难度按所属词库估算。共享词条优先沿用已有记录。难度服务于分层分组，不代表官方 CEFR 定级或词频。
+
+## 词光图文词典
+
+鸣谢 [词光 · Word Atlas](https://github.com/designfuchen/word-atlas) 提供图文素材。**[Word Atlas contributors](https://github.com/designfuchen/word-atlas/blob/c54bb96e427c369169a9c92c592d170c97951506/CONTENT_LICENSE.md) — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**。使用同一提交的[词库数据](https://github.com/designfuchen/word-atlas/blob/c54bb96e427c369169a9c92c592d170c97951506/data/word-atlas.json)和[插图缩略图](https://github.com/designfuchen/word-atlas/tree/c54bb96e427c369169a9c92c592d170c97951506/public/atlas/thumb)。保留 7,296 个词条的 13,729 条双语释义、14,592 组例句与译文、24,714 个搭配、学习提示及 7,296 张原始 WebP 缩略图。
+
+按已发布的词头和音频包序号筛选、重排，保留三项连字符变体映射。未将组合词头 `cheque/check` 映射到单独的练习词，也未将表示行进的 `march` 图文映射到月份 `March`。练习词库或自建词库中不同的释义另行标示。上游内容由 AI 生成，未逐条人工审校。
+
+复现时下载[固定版本归档](https://github.com/designfuchen/word-atlas/archive/c54bb96e427c369169a9c92c592d170c97951506.tar.gz)，在项目根目录运行 `python3 scripts/import_dictionary_atlas.py /path/to/word-atlas.tar.gz`。脚本校验词表 SHA-256，将缩略图原始字节编码为数据网址，与词条一起存入 `public/dictionary/atlas-*.json`。网页从本站按需加载，独立 HTML 直接读取内嵌数据。
 
 ## 扩展词典
 

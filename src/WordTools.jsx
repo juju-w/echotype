@@ -1,71 +1,9 @@
-import React,{useState,useMemo,useRef,useEffect} from 'react'
-import {Bookmark,Check,Copy,Download,Search,Upload,Volume2,ChevronRight,ChevronLeft} from 'lucide-react'
-import {markKey,download} from './core.js'
-import {dictionaryPart,dictionaryMatches,lookup,normalizeTerm} from './dictionary.js'
+import React,{useState,useMemo,useRef} from 'react'
+import {Check,Copy,Download,Upload} from 'lucide-react'
+import {download} from './core.js'
+import {dictionaryPart,normalizeTerm} from './dictionary.js'
 import {wordIndex,completeList,prompt,template} from './collections.js'
-import {voiceCandidates} from './voices.js'
 import './word-tools.css'
-
-const empty={}
-export function Dictionary({initial,catalog,player,prefs,marks,toggle}){
-  const [word,select]=useState(initial)
-  const [query,setQuery]=useState('')
-  const [loaded,setLoaded]=useState(null)
-  const input=useRef()
-  const words=useMemo(()=>Object.values(catalog.entries),[catalog])
-  const search=normalizeTerm(word?.en||query),letter=/^[a-z]/.test(search)?search[0]:''
-  useEffect(()=>{
-    if(!letter)return
-    let live=true
-    const timer=setTimeout(()=>dictionaryPart(letter)
-      .then(data=>{if(live)setLoaded({letter,data})})
-      .catch(()=>{if(live)setLoaded({letter,error:true})}),140)
-    return ()=>{live=false;clearTimeout(timer)}
-  },[letter])
-  const active=loaded?.letter===letter?loaded:null
-  const part=active?.data||empty
-  const results=useMemo(()=>word?[]:dictionaryMatches(words,query,part),[words,query,part,word])
-  const extra=word&&lookup(part,word.en)
-  const saved=word?.id&&marks.get(markKey('spell',word.id))?.active
-  const choose=w=>{player.clear();select(w);input.current.blur()}
-  const back=()=>{player.clear();select(null);input.current.focus()}
-  const speak=accent=>player.play(word,voiceCandidates(word,accent),prefs.speed)
-  return <div className="dictionary">
-    <div className="search-line"><Search/>
-      <input type="search" ref={input} placeholder="查英文单词、短语或中文释义" aria-label="查词" value={query}
-        autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="search"
-        onChange={e=>{if(word)player.clear();select(null);setQuery(e.target.value)}}
-        onKeyDown={e=>{if(e.key==='Enter'&&!e.nativeEvent.isComposing&&results.length)choose(results[0])}}/>
-    </div>
-    {word?<article className="word-detail">
-      {query&&<button className="link" onClick={back}><ChevronLeft/>返回搜索结果</button>}
-      <div className="between">
-        <h3 lang="en">{word.en}</h3>
-        {word.id&&<button className="icon" aria-label={saved?'移出错词本':'加入错词本'} onClick={()=>toggle(word.id)}><Bookmark className={saved?'saved':''} fill={saved?'currentColor':'none'}/></button>}
-      </div>
-      <div className="pronunciations">{['gb','us'].map(a=>{
-        const label=a==='gb'?'英':'美'
-        return <button key={a} onClick={()=>speak(a)} aria-label={'播放'+label+'音 '+word.en}><Volume2/>{label} {word[a]}</button>
-      })}</div>
-      {!word.gb&&!word.us&&extra?.phonetic&&<small>参考音标 /{extra.phonetic}/</small>}
-      {word.pack==null&&<small className="voice-note">此词使用设备上的英语语音</small>}
-      {['unavailable','error','blocked'].includes(player.status)&&<p role="status">{player.status==='unavailable'?'设备缺少对应口音的英语语音，可试试另一种口音。':'发音暂时无法播放，请稍后再试。'}</p>}
-      <p className="main-meaning">{word.pos} {word.zh}</p>
-      {extra&&<div className="senses">
-        {extra.senses.filter(s=>s!==word.zh&&s!==word.pos+' '+word.zh).map((s,i)=><p key={i}>{s}</p>)}
-        <small>扩展释义来自 ECDICT</small>
-      </div>}
-    </article>:query.trim()?<div className="lookup-results">
-      {results.map(w=><button key={w.en} className="row" onClick={()=>choose(w)}>
-        <span className="col"><strong>{w.en}</strong><small>{w.zh}</small></span><ChevronRight/>
-      </button>)}
-      {!results.length&&<p role="status">{letter&&!active?'正在查词…':active?.error?'扩展词典暂时不可用，请联网后重试。':'没有找到匹配的词条，试试英文原形或更短的关键词。'}</p>}
-    </div>:<>
-      <p>英文可查扩展词典，中文可查练习词库。</p>
-      <div className="examples">{['mineral water','department','accommodation'].map(s=><button className="link" key={s} onClick={()=>setQuery(s)}>{s}</button>)}</div>
-    </>}
-  </div>
-}
 
 export function ImportBook({catalog,account,submit}){
   const [name,rename]=useState('')
