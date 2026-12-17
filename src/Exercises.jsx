@@ -58,18 +58,18 @@ function Spelling({word,answer,input,typed,change,keydown}){
     return ()=>ob.disconnect()
   },[])
   const target=word.en.toLowerCase()
-  const chars=Array.from(target)
-  const count=chars.length
+  const parts=target.split(' ')
+  const count=target.length
   const available=width||600
-  const wrap=available/count<15.5&&target.includes(' ')
-  const units=wrap?Math.max(...target.split(' ').map(w=>w.length)):count
-  // Short words have room for wider slots. Keep the token edges fixed while typing.
-  const pitch=count<=8?.72:.66
+  const wrap=available/count<15.5&&parts.length>1
+  // Leave room for the space key next to a centered word on a new line.
+  const units=wrap?Math.max(...parts.map((w,k)=>w.length+(k?2:0))):count
+  const pitch=.72
   const scale=Math.min(available/(units*(pitch+.01)),available<600?44:102)
   const aligned=answer?align(target,typed):null
   const simpleOmission=aligned&&aligned.actual.length===0&&aligned.expected.length>0
   let offset=0
-  return <div ref={field} className={'typing'+(wrap?' wrap':'')+(answer?.ok?' solved':'')} style={{'--scale':scale+'px'}}>
+  return <div ref={field} className={'typing'+(wrap?' wrap':'')+(answer?.ok?' solved':'')} style={{'--scale':scale+'px','--pitch':pitch+'em'}}>
     <input ref={input} lang="en" type="text" aria-label="输入听到的单词" autoCapitalize="off" inputMode="text" enterKeyHint="next"
       autoComplete="off" autoCorrect="off" spellCheck={false} value={draft??typed} maxLength={count}
       onCompositionStart={()=>{composing.current=true;setDraft(typed)}}
@@ -77,21 +77,18 @@ function Spelling({word,answer,input,typed,change,keydown}){
       onChange={e=>composing.current?setDraft(e.target.value):change(e.target.value)}
       onSelect={e=>{const el=e.currentTarget;if(!composing.current&&el.selectionStart!==typed.length)el.setSelectionRange(typed.length,typed.length)}}
       onKeyDown={keydown}/>
-    {target.split(' ').map((part,k)=>{
+    {parts.map((part,k)=>{
       const start=offset
       offset+=part.length+1
-      return <span className="token" key={k} aria-hidden="true" style={{'--word-width':part.length*pitch+'em'}}>{[...(k?' ':'')+part].map((ch,j)=>{
+      return <span className="token" key={k} aria-hidden="true">{[...(k?' ':'')+part].map((ch,j)=>{
         const i=start+j-Number(k>0)
         const source=simpleOmission?aligned.slots[i]:i
         const v=typed[source]
         const bad=v&&(aligned?aligned.actual.includes(source):v!==ch)
         const state=v?bad?'wrong':'right':answer?'missing':i===typed.length?'current':''
-        // Fit only visible glyphs. Empty underlines must not hint at the answer.
         const glyph=v===' '?(bad?'␣':''):v===ch?word.en[i]:v
-        const shape=ch===' '?' space':!glyph?'':/[mwMW]/.test(glyph)?' wide':
-          /[ilj']/.test(glyph)?' slim':/[frt-]/.test(glyph)?' narrow':''
-        return <span key={i} className={'cell '+state+shape} style={answer?.ok?{'--beat':Math.round(190*i/count)+'ms'}:undefined}>
-          <span>{glyph}</span>
+        return <span key={i} className={'cell '+state+(ch===' '?' space':'')} style={answer?.ok?{'--beat':Math.round(190*i/count)+'ms'}:undefined}>
+          <span data-glyph={glyph}>{glyph}</span>
         </span>
       })}</span>
     })}
