@@ -144,6 +144,8 @@ export function parseBooks(raw) {
   }
   for(const b of books){
     b.ids=[...new Set(b.ids)]
+    // Shared entries may have a different voice (cheque) or belong to other books.
+    if(b.id==='atlas')for(const id of b.ids)entries[id].atlas=true
     b.topicIndex=topicIndex(b)
     b.mix=mixedOrder(b,entries).map((ids,i)=>{
       const id=b.id+'/mix/v1/'+i

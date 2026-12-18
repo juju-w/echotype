@@ -39,13 +39,19 @@
 
 ## VocaTape 扩展词典
 
-[VocaTape 自编词典](data/vocatape/) 收录 7,812 个词条。VocaTape 项目的贡献包括义项划分、中英文释义、双语例句、搭配、学习提示和校订。文本保存在 [entries.jsonl](data/vocatape/entries.jsonl)，开发和构建时按音频包编号生成 `public/dictionary/extra-*.json`。自编文本尚未发布单独的数据许可。词光图文、既有音频和基础词典分别沿用各自来源与许可。
+[VocaTape 自编词典](data/vocatape/) 收录 7,812 个词条。VocaTape 项目的贡献包括义项划分、中英文释义、双语例句、搭配、学习提示和校订。文本保存在 [entries.jsonl](data/vocatape/entries.jsonl)，开发和构建时按音频包编号生成 `public/dictionary/extra-*.json`。自编文本、项目插图与合成语音尚未发布单独的数据许可。词光图文、既有音频和基础词典分别沿用各自来源与许可。
 
 - 词头、原始编号和选词线索来自[内置词表](src/books.txt)和[词汇索引](src/lexicon.json)，上游词库见本页开头。词形核对参考 [ECDICT 固定版本](https://github.com/skywind3000/ECDICT/tree/39cfb9672c0906b63569e0453c2e6abfb9ab182a)，遵循 [MIT 许可](licenses/ECDICT.txt)。dioxide 的义项范围另参考 [Collins](https://www.collinsdictionary.com/dictionary/english/dioxide)，释义与例句另写。
 - 前 2,000 词的四轮稿件另经 Sol 逐条复审和退修。随后 5,712 词及最早的 100 个试验词使用 gpt-6.2-sol 分别完成主稿、主稿校对、补义、补义校对、整条验收。100 个试验词已重新编写，保留原有音频编号。早期试稿不参与构建。
 - 验收只作判断，退修后以新请求重验。程序核对词形、重复例句和译文、词条覆盖率及已验收正文的摘要。各次审核可能存在共同盲点，未经逐条人工审定。
 
 `headword` 保留内置索引，`display` 表示显示词头、短语或变体。主释义配两例三搭，补充义项各配一例一搭。各义项独立保存中英释义、双语例句和搭配。分包顶部保留两例两搭供旧版读取。词形和短语按实际语境处理，例如 take your shoes off 对应 take something off。少见拼法和有歧义的题目见[仅供查阅的词条](data/sol-reference.json)，新建分层随机练习会跳过，旧记录与音频编号保留。Cance 依据 ECDICT 的人名标注和 [Filae 姓氏资料](https://www.filae.com/nom-de-famille/CANCE.html) 处理。词条内容不代表上游词库或模型提供方的审核意见。
+
+### VocaTape 自编词条的配图
+
+- 插画风格提示参考[词光的插画脚本](https://github.com/designfuchen/word-atlas/tree/c54bb96e427c369169a9c92c592d170c97951506/scripts)。根据自编词条的指定义项及例句设计场景，其中 7,577 份由 Terra 辅助编写，147 份沿用项目早期场景稿。此处仅统计候选场景，已收录的图片以[配图清单](data/vocatape/art/manifest.json)为准。
+- 使用 [Qwen-Image 2.1 FP8](https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized) 和 [Comfy-Org 编码器与 VAE](https://huggingface.co/Comfy-Org/Qwen-Image-2.1)，在 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 本地生成 512 × 512 图像，16 步采样。用 [waifu2x-ncnn-vulkan](https://github.com/nihui/waifu2x-ncnn-vulkan) 放大至 1024 × 1024，再用 [sharp](https://sharp.pixelplumbing.com/) 从原图制作 384 × 384 WebP。仓库不含模型文件。
+- Terra 对照图像、词头、词性和中英文释义给出分级。仅采用 A 级图像，排除待复核、需重画及未审的图。自动筛选不等于逐张人工校订。网站和离线版使用相同的缩略图，按词条编号关联到具体义项，图片与文本独立分包。
 
 在项目根目录可离线校验和重建分包，不会请求模型或传输学习记录。
 

@@ -1,9 +1,10 @@
 // Convert complete, verified sources to the same dictionary packs used on and offline.
 import assert from 'node:assert/strict'
-import {mkdirSync, writeFileSync} from 'node:fs'
+import {mkdirSync,readdirSync,unlinkSync,writeFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {loadDictionary} from './verify-sol.mjs'
+import {buildArt} from './dictionary-art.mjs'
 
 const {all,pending}=loadDictionary()
 const dest=fileURLToPath(new URL('../public/dictionary/',import.meta.url))
@@ -23,6 +24,15 @@ for(const [id,part] of packs){
   assert.ok(!raw.includes('<')&&Buffer.byteLength(raw)<512*1024,'pack '+id)
   files.push(['extra-'+id+'.json',raw])
 }
+const art=await buildArt(all)
+files.push(...art.packs)
 mkdirSync(folder,{recursive:true})
+if(!preview){
+  const current=new Set(art.packs.map(([name])=>name))
+  for(const old of readdirSync(folder)){
+    if(/^art-\d+\.json$/.test(old)&&!current.has(old))unlinkSync(resolve(folder,old))
+  }
+  writeFileSync(new URL('../src/illustrated.json',import.meta.url),JSON.stringify(art.ids)+'\n')
+}
 for(const [name,raw] of files)writeFileSync(resolve(folder,name),raw)
-console.log({entries:all.length,packs:files.length,missing:pending.size,maxBytes:Math.max(...files.map(([,s])=>Buffer.byteLength(s)))})
+console.log({entries:all.length,illustrations:art.ids.length,packs:files.length,missing:pending.size,maxBytes:Math.max(...files.map(([,s])=>Buffer.byteLength(s)))})

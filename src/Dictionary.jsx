@@ -61,7 +61,7 @@ export function Dictionary({term,entry,from,catalog,player,prefs,marks,toggle,se
     return [
       {id:'learn',name:'练习词汇',count:base.length},
       {id:'pictures',name:'图文词典',count:illustrated},
-      {id:'extra',name:'扩展词典',count:base.length-illustrated},
+      {id:'extra',name:'自编词典',count:base.filter(w=>!w.atlas).length},
       {id:'all',name:'全部词条',count:765026},
       ...catalog.books.map(b=>({id:b.id,name:b.name,count:b.ids.length}))
     ]
@@ -199,20 +199,24 @@ export function Dictionary({term,entry,from,catalog,player,prefs,marks,toggle,se
 function Entry({word,player,prefs,append,saved,toggle,speak}){
   const [check,practice]=useState(false)
   const illustrated=hasIllustration(word)
-  const month=illustrated&&word.en==='March'
-  const part=usePart(word.pack==null?initial(normalizeTerm(word.en)):(illustrated?'atlas-':'extra-')+word.pack)
-  const atlas=word.pack!=null?part.data[word.en]:null
-  const senses=atlas?.month?.senses||atlas?.senses
-  const showGloss=senses&&(word.custom||illustrated)&&!senses.some(s=>s.zh.includes(word.zh))
-  const art=!month&&atlas?.image
+  const month=word.atlas&&word.en==='March'
+  const part=usePart(word.pack==null?initial(normalizeTerm(word.en)):(word.atlas?'atlas-':'extra-')+word.pack)
+  const picture=usePart(!word.atlas&&illustrated?'art-'+word.pack:'')
+  const reading=word.pack!=null?part.data[word.en]:null
+  const senses=reading?.month?.senses||reading?.senses
+  const showGloss=senses&&(word.custom||word.atlas)&&!senses.some(s=>s.zh.includes(word.zh))
+  const ownArt=reading&&picture.data[word.id]
+  const art=!month&&(reading?.image||ownArt?.image)
+  const waiting=word.atlas?!month&&part.pending:picture.pending||illustrated&&part.pending
+  const meaning=ownArt&&senses?.[ownArt.sense-1]?.zh
   const extra=word.pack==null&&lookup(part.data,word.en)
   const ipa=extra?.phonetic||word.phonetic
-  const title=(!illustrated&&atlas?.display)||word.en
-  const detailed=!illustrated&&senses?.every(s=>s.ex?.length&&s.col?.length)
+  const title=(!word.atlas&&reading?.display)||word.en
+  const detailed=!word.atlas&&senses?.every(s=>s.ex?.length&&s.col?.length)
   const short=title.split(' ').reduce((n,s)=>Math.max(n,s.length),0)
   const close=()=>{player.clear();practice(false)}
   return <article aria-label={word.en}>
-    <div className={'entry-hero'+(art||illustrated&&!month&&part.pending?' with-art':'')}>
+    <div className={'entry-hero'+(art||waiting?' with-art':'')}>
       <div className="entry-sound">
         <h1 lang="en" style={{'--chars':Math.max(short,7)}}>{title}</h1>
         {title.toLowerCase()!==word.en.toLowerCase()&&<small>词表原写法 <span lang="en">{word.en}</span></small>}
@@ -221,7 +225,7 @@ function Entry({word,player,prefs,append,saved,toggle,speak}){
             <Volume2/><b>{label}{!word[a]&&'音'}</b>{word[a]&&<span>{word[a]}</span>}
           </button>)}
       </div>
-      {art?<img alt={word.en+' 词义插图'} width="256" height="256" src={art}/>:illustrated&&!month&&part.pending?<div className="art-space"/>:null}
+      {art?<img alt={meaning?title+' · '+meaning:word.en+' 词义插图'} width="256" height="256" src={art}/>:waiting?<div className="art-space"/>:null}
       {word.practice==='reference'?<p className="device-note">仅供查阅 · 不加入新的随机听写</p>:word.id&&<div className="entry-actions">
         <button className="start" onClick={()=>{speak();practice(true)}}><Headphones/>听写这个词</button>
         <button onClick={toggle} aria-label={saved?'移出错词本':'加入错词本'} aria-pressed={saved}>
@@ -233,20 +237,22 @@ function Entry({word,player,prefs,append,saved,toggle,speak}){
     {word.pack==null&&<p className="device-note">发音使用设备上的英语语音</p>}
     <PronunciationError status={player.status}/>
     {part.error&&<button className="link" onClick={part.retry}>扩展内容加载失败，点击重试</button>}
+    {picture.error&&<button className="link" onClick={picture.retry}>插图加载失败，点击重试</button>}
     <section><h2>释义</h2>
-      {atlas?<>{showGloss&&<Sense pos={word.pos} zh={word.zh} label="词库"/>}
-        {atlas.headword==='cheque/check'&&<p className="variant">英 cheque · 美 check</p>}
-        {senses.map((s,i)=><Sense key={word.id+'-'+i} {...s} headword={title} sourceWord={word.en} expanded={i===0} detailed={detailed}/>)}</>:
+      {reading?<>{showGloss&&<Sense pos={word.pos} zh={word.zh} label="词库"/>}
+        {reading.headword==='cheque/check'&&<p className="variant">英 cheque · 美 check</p>}
+        {senses.map((s,i)=><Sense key={word.id+'-'+i} {...s} headword={title} sourceWord={word.en} expanded={i===0} detailed={detailed}
+          label={ownArt?.sense>1&&ownArt.sense===i+1?'图示':undefined}/>)}</>:
         <Definitions word={word} extra={extra}/>}
     </section>
-    {atlas?.month&&<>
-      <Reading atlas={atlas.month} en={word.en}/>
-      <section className="other-sense"><img width="110" height="110" src={atlas.image} alt="march 行进"/><h3 lang="en">march</h3>
-        {atlas.senses.map((s,i)=><Sense key={i} {...s}/>)}
+    {reading?.month&&<>
+      <Reading reading={reading.month} en={word.en} hideCredit/>
+      <section className="other-sense"><img width="110" height="110" src={reading.image} alt="march 行进"/><h3 lang="en">march</h3>
+        {reading.senses.map((s,i)=><Sense key={i} {...s}/>)}
       </section>
     </>}
-    {atlas&&<Reading atlas={atlas} en={word.en} detailed={detailed} illustrated={illustrated} audio={word.voice.gb==='Word Atlas'}/>}
-    {word.pack!=null&&!illustrated&&<MoreDefinitions word={word}/>}
+    {reading&&<Reading reading={reading} en={word.en} detailed={detailed} fromAtlas={word.atlas} audio={word.voice.gb==='Word Atlas'}/>}
+    {word.pack!=null&&!word.atlas&&<MoreDefinitions word={word}/>}
     {extra&&<div className="entry-credit">基础释义来自 <a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noreferrer">ECDICT</a> · MIT</div>}
     {check&&<WordCheck {...{word,player,prefs,append,speak,close}}/>}
   </article>
@@ -302,15 +308,15 @@ function Collocations({items}){
   })
 }
 
-function Reading({atlas,en,illustrated,audio,detailed}){
+function Reading({reading,en,fromAtlas,audio,detailed,hideCredit}){
   return <>
-    {!detailed&&!!atlas.ex.length&&<section><h2>双语例句</h2>
-      {atlas.ex.map((sentence,i)=><Example key={i} {...{sentence,en}}/>)}
+    {!detailed&&!!reading.ex.length&&<section><h2>双语例句</h2>
+      {reading.ex.map((sentence,i)=><Example key={i} {...{sentence,en}}/>)}
     </section>}
-    {!detailed&&!!atlas.col.length&&<section><h2>常用搭配</h2>
-      <Collocations items={atlas.col}/>
+    {!detailed&&!!reading.col.length&&<section><h2>常用搭配</h2>
+      <Collocations items={reading.col}/>
     </section>}
-    {atlas.tip&&<section><h2>学习提示</h2><p>{atlas.tip}</p></section>}
-    <div className="entry-credit">{illustrated?<AtlasCredit audio={audio}/>:<>VocaTape 自编词典 · AI 辅助编写与复核，未经逐条人工审定。</>}</div>
+    {reading.tip&&<section><h2>学习提示</h2><p>{reading.tip}</p></section>}
+    {!hideCredit&&<div className="entry-credit">{fromAtlas?<AtlasCredit audio={audio}/>:<>VocaTape 自编词典 · AI 辅助编写与复核，未经逐条人工审定。</>}</div>}
   </>
 }

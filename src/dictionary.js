@@ -1,5 +1,5 @@
 // Fetch one initial or illustration pack. Never construct URLs from a search term.
-export const validDictionaryPart=key=>/^(?:[a-z]|(?:atlas|extra)-\d{1,5})$/.test(key)
+export const validDictionaryPart=key=>/^(?:[a-z]|(?:atlas|extra|art)-\d{1,5})$/.test(key)
 const cache=new Map()
 export function dictionaryPart(letter){
   if(!validDictionaryPart(letter))return Promise.resolve({})

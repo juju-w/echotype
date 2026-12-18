@@ -1,8 +1,10 @@
 import {lookup,normalizeTerm} from './dictionary.js'
+import illustrated from './illustrated.json' with {type:'json'}
 
 export const alphabet=[...'abcdefghijklmnopqrstuvwxyz']
 export const pageSize=8
-export const hasIllustration=w=>w.voice?.gb==='Word Atlas'||w.en==='cheque'
+const artwork=new Set(illustrated)
+export const hasIllustration=w=>!!w.atlas||(!w.custom&&artwork.has(w.id))
 export const initial=s=>/^[a-z]/.test(s)?s[0]:''
 const compare=(a,b)=>a===b?0:a<b?-1:1
 
@@ -15,7 +17,7 @@ export function directory(catalog,scope){
   for(const word of source){
     if(!book&&word.custom)continue
     if(scope==='pictures'&&!hasIllustration(word))continue
-    if(scope==='extra'&&hasIllustration(word))continue
+    if(scope==='extra'&&word.atlas)continue
     byTerm.set(normalizeTerm(word.en),word)
   }
   const letters=Object.fromEntries(alphabet.map(l=>[l,[]]))

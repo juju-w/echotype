@@ -81,6 +81,7 @@ iPhone 上的单词发音使用媒体音量。如果从主屏幕切回应用后�
 
 - 在桌面左栏或手机「A–Z 词目」按字母翻页，点页码可以直接跳页。选择词库后也能逐词浏览，不会改变听写分组或学习进度。
 - 15,110 个内置词条均有英美发音。7,298 个收录词光图文，另外 7,812 个收录 [VocaTape 自编词典](data/vocatape/)。每个义项都配有双语例句和搭配。例如查 [used](https://vocatape.com/latest#dictionary/used)，可以分别学习 used to、be used to 和 get used to。自编词典使用 AI 辅助编写与复核，尚未逐条人工审定。
+- 「图文词典」汇集词光插图和通过筛选的 VocaTape 插图。「自编词典」可单独浏览全部 7,812 个自编词条，已配图的词会同时出现在两个范围里。试读 [attic](https://vocatape.com/latest#dictionary/attic) 或 [washing machine](https://vocatape.com/latest#dictionary/washing%20machine)。
 - 「全部词条」合并了 764,899 个 ECDICT 词头，去重后共 765,026 项。只在 ECDICT 中出现的词保留基础释义和可用的参考音标，发音使用设备语音。
 
 在听写结果、分组总结和错词本中点词条可以查词。同一页面内暂时离开听写，计时会暂停。通过「继续练习」或「返回练习」可接着输入。刷新页面仅恢复已提交的进度。
@@ -96,7 +97,7 @@ iPhone 上的单词发音使用媒体音量。如果从主屏幕切回应用后�
 | 方式 | 适用场景 | 保存进度 |
 | --- | --- | --- |
 | [网页版](https://vocatape.com/) | 手机或电脑直接练习，发音随使用缓存 | 自动保存到当前浏览器，可通过邮箱登录跨设备合并 |
-| [独立 HTML](https://github.com/juju-w/vocatape/releases/latest/download/VocaTape.html) | 约 455 MiB，包含内置词库、图文词典、扩展词典与全部预制音频。下载后用桌面浏览器打开 | 保存在本机，可导入导出备份 |
+| [独立 HTML](https://github.com/juju-w/vocatape/releases/latest/download/VocaTape.html) | 包含内置词库、图文词典和全部预制音频。随插图更新，文件大小以下载时为准。下载后用桌面浏览器打开 | 保存在本机，可导入导出备份 |
 
 要把 VocaTape **添加到 iPhone 主屏幕**，用 Safari 打开 [VocaTape 最新版](https://vocatape.com/latest)，点「分享 → 添加到主屏幕」。如果菜单里没看到该选项，先展开「查看更多」。更换图标时，请先从旧图标进入「练习设置 → 导出进度」，确认新入口能看到学习记录后再移除旧图标。
 
@@ -167,7 +168,7 @@ npm run preview -- --ip 127.0.0.1 --port 8787
 
 ## 来源与许可
 
-[VocaTape 自编词典](data/vocatape/) 的文本与第三方素材独立存放，目前尚未发布单独的数据许可。各项上游授权和改动见 [SOURCES.md](SOURCES.md)。
+[VocaTape 自编词典](data/vocatape/) 的文本与配图独立存放。项目使用 Qwen-Image 2.1 生成插图、Terra 按义项筛选，发音采用 Kokoro。自编数据目前尚未发布单独的开放许可。各项上游授权和改动见 [SOURCES.md](SOURCES.md)。
 
 - [词光 · Word Atlas](licenses/Word-Atlas.md) 的内容署名和使用范围见上方[鸣谢](#鸣谢)。
 - [ECDICT — MIT](licenses/ECDICT.txt) 提供词库标签和部分释义。[mikigo/english-chinese-words — Apache 2.0](licenses/english-chinese-words.txt) 用于小学与专四专八词头分类。

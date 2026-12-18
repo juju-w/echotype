@@ -9,14 +9,21 @@ const catalog=parseBooks(readFileSync('src/books.txt','utf8'))
 const words=Object.values(catalog.entries)
 const all=directory(catalog,'learn')
 const path='public/dictionary/'
+const snapshot=JSON.parse(readFileSync('data/vocatape/art/manifest.json'))
 
-test('A–Z and book views keep stable listening groups, skip empty initials and partition all entries',()=>{
+test('A–Z and book views keep stable listening groups, distinguish source from artwork and skip empty initials',()=>{
   const frozen=catalog.books.map(b=>b.ids.slice())
   const pictures=directory(catalog,'pictures'),extra=directory(catalog,'extra')
   assert.equal(all.byTerm.size,15110)
-  assert.equal(pictures.byTerm.size,7298)
+  assert.equal(pictures.byTerm.size,7298+snapshot.images.length)
   assert.equal(extra.byTerm.size,7812)
-  for(const k of all.byTerm.keys())assert.notEqual(pictures.byTerm.has(k),extra.byTerm.has(k))
+  for(const [k,w] of all.byTerm){
+    assert.equal(extra.byTerm.has(k),!w.atlas)
+    assert.equal(pictures.byTerm.has(k),hasIllustration(w))
+  }
+  assert.ok(pictures.byTerm.has('cheque')&&!extra.byTerm.has('cheque'))
+  assert.ok(pictures.byTerm.has('attic')&&extra.byTerm.has('attic'))
+  assert.equal(hasIllustration({custom:true,id:'attic',en:'attic'}),false)
   for(const b of catalog.books){
     const d=directory(catalog,b.id)
     const keys=Object.values(d.letters).flat()
@@ -60,7 +67,7 @@ test('search exposes later pages, exact ECDICT matches, Chinese and phrase queri
 })
 
 test('extensions match their audio packs and include bilingual examples of the actual term',()=>{
-  const todo=new Set(words.filter(w=>!hasIllustration(w)).map(w=>w.en))
+  const todo=new Set(words.filter(w=>!w.atlas).map(w=>w.en))
   assert.ok(!validDictionaryPart('extra-2/../x')&&!validDictionaryPart('extra-'))
   for(const file of readdirSync(path).filter(s=>s.startsWith('extra-'))){
     assert.ok(validDictionaryPart(file.slice(0,-5)))
@@ -83,4 +90,26 @@ test('extensions match their audio packs and include bilingual examples of the a
     }
   }
   assert.equal(todo.size,0)
+})
+
+test('only reviewed WebPs for the exact VocaTape word and sense can ship online or offline',()=>{
+  const pending=new Map(snapshot.images.map(row=>[row.id,row]))
+  assert.equal(pending.size,snapshot.images.length)
+  assert.ok(validDictionaryPart('art-0')&&!validDictionaryPart('art-0/../x')&&!validDictionaryPart('art-x'))
+  for(const file of readdirSync(path).filter(s=>s.startsWith('art-'))){
+    assert.ok(validDictionaryPart(file.slice(0,-5)))
+    const pack=Number(file.slice(4,-5))
+    const text=JSON.parse(readFileSync(path+'extra-'+pack+'.json'))
+    const raw=readFileSync(path+file,'utf8')
+    assert.ok(!raw.includes('<')&&Buffer.byteLength(raw)<512*1024)
+    for(const [id,{sense,image}] of Object.entries(JSON.parse(raw))){
+      const row=pending.get(id), word=catalog.entries[id]
+      assert.ok(pending.delete(id)&&word.pack===pack&&!word.atlas&&hasIllustration(word),id)
+      assert.equal(row.grade,'A')
+      assert.equal(sense,row.sense)
+      assert.ok(text[word.en].senses[sense-1].zh)
+      assert.equal(image,'data:image/webp;base64,'+readFileSync('data/vocatape/art/'+row.key+'.webp','base64'))
+    }
+  }
+  assert.equal(pending.size,0)
 })

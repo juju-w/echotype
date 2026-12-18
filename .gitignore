@@ -11,3 +11,5 @@ offline/
 data/sol-[0-9]*/
 data/sol-pilot.jsonl
 public/dictionary/extra-*.json
+public/dictionary/art-*.json
+src/illustrated.json

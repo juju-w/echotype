@@ -4,7 +4,6 @@ import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {parseBooks} from '../src/catalog.js'
-import {hasIllustration} from '../src/dictionary-index.js'
 import {normalizeTerm} from '../src/dictionary.js'
 
 const root=new URL('../',import.meta.url)
@@ -19,7 +18,7 @@ const digest=r=>hash(JSON.stringify([r.headword,r.display,r.tip,r.senses.map(s=>
 
 export function loadDictionary(){
   const catalog=parseBooks(read('src/books.txt'))
-  const pending=new Map(Object.values(catalog.entries).filter(w=>!hasIllustration(w)).map(w=>[w.id,w]))
+  const pending=new Map(Object.values(catalog.entries).filter(w=>!w.atlas).map(w=>[w.id,w]))
   const all=[], terms=new Set(), issued={en:new Map(),zh:new Map()}
   function validate(r,variants){
     const w=pending.get(r.id), word=r.headword, key=normalizeTerm(word)
