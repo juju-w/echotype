@@ -168,7 +168,7 @@ npm run preview -- --ip 127.0.0.1 --port 8787
 
 ## 来源与许可
 
-[VocaTape 自编词典](data/vocatape/) 的文本与配图独立存放。项目使用 Qwen-Image 2.1 生成插图、Terra 按义项筛选，发音采用 Kokoro。自编数据目前尚未发布单独的开放许可。各项上游授权和改动见 [SOURCES.md](SOURCES.md)。
+[VocaTape 自编词典](data/vocatape/) 的文本与配图独立存放。项目使用 Qwen-Image 2.1 生成插图、Terra 按义项筛选，发音采用 Kokoro。独立的 [VocaTape Dictionary](https://github.com/juju-w/vocatape-dictionary) 提供 [JSON、CSV、网页资源和源数据包](https://github.com/juju-w/vocatape-dictionary/releases/latest)。词典内容采用 [CC BY 4.0](https://github.com/juju-w/vocatape-dictionary/blob/main/CONTENT_LICENSE.md)，独立仓库的工具代码采用 [MIT](https://github.com/juju-w/vocatape-dictionary/blob/main/LICENSE)。各项上游授权和改动见 [SOURCES.md](SOURCES.md)。
 
 - [词光 · Word Atlas](licenses/Word-Atlas.md) 的内容署名和使用范围见上方[鸣谢](#鸣谢)。
 - [ECDICT — MIT](licenses/ECDICT.txt) 提供词库标签和部分释义。[mikigo/english-chinese-words — Apache 2.0](licenses/english-chinese-words.txt) 用于小学与专四专八词头分类。

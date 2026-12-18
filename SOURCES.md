@@ -39,7 +39,7 @@
 
 ## VocaTape 扩展词典
 
-[VocaTape 自编词典](data/vocatape/) 收录 7,812 个词条。VocaTape 项目的贡献包括义项划分、中英文释义、双语例句、搭配、学习提示和校订。文本保存在 [entries.jsonl](data/vocatape/entries.jsonl)，开发和构建时按音频包编号生成 `public/dictionary/extra-*.json`。自编文本、项目插图与合成语音尚未发布单独的数据许可。词光图文、既有音频和基础词典分别沿用各自来源与许可。
+[VocaTape 自编词典](data/vocatape/) 收录 7,812 个词条。VocaTape 项目的贡献包括义项划分、中英文释义、双语例句、搭配、学习提示和校订。文本保存在 [entries.jsonl](data/vocatape/entries.jsonl)，开发和构建时按音频包编号生成 `public/dictionary/extra-*.json`。独立的 [VocaTape Dictionary](https://github.com/juju-w/vocatape-dictionary) 提供完整源数据与分包下载。该词典的自编文本、项目插图与合成音频在可授权范围内采用 [CC BY 4.0](https://github.com/juju-w/vocatape-dictionary/blob/main/CONTENT_LICENSE.md)，署名 **VocaTape Dictionary contributors**。复用时附上来源和许可链接并注明修改。词光图文、词光发音和基础词典分别沿用各自来源与许可。
 
 - 词头、原始编号和选词线索来自[内置词表](src/books.txt)和[词汇索引](src/lexicon.json)，上游词库见本页开头。词形核对参考 [ECDICT 固定版本](https://github.com/skywind3000/ECDICT/tree/39cfb9672c0906b63569e0453c2e6abfb9ab182a)，遵循 [MIT 许可](licenses/ECDICT.txt)。dioxide 的义项范围另参考 [Collins](https://www.collinsdictionary.com/dictionary/english/dioxide)，释义与例句另写。
 - 前 2,000 词的四轮稿件另经 Sol 逐条复审和退修。随后 5,712 词及最早的 100 个试验词使用 gpt-6.2-sol 分别完成主稿、主稿校对、补义、补义校对、整条验收。100 个试验词已重新编写，保留原有音频编号。早期试稿不参与构建。

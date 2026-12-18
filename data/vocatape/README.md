@@ -11,7 +11,7 @@
 - **配图**按具体义项设计，使用 Qwen-Image 2.1 生成，Terra 自动筛选。仅收录 A 级图片。候选图、待复核图和需重画的图均不进入构建。自动审核仍可能有遗漏。
 - **发音**沿用已有的 Kokoro 英美音轨，逐条记录见[音轨清单](../音轨清单.csv)。词光图文另行署名，见[词光授权说明](../../licenses/Word-Atlas.md)。
 
-自编文本、插图及合成语音尚未选定单独的开放许可。上游素材保留各自的许可。欢迎通过 [GitHub Issues](https://github.com/juju-w/vocatape/issues) 反馈词头、具体义项、原句和建议改法。
+完整词典、媒体与独立工具见 [VocaTape Dictionary](https://github.com/juju-w/vocatape-dictionary)。自编文本、项目插图及合成语音在可授权范围内采用 [CC BY 4.0](https://github.com/juju-w/vocatape-dictionary/blob/main/CONTENT_LICENSE.md)，署名 **VocaTape Dictionary contributors**。独立仓库的工具代码采用 [MIT](https://github.com/juju-w/vocatape-dictionary/blob/main/LICENSE)。上游素材保留各自的许可。欢迎通过 [GitHub Issues](https://github.com/juju-w/vocatape-dictionary/issues) 反馈词头、具体义项、原句和建议改法。
 
 ## 数据结构
 
