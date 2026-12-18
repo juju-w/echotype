@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react'
 import {ArrowLeft,Bookmark,Headphones,Search,Volume2,ChevronLeft,ChevronRight,List} from 'lucide-react'
-import {dictionaryPart,searchIndex,lookup,normalizeTerm} from './dictionary.js'
+import {dictionaryPart,searchIndex,lookup,normalizeTerm,referencePart,referencePair} from './dictionary.js'
 import {dictionaryScopes,defaultScope,directory,alphabet,letterIndex,initial,hasIllustration,adjacentLetter,pageSize} from './dictionary-index.js'
 import {WordIndex} from './WordIndex.jsx'
 import {markKey} from './core.js'
@@ -202,6 +202,10 @@ function Entry({word,player,prefs,append,saved,toggle,speak}){
   const meaning=ownArt&&senses?.[ownArt.sense-1]?.zh
   const extra=word.pack==null&&lookup(part.data,word.en)
   const ipa=extra?.phonetic||word.phonetic
+  const referenceKey=referencePart(word,extra)
+  const refs=usePart(referenceKey)
+  const generated=referenceKey&&referencePair(refs.data,extra.en)
+  const phonetics=generated||word
   const title=(!word.atlas&&reading?.display)||word.en
   const detailed=!word.atlas&&senses?.every(s=>s.ex?.length&&s.col?.length)
   const short=title.split(' ').reduce((n,s)=>Math.max(n,s.length),0)
@@ -213,8 +217,10 @@ function Entry({word,player,prefs,append,saved,toggle,speak}){
         {title.toLowerCase()!==word.en.toLowerCase()&&<small>词表原写法 <span lang="en">{word.en}</span></small>}
         {Object.entries(accentName).map(([a,label])=>
           <button key={a} onClick={()=>speak(a)} aria-label={'播放'+label+'音 '+word.en}>
-            <Volume2/><b>{label}{!word[a]&&'音'}</b>{word[a]&&<span>{word[a]}</span>}
+            <Volume2/><b>{label}{!phonetics[a]&&'音'}</b>{phonetics[a]&&<span>{phonetics[a]}</span>}
           </button>)}
+        {generated&&<small className="reference-note">英美音标由工具自动生成，仅供参考</small>}
+        {refs.error&&<button className="link" onClick={refs.retry}>参考音标加载失败，点击重试</button>}
       </div>
       {art?<img alt={meaning?title+' · '+meaning:word.en+' 词义插图'} width="256" height="256" src={art}/>:waiting?<div className="art-space"/>:null}
       {word.practice==='reference'?<p className="device-note">仅供查阅 · 不加入新的随机听写</p>:word.id&&<div className="entry-actions">
@@ -244,7 +250,9 @@ function Entry({word,player,prefs,append,saved,toggle,speak}){
     </>}
     {reading&&<Reading reading={reading} en={word.en} detailed={detailed} fromAtlas={word.atlas} audio={word.voice.gb==='Word Atlas'}/>}
     {word.pack!=null&&!word.atlas&&<MoreDefinitions word={word}/>}
-    {extra&&<div className="entry-credit">基础释义来自 <a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noreferrer">ECDICT</a> · MIT</div>}
+    {extra&&<div className="entry-credit">基础释义来自 <a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noreferrer">ECDICT</a> · MIT
+      {generated&&<> · 参考音标由 <a href="https://github.com/espeak-ng/espeak-ng" target="_blank" rel="noreferrer">eSpeak NG</a> 生成，使用 <a href="https://github.com/cmusphinx/cmudict" target="_blank" rel="noreferrer">CMUdict</a> 辅助筛选</>}
+    </div>}
     {check&&<WordCheck {...{word,player,prefs,append,speak,close}}/>}
   </article>
 }

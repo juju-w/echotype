@@ -1,5 +1,5 @@
 {
-  "name":"vocatape","productName":"VocaTape","private":true,"type":"module","version":"1.7.1",
+  "name":"vocatape","productName":"VocaTape","private":true,"type":"module","version":"1.8.0",
   "scripts":{
     "dictionary":"node scripts/import-sol.mjs",
     "predev":"npm run dictionary",

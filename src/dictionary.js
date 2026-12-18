@@ -1,5 +1,5 @@
 // Fetch one initial or illustration pack. Never construct URLs from a search term.
-export const validDictionaryPart=key=>/^(?:[a-z]|(?:atlas|extra|art)-\d{1,5})$/.test(key)
+export const validDictionaryPart=key=>/^(?:(?:ipa-)?[a-z]|(?:atlas|extra|art)-\d{1,5})$/.test(key)
 const cache=new Map()
 export function dictionaryPart(letter){
   if(!validDictionaryPart(letter))return Promise.resolve({})
@@ -23,6 +23,17 @@ export function dictionaryPart(letter){
 }
 
 export const normalizeTerm=s=>s.trim().replace(/\s+/g,' ').replace(/[‘’]/g,"'").toLowerCase()
+// References are a display-only supplement. Keep the saved, supplied and
+// original phonetics intact even if the reference shard is stale.
+export function referencePart(word,extra){
+  if(!extra||word.pack!=null||word.gb||word.us||word.phonetic||extra.phonetic)return ''
+  return 'ipa-'+extra.en[0]
+}
+export function referencePair(part,en){
+  const pair=Object.hasOwn(part,en)&&part[en]
+  if(!Array.isArray(pair)||pair.length!==2||!pair.every(p=>typeof p==='string'&&p.trim()))return
+  return {gb:'/'+pair[0]+'/',us:'/'+pair[1]+'/'}
+}
 export const systemVoice={gb:'系统语音',us:'系统语音'}
 const collectible=key=>/^[a-z][a-z.'-]*( [a-z][a-z.'-]*)*$/.test(key)&&key.length<=64
 // Only send the spelling and short local gloss with a saved dictionary word.

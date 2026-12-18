@@ -81,7 +81,7 @@ iPhone 上的单词发音使用媒体音量。如果从主屏幕切回应用后�
 
 - 在桌面左栏或手机「A–Z 词目」按字母翻页，点页码可以直接跳页。选择词库后也能逐词浏览，不会改变听写分组或学习进度。
 - 15,110 个内置词条均有英美发音。7,298 个收录词光图文，另外 7,812 个收录 [VocaTape 自编词典](data/vocatape/)。每个义项都配有双语例句和搭配。例如查 [used](https://vocatape.com/latest#dictionary/used)，可以分别学习 used to、be used to 和 get used to。自编词典使用 AI 辅助编写与复核，尚未逐条人工审定。
-- 词典默认浏览「全部词条」，合并 764,899 个 ECDICT 词头后，去重共 765,026 项。只在 ECDICT 中出现的词保留基础释义和可用的参考音标，发音使用设备语音。
+- 词典默认浏览「全部词条」，合并 764,899 个 ECDICT 词头后，去重共 765,026 项。内置词库有 15,110 项。其余词条中，203,077 项沿用词典原音标，175,490 项补有标明「自动生成」的英美参考音标，例如 [throat infection](https://vocatape.com/latest#dictionary/throat%20infection)。没有通过筛选的缺项暂时留空。扩展词条由设备朗读，口音可能与参考音标有差异。
 - 选择「内置词库」可浏览 15,110 个内置词条。选择「图文词典」可浏览词光和 VocaTape 的配图词条。试读 [attic](https://vocatape.com/latest#dictionary/attic) 或 [washing machine](https://vocatape.com/latest#dictionary/washing%20machine)。
 
 在听写结果、分组总结和错词本中点词条可以查词。同一页面内暂时离开听写，计时会暂停。通过「继续练习」或「返回练习」可接着输入。刷新页面仅恢复已提交的进度。

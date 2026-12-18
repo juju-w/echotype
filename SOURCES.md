@@ -65,6 +65,22 @@ npm test
 
 [skywind3000 / ECDICT](https://github.com/skywind3000/ECDICT/tree/39cfb9672c0906b63569e0453c2e6abfb9ab182a) 采用 [MIT 许可](licenses/ECDICT.txt)。使用与练习词表相同的 `ecdict.csv`，[输入校验值](data/source-files.json) 固定。执行 `python3 scripts/dictionary.py /path/to/ecdict.csv` 生成 26 份按英文首字母划分的本地索引。筛选有中文释义的词头，规范空白与大小写，合并重复项，每个词头保留原始参考音标和最多六行释义，共 764,899 项。参考音标沿用 ECDICT 的记法。练习词库另有英美音标。两者重叠 14,983 项，按规范化词头合并后可浏览 765,026 项。
 
+### 自动生成的英美参考音标
+
+内置词库的 15,110 项及其音标不变。只在 ECDICT 中出现的 749,916 项里，203,077 项保留原标音。其余 546,839 项中，4,007 个单词及 171,483 个词组补入英美参考音标，371,349 项留空。参考音标在详情页单独标注，按首字母加载，离线 HTML 也包含相同数据。它们不会写回原始词典、用户词库或同步记录。
+
+生成工具为 [eSpeak NG](https://github.com/espeak-ng/espeak-ng) 1.52.0，经 [Phonemizer](https://github.com/bootphon/phonemizer) 调用 en-gb 和 en-us。脚本调整重音位置和部分音标符号。使用 [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict/tree/74790861f652b15e4ac49015a90074ad62a27690) 的词头和美音辅音序列作辅助筛选。感谢 Carnegie Mellon University 和 CMUdict 志愿贡献者，见 [许可和鸣谢原文](licenses/CMUdict.txt)。
+
+筛选时核对原始大小写、词组成分的收录情况、释义中的风险标记及常见异读词，排除符号、过长词组及存在分词异常的结果。美音辅音比对合并部分音素，不能验证元音、重音、英音或词义。通过筛选的条目也可能有错误，尚未逐条人工审校。朗读仍使用设备语音。
+
+在 Python 3.12 环境下可用以下命令复现。脚本会核对两个输入文件的 SHA-256。常规构建只读取已提交的 26 个 `ipa-*.json` 分片。
+
+```sh
+python3 -m pip install kokoro-onnx==0.6.1 phonemizer==3.6.0 espeakng-loader==0.2.4
+curl -fL https://raw.githubusercontent.com/cmusphinx/cmudict/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict -o /tmp/cmudict.dict
+python3 scripts/dictionary_ipa.py /path/to/ecdict.csv /tmp/cmudict.dict
+```
+
 ## 旧版真人录音存档
 
 v1.4.0 起，线上及独立离线版仅播放合成音。以下 7,468 条真人录音已全部移出音频包，原始署名仅供旧版查阅。

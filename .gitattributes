@@ -2,5 +2,6 @@
 *.csv text eol=crlf
 public/audio-*.json -diff -text
 public/dictionary/atlas-*.json -diff -text
+public/dictionary/ipa-*.json -diff -text
 data/vocatape/*.jsonl text eol=lf
 *.webp binary

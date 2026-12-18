@@ -150,6 +150,7 @@ function Credits(){
     <p><a href="https://github.com/juju-w/vocatape/tree/main/data/vocatape" target="_blank" rel="noreferrer">VocaTape 自编词典</a> 收录另外 7,812 个词条。中英释义、例句、搭配与用法提示由 VocaTape 项目使用 Sol 辅助编写和复核。自编词条的插图由 Qwen-Image 2.1 生成，经 Terra 对照具体义项筛选。图文未经逐条人工审定。基础词典收录 ECDICT 的 764,899 个词头。</p>
     <p>初中、高中、四六级和雅思考试词汇按 <a href="https://github.com/skywind3000/ECDICT/tree/39cfb9672c0906b63569e0453c2e6abfb9ab182a" target="_blank" rel="noreferrer">ECDICT</a>（MIT）标签整理，部分释义经过精简。牛津常用词取自其 oxford 字段，未按 Oxford 3000 或 5000 编排。</p>
     <p>小学三至六年级、专四和专八采用 <a href="https://github.com/mikigo/english-chinese-words/tree/1dc3ea383c11f8d2862233a745ba48018c65f573" target="_blank" rel="noreferrer">mikigo 的开源词表</a>（Apache 2.0）做分类，合并并校正词头。PET 对照 <a href="https://www.cambridgeenglish.org/Images/506887-b1-preliminary-vocabulary-list.pdf" target="_blank" rel="noreferrer">剑桥 B1 词表</a>筛选已有词条。均为备考练习，未覆盖全部官方考纲。扩展词条的音标由工具生成，难度仅用于分组。</p>
+    <p>词典保留 ECDICT 原标音。175,490 个缺少音标的词条由 <a href="https://github.com/espeak-ng/espeak-ng" target="_blank" rel="noreferrer">eSpeak NG</a> 补充英美参考音标，使用 <a href="https://github.com/cmusphinx/cmudict" target="_blank" rel="noreferrer">CMUdict</a> 辅助筛选。自动生成的音标未经逐条人工核对。</p>
     <p>雅思综合词汇用于备考练习，未经考试主办方认证。其他预制合成音来自 <a href="https://huggingface.co/hexgrad/Kokoro-82M" target="_blank" rel="noreferrer">Kokoro</a>，短语按整组朗读。</p>
     <details><summary>第三方许可原文</summary>
       {Object.entries(notices).map(([name,value])=><details key={name}><summary>{name.split('/').pop().replace(/\.[^.]+$/,'')}</summary><pre className="legal-copy">{value}</pre></details>)}
