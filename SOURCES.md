@@ -67,11 +67,15 @@ npm test
 
 ### 自动生成的英美参考音标
 
-内置词库的 15,110 项及其音标不变。只在 ECDICT 中出现的 749,916 项里，203,077 项保留原标音。其余 546,839 项中，4,007 个单词及 171,483 个词组补入英美参考音标，371,349 项留空。参考音标在详情页单独标注，按首字母加载，离线 HTML 也包含相同数据。它们不会写回原始词典、用户词库或同步记录。
+内置词库的 15,110 项及其音标不变。只在 ECDICT 中出现的 749,916 项里，203,077 项保留原标音。其余 546,839 项中，首轮补入 4,007 个单词及 171,483 个词组的英美参考音标，第二轮再补入 38,983 个短语，332,366 项留空。参考音标在详情页单独标注，按首字母加载，离线 HTML 也包含相同数据。它们不会写回原始词典、用户词库或同步记录。
 
 生成工具为 [eSpeak NG](https://github.com/espeak-ng/espeak-ng) 1.52.0，经 [Phonemizer](https://github.com/bootphon/phonemizer) 调用 en-gb 和 en-us。脚本调整重音位置和部分音标符号。使用 [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict/tree/74790861f652b15e4ac49015a90074ad62a27690) 的词头和美音辅音序列作辅助筛选。感谢 Carnegie Mellon University 和 CMUdict 志愿贡献者，见 [许可和鸣谢原文](licenses/CMUdict.txt)。
 
 筛选时核对原始大小写、词组成分的收录情况、释义中的风险标记及常见异读词，排除符号、过长词组及存在分词异常的结果。美音辅音比对合并部分音素，不能验证元音、重音、英音或词义。通过筛选的条目也可能有错误，尚未逐条人工审校。朗读仍使用设备语音。
+
+第二轮只处理此前留空、每个组成词都有标音的 69,319 个短语。[组合规则](scripts/phrase_ipa.py) 优先使用内置词库和首轮收录的两套单词音标。内置数据含 Word Atlas contributors 提供的材料，见上文 [CC BY 4.0 署名和修改说明](licenses/Word-Atlas.md)。只有 ECDICT 单套标音的组成词会单独生成英美读法，核对辅音、元音组数及可识别的重音位置。CMUdict 收录的词另做美音辅音核对。少量高频词和异读词单独校订，抽查时参考了 Cambridge Dictionary 的 [lead](https://dictionary.cambridge.org/pronunciation/english/lead)、[algorithm](https://dictionary.cambridge.org/pronunciation/english/algorithm)、[anhydride](https://dictionary.cambridge.org/pronunciation/english/anhydride) 等发音页。
+
+程序按中文释义和搭配处理部分异读词，根据后续音素和词位调整部分冠词、介词的弱读。第二轮的结果在分片中使用 `{"parts":["英音","美音"]}` 记录，保留首轮的双元素数组。组合结果仅供学习参考，句中重音和连读可能变化。另有 25,433 项未通过组成词核对，3,142 项读音有歧义，1,761 项因缩写、单字母或格式限制暂缓。可选参数 `--audit /tmp/phrase-audit.json` 输出逐项筛选原因。
 
 在 Python 3.12 环境下可用以下命令复现。脚本会核对两个输入文件的 SHA-256。常规构建只读取已提交的 26 个 `ipa-*.json` 分片。
 

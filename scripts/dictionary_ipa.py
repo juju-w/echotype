@@ -158,6 +158,19 @@ def prepare(args):
             raw = json.dumps(refs, sort_keys=True, separators=(',',':'), ensure_ascii=False)
             (args.dest/f'ipa-{letter}.json').write_text(raw+'\n')
             print(letter, len(pending), len(refs), counts, flush=True)
+        def isolated(words):
+            for start in range(0,len(words),BLOCK):
+                chunk = words[start:start+BLOCK]
+                gb = uk.submit(transcribe, chunk)
+                am = us.submit(transcribe, chunk)
+                for token, british, american in zip(chunk, gb.result(), am.result(), strict=True):
+                    if token in cmu and not matches_us(token, american, cmu):
+                        continue
+                    yield token, (display(token,british,True), display(token,american,False))
+
+        from phrase_ipa import supplement
+        supplement(DICTIONARY, args.dest, ROOT/'src/lexicon.json', spelling, AMBIGUOUS,
+                   isolated, args.audit)
     print(counts)
 
 
@@ -167,4 +180,5 @@ if __name__ == '__main__':
     parser.add_argument('cmu', type=Path)
     parser.add_argument('--dest', type=Path, default=DICTIONARY)
     parser.add_argument('--queue', type=Path, help='Optional local directory for raw audio candidates')
+    parser.add_argument('--audit', type=Path, help='Write a local report of the second pass, by phrase')
     prepare(parser.parse_args())

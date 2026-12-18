@@ -30,9 +30,12 @@ export function referencePart(word,extra){
   return 'ipa-'+extra.en[0]
 }
 export function referencePair(part,en){
-  const pair=Object.hasOwn(part,en)&&part[en]
+  if(!Object.hasOwn(part,en))return
+  const row=part[en]
+  const composed=!!row&&Object.hasOwn(row,'parts')
+  const pair=composed?row.parts:row
   if(!Array.isArray(pair)||pair.length!==2||!pair.every(p=>typeof p==='string'&&p.trim()))return
-  return {gb:'/'+pair[0]+'/',us:'/'+pair[1]+'/'}
+  return {gb:'/'+pair[0]+'/',us:'/'+pair[1]+'/',...(composed&&{composed:true})}
 }
 export const systemVoice={gb:'系统语音',us:'系统语音'}
 const collectible=key=>/^[a-z][a-z.'-]*( [a-z][a-z.'-]*)*$/.test(key)&&key.length<=64

@@ -219,7 +219,7 @@ function Entry({word,player,prefs,append,saved,toggle,speak}){
           <button key={a} onClick={()=>speak(a)} aria-label={'播放'+label+'音 '+word.en}>
             <Volume2/><b>{label}{!phonetics[a]&&'音'}</b>{phonetics[a]&&<span>{phonetics[a]}</span>}
           </button>)}
-        {generated&&<small className="reference-note">英美音标由工具自动生成，仅供参考</small>}
+        {generated&&<small className="reference-note">{generated.composed?'按组成词自动生成，实际连读和重音可能不同':'英美音标由工具自动生成，仅供参考'}</small>}
         {refs.error&&<button className="link" onClick={refs.retry}>参考音标加载失败，点击重试</button>}
       </div>
       {art?<img alt={meaning?title+' · '+meaning:word.en+' 词义插图'} width="256" height="256" src={art}/>:waiting?<div className="art-space"/>:null}
@@ -251,7 +251,7 @@ function Entry({word,player,prefs,append,saved,toggle,speak}){
     {reading&&<Reading reading={reading} en={word.en} detailed={detailed} fromAtlas={word.atlas} audio={word.voice.gb==='Word Atlas'}/>}
     {word.pack!=null&&!word.atlas&&<MoreDefinitions word={word}/>}
     {extra&&<div className="entry-credit">基础释义来自 <a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noreferrer">ECDICT</a> · MIT
-      {generated&&<> · 参考音标由 <a href="https://github.com/espeak-ng/espeak-ng" target="_blank" rel="noreferrer">eSpeak NG</a> 生成，使用 <a href="https://github.com/cmusphinx/cmudict" target="_blank" rel="noreferrer">CMUdict</a> 辅助筛选</>}
+      {generated?.composed?<> · <a href="https://github.com/juju-w/vocatape/blob/main/SOURCES.md" target="_blank" rel="noreferrer">组合音标来源与校对说明</a></>:generated&&<> · 参考音标由 <a href="https://github.com/espeak-ng/espeak-ng" target="_blank" rel="noreferrer">eSpeak NG</a> 生成，使用 <a href="https://github.com/cmusphinx/cmudict" target="_blank" rel="noreferrer">CMUdict</a> 辅助筛选</>}
     </div>}
     {check&&<WordCheck {...{word,player,prefs,append,speak,close}}/>}
   </article>
