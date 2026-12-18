@@ -38,7 +38,7 @@ export function WordIndex({scope,scopes,changeScope,letters,letter,jump,query,re
       </div>
     </>}
     <div className="index-pager">
-      <span aria-live="polite">{query?'搜索结果':letter.toUpperCase()} · {format(count)}</span>
+      <span aria-live="polite">{query?'搜索结果':letter.toUpperCase()} · {!count&&resource.pending?'…':format(count)}</span>
       {pages>1&&<>
         <button disabled={!page} aria-label="上一页" onClick={()=>go(page-1)}><ChevronLeft/></button>
         <PageInput key={page+'-'+pages} {...{page,pages,go}}/>

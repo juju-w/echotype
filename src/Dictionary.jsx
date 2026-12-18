@@ -1,7 +1,7 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react'
 import {ArrowLeft,Bookmark,Headphones,Search,Volume2,ChevronLeft,ChevronRight,List} from 'lucide-react'
 import {dictionaryPart,searchIndex,lookup,normalizeTerm} from './dictionary.js'
-import {directory,alphabet,letterIndex,initial,hasIllustration,adjacentLetter,pageSize} from './dictionary-index.js'
+import {dictionaryScopes,defaultScope,directory,alphabet,letterIndex,initial,hasIllustration,adjacentLetter,pageSize} from './dictionary-index.js'
 import {WordIndex} from './WordIndex.jsx'
 import {markKey} from './core.js'
 import {voiceCandidates} from './voices.js'
@@ -10,6 +10,7 @@ import {WordCheck,PronunciationError} from './WordCheck.jsx'
 import './dictionary.css'
 
 const empty={}
+const pendingIndex={keys:[],at:()=>undefined}
 const returnTo={practice:'练习',notebook:'错词本'}
 const accentName={gb:'英',us:'美'}
 
@@ -55,30 +56,20 @@ export function Dictionary({term,entry,from,catalog,player,prefs,marks,toggle,se
   const word=local||lookup(extended.data,selected)
   const play=(w,accent=prefs.accent)=>player.play(w,voiceCandidates(w,accent),prefs.speed)
 
-  const scopes=useMemo(()=>{
-    const base=words.filter(w=>!w.custom)
-    const illustrated=base.filter(hasIllustration).length
-    return [
-      {id:'learn',name:'练习词汇',count:base.length},
-      {id:'pictures',name:'图文词典',count:illustrated},
-      {id:'extra',name:'自编词典',count:base.filter(w=>!w.atlas).length},
-      {id:'all',name:'全部词条',count:765026},
-      ...catalog.books.map(b=>({id:b.id,name:b.name,count:b.ids.length}))
-    ]
-  },[catalog,words])
-  function scopeFor(w){
-    if(!w||w.id?.startsWith('lex:')||!w.id)return 'all'
-    return w.custom?catalog.books.find(b=>b.custom&&b.ids.includes(w.id))?.id||'learn':'learn'
-  }
-  const [choice,change]=useState(()=>scopeFor(local))
-  const scope=scopes.some(s=>s.id===choice)?choice:'learn'
+  const scopes=useMemo(()=>dictionaryScopes(catalog),[catalog])
+  const [choice,change]=useState(()=>defaultScope(catalog,local))
+  const scope=scopes.some(s=>s.id===choice)?choice:'all'
   const dir=useMemo(()=>directory(catalog,scope),[catalog,scope])
   const [focusLetter,setLetter]=useState('')
   const letter=focusLetter||initial(selected)||'a'
   const q=normalizeTerm(query)
   const part=usePart(q?initial(q):scope==='all'?letter:'',q?130:0)
-  const results=useMemo(()=>q?searchIndex(words,q,part.data):
-    letterIndex(dir,letter,scope==='all'?part.data:null),[words,q,part.data,scope,dir,letter])
+  const results=useMemo(()=>{
+    if(q)return searchIndex(words,q,part.data)
+    // Avoid briefly showing the smaller built-in count and wrong neighbours.
+    if(scope==='all'&&part.pending)return pendingIndex
+    return letterIndex(dir,letter,scope==='all'?part.data:null)
+  },[words,q,part.data,part.pending,scope,dir,letter])
   const position=useMemo(()=>results.keys.indexOf(selected),[results,selected])
   const pages=Math.ceil(results.keys.length/pageSize)
   const page=Math.min(Math.max(0,pages-1),pageOverride??(q?0:Math.floor(Math.max(0,position)/pageSize)))
@@ -95,7 +86,7 @@ export function Dictionary({term,entry,from,catalog,player,prefs,marks,toggle,se
     if(q){
       // On a phone the results list is hidden after selection. Use the A–Z
       // neighbours there, and for a single hit on any screen.
-      if(!dir.byTerm.has(normalizeTerm(w.en))&&(scope!=='all'||w.custom&&!w.id?.startsWith('lex:')))change(scopeFor(w))
+      if(!dir.byTerm.has(normalizeTerm(w.en)))change(defaultScope(catalog,w))
       if(results.keys.length===1||window.matchMedia('(max-width: 759px)').matches)clearQuery()
     }else setLetter('')
     select(w)
@@ -125,7 +116,7 @@ export function Dictionary({term,entry,from,catalog,player,prefs,marks,toggle,se
       if(!hit)return
       if(closeList)dismiss()
       player.clear();select(hit)
-    }catch{if(ticket===intent.current)warn('请联网后重试，或切换到练习词汇。')}
+    }catch{if(ticket===intent.current)warn('请联网后重试，或切换到内置词库。')}
   }
   function neighbor(direction){
     if(position<0)return

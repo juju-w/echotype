@@ -2,27 +2,45 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
 import {parseBooks} from '../src/catalog.js'
-import {directory,letterIndex,adjacentLetter,alphabet,hasIllustration} from '../src/dictionary-index.js'
+import {dictionaryScopes,defaultScope,directory,letterIndex,adjacentLetter,alphabet,hasIllustration} from '../src/dictionary-index.js'
 import {searchIndex,validDictionaryPart,normalizeTerm} from '../src/dictionary.js'
 
 const catalog=parseBooks(readFileSync('src/books.txt','utf8'))
 const words=Object.values(catalog.entries)
-const all=directory(catalog,'learn')
+const all=directory(catalog,'all')
 const path='public/dictionary/'
 const snapshot=JSON.parse(readFileSync('data/vocatape/art/manifest.json'))
 
+test('the default directory combines both text sources and ECDICT while imported terms keep their own book',()=>{
+  const scopes=dictionaryScopes(catalog)
+  assert.deepEqual(scopes.slice(0,3),[
+    {id:'all',name:'全部词条',count:765026},
+    {id:'learn',name:'内置词库',count:15110},
+    {id:'pictures',name:'图文词典',count:7298+snapshot.images.length}
+  ])
+  assert.deepEqual(scopes.slice(3).map(s=>s.id),catalog.books.map(b=>b.id))
+  for(const word of [undefined,catalog.entries.library,catalog.entries.attic,{custom:true,id:'lex:xylophone'}]){
+    assert.equal(defaultScope(catalog,word),'all')
+  }
+  const book={id:'my-book',custom:true,ids:['custom-word']}
+  assert.equal(defaultScope({books:[book]},{custom:true,id:'custom-word'}),book.id)
+  const x=letterIndex(all,'x',JSON.parse(readFileSync(path+'x.json')))
+  assert.equal(x.keys.length,1178)
+  assert.equal(x.at(x.keys.indexOf('xylophone')).id,'lex:xylophone')
+  assert.equal(x.at(x.keys.indexOf('x-ray')),catalog.entries['x-ray'])
+  assert.deepEqual(directory(catalog,'learn').letters.x,['x-ray','xenophobia','xerox'])
+})
+
 test('A–Z and book views keep stable listening groups, distinguish source from artwork and skip empty initials',()=>{
   const frozen=catalog.books.map(b=>b.ids.slice())
-  const pictures=directory(catalog,'pictures'),extra=directory(catalog,'extra')
+  const pictures=directory(catalog,'pictures')
   assert.equal(all.byTerm.size,15110)
   assert.equal(pictures.byTerm.size,7298+snapshot.images.length)
-  assert.equal(extra.byTerm.size,7812)
   for(const [k,w] of all.byTerm){
-    assert.equal(extra.byTerm.has(k),!w.atlas)
     assert.equal(pictures.byTerm.has(k),hasIllustration(w))
   }
-  assert.ok(pictures.byTerm.has('cheque')&&!extra.byTerm.has('cheque'))
-  assert.ok(pictures.byTerm.has('attic')&&extra.byTerm.has('attic'))
+  assert.ok(pictures.byTerm.get('cheque').atlas)
+  assert.ok(pictures.byTerm.has('attic')&&!pictures.byTerm.get('attic').atlas)
   assert.equal(hasIllustration({custom:true,id:'attic',en:'attic'}),false)
   for(const b of catalog.books){
     const d=directory(catalog,b.id)

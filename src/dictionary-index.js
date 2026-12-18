@@ -8,6 +8,24 @@ export const hasIllustration=w=>!!w.atlas||(!w.custom&&artwork.has(w.id))
 export const initial=s=>/^[a-z]/.test(s)?s[0]:''
 const compare=(a,b)=>a===b?0:a<b?-1:1
 
+export function dictionaryScopes(catalog){
+  const builtIn=Object.values(catalog.entries).filter(w=>!w.custom)
+  return [
+    {id:'all',name:'全部词条',count:765026},
+    {id:'learn',name:'内置词库',count:builtIn.length},
+    {id:'pictures',name:'图文词典',count:builtIn.filter(hasIllustration).length},
+    ...catalog.books.map(b=>({id:b.id,name:b.name,count:b.ids.length}))
+  ]
+}
+
+export function defaultScope(catalog,word){
+  // Only entries exclusive to an imported book need their own directory.
+  if(word?.custom&&!word.id?.startsWith('lex:')){
+    return catalog.books.find(b=>b.custom&&b.ids.includes(word.id))?.id||'all'
+  }
+  return 'all'
+}
+
 // Order the catalog independently of the published (stratified) lesson sequence.
 // Keep just the current letter of ECDICT in memory and hydrate visible rows only.
 export function directory(catalog,scope){
@@ -17,7 +35,6 @@ export function directory(catalog,scope){
   for(const word of source){
     if(!book&&word.custom)continue
     if(scope==='pictures'&&!hasIllustration(word))continue
-    if(scope==='extra'&&word.atlas)continue
     byTerm.set(normalizeTerm(word.en),word)
   }
   const letters=Object.fromEntries(alphabet.map(l=>[l,[]]))
