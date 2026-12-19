@@ -27,6 +27,17 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
     }
   }
   await Promise.all([warm(),warm()])
+  // Retain downloaded dictionary pages across upgrades when their content
+  // is unchanged. Never prefetch the rest of the dictionary on install.
+  if(old&&previous?.dictionary){
+    for(const req of await old.keys()){
+      if(!req.url.startsWith(base+'dictionary/'))continue
+      const key=req.url.slice((base+'dictionary/').length,-5)
+      if(!current.dictionary?.[key]||previous.dictionary[key]!==current.dictionary[key])continue
+      const saved=await old.match(req)
+      if(saved)await cache.put(req,saved).catch(()=>{})
+    }
+  }
   // Older workers mixed immutable per-word clips into the app cache.
   if(old){
     const media=await caches.open(clips)

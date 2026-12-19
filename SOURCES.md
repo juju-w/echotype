@@ -71,7 +71,7 @@ npm test
 
 生成工具为 [eSpeak NG](https://github.com/espeak-ng/espeak-ng) 1.52.0，经 [Phonemizer](https://github.com/bootphon/phonemizer) 调用 en-gb 和 en-us。脚本调整重音位置和部分音标符号。使用 [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict/tree/74790861f652b15e4ac49015a90074ad62a27690) 的词头和美音辅音序列作辅助筛选。感谢 Carnegie Mellon University 和 CMUdict 志愿贡献者，见 [许可和鸣谢原文](licenses/CMUdict.txt)。
 
-筛选时核对原始大小写、词组成分的收录情况、释义中的风险标记及常见异读词，排除符号、过长词组及存在分词异常的结果。美音辅音比对合并部分音素，不能验证元音、重音、英音或词义。通过筛选的条目也可能有错误，尚未逐条人工审校。朗读仍使用设备语音。
+筛选时核对原始大小写、词组成分的收录情况、释义中的风险标记及常见异读词，排除符号、过长词组及存在分词异常的结果。美音辅音比对合并部分音素，不能验证元音、重音、英音或词义。通过筛选的条目也可能有错误，尚未逐条人工审校。音标参考与[扩展词典发音](#扩展词典发音)分别筛查。
 
 第二轮只处理此前留空、每个组成词都有标音的 69,319 个短语。[组合规则](scripts/phrase_ipa.py) 优先使用内置词库和首轮收录的两套单词音标。内置数据含 Word Atlas contributors 提供的材料，见上文 [CC BY 4.0 署名和修改说明](licenses/Word-Atlas.md)。只有 ECDICT 单套标音的组成词会单独生成英美读法，核对辅音、元音组数及可识别的重音位置。CMUdict 收录的词另做美音辅音核对。少量高频词和异读词单独校订，抽查时参考了 Cambridge Dictionary 的 [lead](https://dictionary.cambridge.org/pronunciation/english/lead)、[algorithm](https://dictionary.cambridge.org/pronunciation/english/algorithm)、[anhydride](https://dictionary.cambridge.org/pronunciation/english/anhydride) 等发音页。
 
@@ -102,7 +102,17 @@ v1.4.0 起，线上及独立离线版仅播放合成音。以下 7,468 条真人
 
 其中 67 条直接校验 Commons 原件，7,401 条通过 [Reza2kn / Wiktionary IPA Audio 英语镜像快照](https://huggingface.co/datasets/Reza2kn/wiktionary-ipa-audio-en/tree/6fddef704d13100a74e908872e339ea22a8aaaa6) 获取转码文件。镜像文件记录 `via` 和 `inputSha256`，核对 Commons 文件名、完整转码路径及署名，转码文件和原件的哈希不同。镜像的数据集许可不能替代每条录音的许可。另见[未采用录音及原因](data/audio-exclusions.json)。
 
-## 当前合成音频
+## 扩展词典发音
+
+1.9.0 版共筛查 749,916 个扩展词条。704,967 个词条可播放英美两种口音，11,310 个只有英音，24,483 个只有美音，9,156 个暂时只用设备语音。合计 1,445,727 个可播放的词条与口音组合，同音词可能共用同一段音频。
+
+扩展词条的读音由 VocaTape 在本地使用 [Kokoro-82M v1.0](https://huggingface.co/hexgrad/Kokoro-82M) 合成，英音用 bm_fable，美音用 af_bella。短语按整句合成，转换为单声道 Ogg/Opus。词头、释义和参考音标的来源及处理方法见上文。
+
+自动筛查使用 [Wav2Vec2 音素识别](https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft/tree/ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4) 与 [英文语音识别](https://huggingface.co/facebook/wav2vec2-base-960h/tree/22aad52d435eb6dbaf354bdad9b0da84ce7d6156)，结合 CMUdict、ECDICT、部分短语的语义规则和波形检查。对纠音版本单独筛查。同音词共用片段时，按词头和口音分别决定保留哪些索引。待复听的版本暂不发布，自动筛查仍可能漏掉错误。
+
+网页通过 [发音索引](src/voice-shards.json) 查找音频。浏览器在本机对规范化的英文计算 SHA-256，取前 9 位选取索引分片。每行 24 字节，依次为词头摘要前 8 字节、分包摘要前 8 字节、4 字节偏移、英音和美音各 2 字节的长度，均按大端序读取。长度为零时该口音没有可用音频。[播放器](src/extended-audio.js) 从 audio.vocatape.com 按字节范围读取对应片段，校验响应后单独缓存。独立 HTML 不连接该域名。
+
+## 内置词库合成音频
 
 | 来源 | 线上和离线版音轨数 | 说明 |
 |---|---:|---|

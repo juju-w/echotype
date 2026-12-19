@@ -43,8 +43,9 @@ export function ImportBook({catalog,account,submit}){
     {preview?<><h3>{name.trim()}</h3>
       <p>{preview.rows.length} 个词条 · {Math.ceil(preview.rows.length/20)} 组{preview.duplicates>0?' · 已跳过 '+preview.duplicates+' 个重复项':''}</p>
       {preview.rows.slice(0,4).map(([en,zh])=><div className="row" key={en}><strong>{en}</strong><small>{zh||index.get(normalizeTerm(en))?.zh}</small></div>)}
-      {preview.system>0&&<details><summary>{preview.system} 个词条需使用设备上的英语语音</summary>
-        <p>离线前请确认已安装对应口音。{preview.rows.filter(([en])=>!index.has(normalizeTerm(en))).map(([en])=>en).join('、')}</p>
+      {preview.system>0&&<details><summary>{preview.system} 个词条在内置词库之外</summary>
+        <p>网页版会优先查找扩展词典发音。没有可用录音时，将使用设备上的英语语音。</p>
+        <p>{preview.rows.filter(([en])=>!index.has(normalizeTerm(en))).map(([en])=>en).join('、')}</p>
       </details>}
       <p>{account?'将随当前账号的学习进度加密同步。':'先保存在本机，登录后会随学习进度同步。'}</p>
       <div className="actions"><button onClick={()=>setPreview(null)}>返回修改</button><button className="primary" onClick={()=>submit(name.trim(),preview.rows)}>确认导入</button></div>

@@ -48,3 +48,38 @@ test('a cold clip can use only the matching offline audio pack and slot',async()
   await assert.rejects(clip('a',2),/offline/)
   await assert.rejects(clip('b',1),/offline/)
 })
+
+test('a first-visit dictionary response can only populate a matching installed cache',async()=>{
+  const {saveFirstPart}=await import('../src/dictionary.js')
+  const {createHash}=await import('node:crypto')
+  const data=JSON.stringify({'lead pipe':['','铅管']})
+  const digest=createHash('sha256').update(data).digest('hex')
+  const writes=[]
+  const storage={
+    keys:async()=>['echo-old','echo-current','vocatape-voice-v1'],
+    open:async name=>({
+      match:async url=>url===scope+'offline.json'&&Response.json({dictionary:{l:name==='echo-current'?digest:'older'}}),
+      put:async(url,res)=>writes.push([name,url,await res.text()])
+    })
+  }
+  await saveFirstPart('l',new Response(data),Promise.resolve({scope}),storage)
+  await saveFirstPart('l',new Response(data+' '),Promise.resolve({scope}),storage)
+  assert.deepEqual(writes,[['echo-current',scope+'dictionary/l.json',data]])
+})
+
+test('worker upgrades copy only unchanged dictionary shards which have already been read',async()=>{
+  const listeners={},copied=[]
+  const current={dictionary:{l:'keep',a:'changed',z:'not-yet-read'}}
+  const old={
+    keys:async()=>['dictionary/l.json','dictionary/a.json','dictionary/m.json'].map(k=>({url:scope+k})),
+    match:async k=>k===scope+'offline.json'?Response.json({dictionary:{l:'keep',a:'old',m:'gone'}}):new Response('ok')
+  }
+  const next={addAll:async()=>{},match:async()=>Response.json(current),put:async req=>copied.push(req.url)}
+  const caches={keys:async()=>['echo-old','echo-test'],open:async key=>key==='echo-old'?old:next}
+  const self={registration:{scope},skipWaiting:async()=>{},addEventListener:(key,fn)=>{listeners[key]=fn}}
+  runInNewContext(source,{version:'test',assets:[],preload:[],caches,self,URL,Request,Response})
+  let job
+  listeners.install({waitUntil:p=>{job=p}})
+  await job
+  assert.deepEqual(copied,[scope+'dictionary/l.json'])
+})

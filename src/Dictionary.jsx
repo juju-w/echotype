@@ -5,6 +5,7 @@ import {dictionaryScopes,defaultScope,directory,alphabet,letterIndex,initial,has
 import {WordIndex} from './WordIndex.jsx'
 import {markKey} from './core.js'
 import {voiceCandidates} from './voices.js'
+import {warmExtended} from './audio.js'
 import {AtlasCredit} from './Credits.jsx'
 import {WordCheck,PronunciationError} from './WordCheck.jsx'
 import './dictionary.css'
@@ -189,6 +190,11 @@ export function Dictionary({term,entry,from,catalog,player,prefs,marks,toggle,se
 
 function Entry({word,player,prefs,append,saved,toggle,speak}){
   const [check,practice]=useState(false)
+  useEffect(()=>{
+    if(word.pack!=null)return
+    const timer=setTimeout(()=>warmExtended(word.en,prefs.accent==='us'?'us':'gb'),180)
+    return ()=>clearTimeout(timer)
+  },[word.en,word.pack,prefs.accent])
   const illustrated=hasIllustration(word)
   const month=word.atlas&&word.en==='March'
   const part=usePart(word.pack==null?initial(normalizeTerm(word.en)):(word.atlas?'atlas-':'extra-')+word.pack)
@@ -231,7 +237,8 @@ function Entry({word,player,prefs,append,saved,toggle,speak}){
       </div>}
     </div>
     {!word.gb&&!word.us&&ipa&&<p>参考音标 /{ipa}/</p>}
-    {word.pack==null&&<p className="device-note">发音使用设备上的英语语音</p>}
+    {word.pack==null&&player.actual?.word.en===word.en&&player.actual.voice.source==='系统语音'&&
+      <p className="device-note">本次使用设备上的英语语音</p>}
     <PronunciationError status={player.status}/>
     {part.error&&<button className="link" onClick={part.retry}>扩展内容加载失败，点击重试</button>}
     {picture.error&&<button className="link" onClick={picture.retry}>插图加载失败，点击重试</button>}

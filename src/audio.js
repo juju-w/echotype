@@ -1,7 +1,19 @@
 import {useEffect,useRef,useState} from 'react'
 import {playReward} from './reward.js'
 import {mediaOutput} from './playback.js'
+import {createVoiceStore} from './extended-audio.js'
+import shards from './voice-shards.json' with {type:'json'}
 const output=mediaOutput(navigator)
+const extended=createVoiceStore(shards)
+let opus
+function supportsExtended(){
+  // Never allocate the iPhone playback element before the first user gesture.
+  if(window.ECHO_AUDIO||location.protocol==='file:')return false
+  return opus??=!!document.createElement('audio').canPlayType('audio/ogg; codecs="opus"')
+}
+export function warmExtended(en,accent){
+  if(!navigator.connection?.saveData&&supportsExtended())extended(en,[accent])
+}
 const packs=new Map()
 export function fetchPack(id){
   if(window.ECHO_AUDIO)return Promise.resolve(window.ECHO_AUDIO[id])
@@ -95,7 +107,11 @@ async function decode(word,accent){
 }
 export function prepare(word,accent){
   if(!word)return
-  if(word.pack==null){window.speechSynthesis?.getVoices();return}
+  if(word.pack==null){
+    window.speechSynthesis?.getVoices()
+    warmExtended(word.en,accent)
+    return
+  }
   if(ctx&&!output.mobile)decode(word,accent)
   else fetchPair(word)
 }
@@ -141,8 +157,8 @@ export function usePlayer(){
     const change=v=>{if(seq===s.sequence)setStatus(v)}
     unlock();change('loading')
     setActual(null)
-    // Imported terms outside the recorded catalog stay on the device.
-    if(word.pack==null){
+    const localSpeech=()=>{
+      if(seq!==s.sequence)return
       const tts=window.speechSynthesis
       const voices=tts?.getVoices().filter(v=>v.localService&&/^en[-_]/i.test(v.lang))||[]
       const region=accent=>accent==='gb'?'en-GB':'en-US'
@@ -157,8 +173,37 @@ export function usePlayer(){
       speech.onstart=()=>change('playing')
       speech.onend=()=>change('idle')
       speech.onerror=()=>change('error')
-      setActual({word,voice:pick})
+      setActual({word,voice:{...pick,source:'系统语音'}})
       tts.speak(speech)
+    }
+    if(word.pack==null){
+      if(!supportsExtended())return localSpeech()
+      const route=advancing?output.ready():output.reconnect()
+      const [clip]=await Promise.all([extended(word.en,candidates.map(v=>v.accent)),route])
+      if(seq!==s.sequence)return
+      if(!clip)return localSpeech()
+      const media=s.media=output.element()
+      let active=true
+      const release=()=>{
+        if(seq!==s.sequence||!active)return false
+        active=false
+        media.onplaying=media.onended=media.onerror=null
+        return true
+      }
+      // Safari versions differ in their ability to decode Opus in Ogg.
+      const fallback=()=>{if(release())localSpeech()}
+      setActual({word,voice:{accent:clip.accent,source:'Kokoro'}})
+      // WebKit can reject blob: media while offline, even with cached bytes.
+      media.src='data:audio/ogg;base64,'+btoa(Array.from(clip.bytes,b=>String.fromCharCode(b)).join(''))
+      media.preservesPitch=true
+      media.playbackRate=speed
+      media.onplaying=()=>change('playing')
+      media.onended=()=>{if(release())change('idle')}
+      media.onerror=fallback
+      try{await media.play()}catch(err){
+        if(err.name==='NotAllowedError'){if(release())change('blocked')}
+        else fallback()
+      }
       return
     }
     // Play recordings directly through iOS's media channel even at 1x.

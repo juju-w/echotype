@@ -133,7 +133,7 @@ export function Settings({prefs,update,progress,catalog,cached,after}){
     <p>词组会自动补空格，直接连着输入即可。按 Enter 提交或继续，按 Tab 重听。答后重听会在播放结束后重新计时。点击倒计时可暂停。</p>
     <h3>离线与备份</h3>
     <p>{productName} v{version} · {isFile?'独立离线版':'网页版'}{!isFile&&import.meta.env.PROD&&<> · <a className="link" href="./latest">打开最新版</a></>}</p>
-    <p>{isFile?'已内置词库、图文词典和预制发音，可导出进度与网页版合并。':cached?'基础词库已缓存。词典图文和扩展词库的发音按需缓存，完整离线练习请下载独立文件。':'联网可下载内置词库、图文词典和预制发音的独立文件。'}</p>
+    <p>{isFile?'内置词库可离线听写，扩展词条使用设备语音。进度可导出，与网页版合并。':cached?'内置词库已缓存。扩展词典的图文和发音会在使用时缓存。':'独立文件包含图文词典和内置词库的英美发音，扩展词条使用设备语音。'}</p>
     {!isFile&&import.meta.env.PROD&&<button className="link" disabled={percent!==null} onClick={prepareFile}><Download/>{percent===null?'下载完整离线版'+(size?'（约 '+size+' MiB）':''):'正在准备离线版 '+percent+'%'}</button>}
     <div className="actions">
       <button onClick={()=>download(productName+'-进度.json',JSON.stringify({v:2,events:progress.events}),'application/json')}><Download/>导出进度</button>

@@ -1,6 +1,22 @@
 // Fetch one initial or illustration pack. Never construct URLs from a search term.
 export const validDictionaryPart=key=>/^(?:(?:ipa-)?[a-z]|(?:atlas|extra|art)-\d{1,5})$/.test(key)
 const cache=new Map()
+// Deep links can load a dictionary shard before the first service worker
+// controls the tab. Keep the original bytes only for a matching release.
+export async function saveFirstPart(letter,response,ready,storage){
+  const {scope}=await ready
+  const url=new URL('dictionary/'+letter+'.json',scope).href
+  const bytes=await response.arrayBuffer()
+  const hash=await crypto.subtle.digest('SHA-256',bytes)
+  const digest=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')
+  for(const name of await storage.keys()){
+    if(!name.startsWith('echo-'))continue
+    const installed=await storage.open(name)
+    const manifest=await installed.match(scope+'offline.json')
+    if(manifest&&(await manifest.json()).dictionary?.[letter]===digest)
+      await installed.put(url,new Response(bytes,{headers:{'Content-Type':'application/json'}}))
+  }
+}
 export function dictionaryPart(letter){
   if(!validDictionaryPart(letter))return Promise.resolve({})
   if(!cache.has(letter)){
@@ -13,8 +29,10 @@ export function dictionaryPart(letter){
       const embedded=document.getElementById('dictionary-'+letter)
       if(embedded)return JSON.parse(embedded.textContent)
       if(window.ECHO_AUDIO)throw Error('离线词典不完整')
+      const first=import.meta.env?.PROD&&navigator.serviceWorker&&!navigator.serviceWorker.controller
       const res=await fetch('./dictionary/'+letter+'.json')
       if(!res.ok)throw Error('词典暂时无法加载')
+      if(first)saveFirstPart(letter,res.clone(),navigator.serviceWorker.ready,globalThis.caches).catch(()=>{})
       return res.json()
     }
     cache.set(letter,request().catch(err=>{cache.delete(letter);throw err}))
